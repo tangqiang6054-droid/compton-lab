@@ -1,11 +1,99 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112b32"><title>康普顿效应 · 光子实验室</title><style>*{box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}body{margin:0;background:#f5f7f5;color:#172925;font-family:Inter,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:4px}button{cursor:pointer}button{color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #38a392}h1,h2,h3,h4,p{margin:0}a{color:#086d60}i[data-ico],span[data-ico]{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}i[data-ico] svg{width:19px;height:19px}svg{display:block}.mast{height:68px;background:#fff;border-bottom:1px solid #dae2de}.bar,.shell{width:min(1380px,calc(100% - clamp(36px,8vw,144px)));margin:auto}.bar{display:flex;align-items:center;height:100%;gap:clamp(25px,4.6vw,78px)}.brand{display:flex;align-items:center;gap:10px;color:#142e28;text-decoration:none;white-space:nowrap;font-size:1.16rem;letter-spacing:-.03em}.brandmark{background:#116b57;width:35px;height:35px;color:#f1fff4;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff24}.brandmark svg{width:28px;height:28px}.bar nav{display:flex;align-items:stretch;align-self:stretch;gap:26px}.bar nav button,.teacher,.profile{background:none;border:0}.bar nav button{position:relative;color:#63716b;padding:0 2px;font-size:.92rem;font-weight:550;white-space:nowrap}.bar nav button.current,.bar nav button:hover{color:#106a52}.bar nav button.current:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#147d61;border-radius:3px 3px 0 0}.barend{margin-left:auto;display:flex;align-items:center;gap:18px}.teacher{display:flex;align-items:center;gap:7px;font-size:.92rem;white-space:nowrap}.teacher.current{color:#067055}.divide{height:20px;width:1px;background:#d7e1db}.profile{border-radius:50%;width:34px;height:34px;color:#2d634d;font-weight:650;background:#e4eddf}.shell{padding:29px 0 18px}.crumb{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:560;color:#63756d}.course-dot{width:7px;height:7px;background:#438b70;border-radius:2px}.slash{color:#a3aea6}.intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:11px 0 23px}.intro h1,.pageheading h1{font-weight:750;font-size:clamp(2rem,3.1vw,3.05rem);letter-spacing:-.065em;line-height:1.23}.intro p,.pageheading p{margin-top:8px;color:#5d6b64;line-height:1.6}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;padding:9px 16px;border-radius:8px;font-size:.91rem;font-weight:580;min-height:40px;line-height:1.35;white-space:nowrap}.outline{border-color:#cdd9d2;background:#fff}.outline:hover,.iconbtn:hover,.presets button:hover{background:#edf4ee}.solid{background:#126f56;color:white;border-color:#126f56}.solid:hover{background:#0d5b46}.wide{width:100%}.topgrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(285px,1fr);gap:18px;align-items:stretch}.panel,.scope,.metric,.sheet{border-radius:15px;border:1px solid #d9e1dc;background:#fff;box-shadow:0 2px 5px #243f2a04}.panel{padding:21px 23px}.scope{display:flex;flex-direction:column;background:#0b202a;color:#f5fbfc;overflow:hidden;border-color:#1e3942;position:relative;background-image:radial-gradient(ellipse at 53% 46%,#173640 0,#102932 44%,#0b1f28 82%)}.scopehead,.scopefoot,.paneltitle,.titleline{display:flex;align-items:center}.scopehead,.scopefoot,.paneltitle{justify-content:space-between;gap:10px}.scopehead{padding:20px 22px 0;position:relative;z-index:1}.titleline{gap:10px}.titleline>i{color:#3b6a58}.scopehead .titleline>i{color:#79e3c8}.scope h2,.panel h2,.sheet h2{font-size:1.12rem;line-height:1.45;letter-spacing:-.03em}.scopebadge{display:flex;align-items:center;gap:7px;font-size:.76rem;color:#b6d5cc;background:#1d3840;border:1px solid #39525a;border-radius:5px;padding:4px 8px}.scopebadge b{font-weight:500}.scopebadge span{width:6px;height:6px;background:#76cab1;border-radius:50%}.plot{position:relative;min-height:228px;flex:1;margin:4px 5px 0}.plot canvas{position:absolute;inset:0;width:100%;height:100%}.scopefoot{padding:10px 21px 15px;gap:8px;border-top:1px solid #98b9b919;background:#0a202733}.legend{display:flex;gap:18px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px;color:#d3dedf;font-size:.78rem;white-space:nowrap}.sw{width:14px;height:3px;border-radius:2px}.incoming{background:#64e9cc}.scattered{background:#bdadff}.recoil{background:#f8bf74}.play{border:1px solid #5e777b;background:#244047;color:#f2faf8;border-radius:7px;display:flex;align-items:center;gap:6px;padding:7px 11px;font-size:.8rem;white-space:nowrap}.play:hover{background:#325159}.play i[data-ico] svg{width:15px;height:15px}.controls{display:flex;flex-direction:column}.controls .paneltitle{margin-bottom:15px}.iconbtn{border:0;border-radius:6px;background:transparent;color:#61756a;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px}.param{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.91rem;font-weight:570}.param em{font-family:Georgia,serif;font-size:1rem;color:#6f7f75;margin-left:3px;font-weight:400}.num{display:flex;align-items:baseline;gap:3px;color:#326754;border:1px solid #d8e3dc;background:#f6f9f6;border-radius:6px;padding:3px 7px}.num span{font-size:.76rem}.num input{background:transparent;border:0;color:#185a45;font:600 .98rem ui-monospace,Consolas,monospace;width:3ch;text-align:right;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{appearance:none}.controls input[type=range]{--fill:50%;display:block;width:100%;height:18px;margin:8px 0 0;appearance:none;background:transparent;cursor:pointer}.controls input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,#218461 var(--fill),#dfe8e1 var(--fill))}.controls input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:#fff;border:3.5px solid #207e5e;box-shadow:0 1px 3px #102c2333}.controls input[type=range]::-moz-range-track{height:5px;background:#dfe8e1}.controls input[type=range]::-moz-range-progress{background:#218461;height:5px}.ends,.presets{display:flex;align-items:center;font-size:.76rem;color:#68796f}.ends{justify-content:space-between;font-family:ui-monospace,Consolas,monospace}.second{margin-top:13px}.presets{gap:6px;margin:15px 0 15px}.presets span{margin-right:auto}.presets button,.suggest button{font-size:.8rem;line-height:1.4;padding:4px 9px;border:1px solid #d9e4de;background:#fff;border-radius:6px;color:#426353}.presets button.active{background:#e3f1e7;border-color:#8cb79c;color:#175a40}.controls>.btn{margin-top:auto}.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 20px}.metric{padding:16px 17px 14px;position:relative}.metric .top{display:flex;align-items:center;gap:9px;color:#53665d;font-size:.86rem;font-weight:550}.symbol{width:27px;height:25px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#246c57;background:#e3f2e9;font:italic 600 1rem Georgia,serif}.metric:nth-child(2) .symbol{background:#edebfa;color:#6a57a9}.metric:nth-child(3) .symbol{background:#e6eef8;color:#456c9c}.metric:nth-child(4) .symbol{background:#fcf0dc;color:#996626}.metric strong{font:600 clamp(1.45rem,2.1vw,2.05rem) ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:-.06em;display:inline-block;margin-top:7px;color:#1e332a;font-variant-numeric:tabular-nums}.metric small{margin-left:7px;color:#65736a;font-size:.85rem}.lowergrid{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:18px}.assistanticon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#def0de;color:#217154}.assistanticon i[data-ico] svg{width:23px;height:23px}.paneltitle small{font-size:.76rem;color:#6b7b70}.agentcard .paneltitle{margin-bottom:13px}.chat{font-size:.9rem;line-height:1.75;display:flex;flex-direction:column;gap:9px;max-height:230px;overflow:auto}.bubble{border-radius:3px 10px 10px 10px;background:#f0f5ef;color:#2b4436;padding:10px 13px;white-space:pre-line;overflow-wrap:anywhere;align-self:flex-start}.bubble.user{background:#e0f0e7;align-self:flex-end;border-radius:10px 3px 10px 10px}.suggest{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.suggest button:hover{background:#edf4ef}.ask{border:1px solid #cbd8d0;display:flex;gap:4px;padding:5px;border-radius:9px;align-items:center}.ask:focus-within{border-color:#258867}.ask input{min-width:0;border:0;border-radius:4px;outline:none;flex:1;padding:6px;font-size:.9rem;color:#253b31;background:transparent}.ask button{background:#176c50;color:white;border:0;border-radius:6px;width:32px;height:32px;display:grid;place-items:center}.ask i[data-ico] svg{width:16px;height:16px}.progressnum,.statuschip,.tag{font-size:.77rem;color:#3e6a52;background:#edf4ec;border:1px solid #dbe9da;border-radius:5px;padding:3px 7px;font-weight:540}.challenge .paneltitle{margin-bottom:8px}.taskrow{border:0;border-top:1px solid #e6eae6;background:white;display:flex;width:100%;align-items:center;text-align:left;padding:11px 0;gap:12px}.taskrow:first-child{border-top:0}.taskrow:hover{color:#167153}.taskindex{border-radius:50%;border:1px solid #ccd6ce;width:26px;height:26px;display:grid;place-items:center;font:.8rem ui-monospace,Consolas,monospace;color:#65786e;flex-shrink:0}.taskrow.done .taskindex,.taskrow.next .taskindex{color:#186347;background:#e5f1e6;border-color:#b5d5bf}.taskrow b{font-size:.92rem;font-weight:580}.taskrow small{margin-left:auto;color:#6e7d73;white-space:nowrap}.taskrow>i{color:#8b9b90}.taskrow i svg{width:14px;height:14px}footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dae3db;margin-top:26px;padding:15px 1px 0;color:#738078;font-size:.77rem}footer span{display:flex;align-items:center;gap:6px}footer i[data-ico] svg{width:15px;height:15px}.pageheading{margin:10px 0 20px}.pageheading .crumb{margin-bottom:12px}.sheet{padding:22px;margin-bottom:15px}.sheet h2{margin-bottom:12px}.sheet p,.sheet li,.prose p,.prose li{line-height:1.75}.muted,.small{color:#64756b}.small{font-size:.86rem}.sheetrow,.actions,.fieldhead,.sampletoolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{justify-content:flex-start;margin:12px 0}.sheetrow h2{margin:0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.field{display:block;margin:15px 0 10px;font-weight:600;font-size:.94rem}.field small{font-weight:400;color:#607267}.entry,textarea,select{padding:9px 11px;border:1px solid #c9d6cd;border-radius:7px;background:#fcfdfb;color:#253c2e;width:100%;line-height:1.5}textarea{min-height:76px;resize:vertical}.choice{display:flex;gap:9px;align-items:baseline;background:#fbfcfa;border:1px solid #d8e2db;border-radius:8px;margin:8px 0;padding:10px 12px;line-height:1.5;cursor:pointer}.choice:has(input:checked){background:#edf6ed;border-color:#6da789}.choice input{accent-color:#167657}.feed{background:#eef5ed;border-left:3px solid #659e74;border-radius:4px;padding:11px 13px;margin:12px 0;line-height:1.65}.feed.warn{background:#fff5e5;border-color:#c48e35;color:#704d1d}.empty{padding:16px 0;color:#63766a;line-height:1.7}.scrolltable{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:.88rem}td,th{padding:10px 9px;border-bottom:1px solid #e1e8e2}th{color:#586b60;font-weight:550;background:#f4f7f3}td.long{white-space:normal;min-width:180px;overflow-wrap:anywhere}.summarygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.summarygrid>div{padding:14px;border:1px solid #dce6dd;border-radius:9px;background:#f7faf5}.summarygrid b{display:block;font:650 1.45rem ui-monospace,Consolas,monospace;color:#285b43}.summarygrid small{color:#67796d}.record{padding:12px 0;border-top:1px solid #e2e9e1;line-height:1.6;font-size:.92rem}.record small{display:block;color:#728175}.record p{white-space:pre-wrap;overflow-wrap:anywhere}.notelist{padding-inline-start:22px}.quietbtn{background:none;border:0;color:#166b52;padding:5px;text-decoration:underline;text-underline-offset:3px}.sampletoolbar{margin-top:13px}.formula{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;background:#edf4ed;border:1px solid #d7e5d9;padding:12px;border-radius:6px;color:#1f503a;margin:9px 0}.prose h3{margin:16px 0 5px;font-size:1.02rem}.prose ul,.prose ol{margin:5px 0;padding-left:22px}.prose a{word-break:break-word}.prose p{margin:7px 0}.toast{pointer-events:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(10px);background:#183b2e;color:white;padding:10px 16px;border-radius:8px;opacity:0;transition:.15s;z-index:100;font-size:.9rem;max-width:90vw}.toast.show{opacity:1;transform:translateX(-50%)}dialog{background:#fff;color:#1a3024;border:1px solid #d0ded4;border-radius:15px;padding:0;width:min(580px,calc(100% - 24px));max-height:86vh;box-shadow:0 22px 80px #13261d36}dialog::backdrop{background:#10271f67;backdrop-filter:blur(3px)}.modalhead{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e9e4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:1}.modalhead h2{font-size:1.17rem}#dlgBody{padding:17px 21px 22px}.taskstep{margin-bottom:9px;color:#557760;font-size:.82rem;font-weight:600}.question{font-size:1.02rem;line-height:1.65;margin:6px 0 13px}.hintbox{margin-top:12px;font-size:.88rem;line-height:1.7}.hintbox summary{cursor:pointer;color:#366e4d}.filelabel{cursor:pointer}.filelabel:focus-within{outline:3px solid #38a392}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#fff;border:1px solid #d2dfd5;border-radius:6px;padding:6px 9px;font-size:.85rem}.tabs .active{background:#e3efe4;color:#205c39;border-color:#94bba0}.stack{display:flex;flex-direction:column;gap:10px}.stack .btn{align-self:flex-start}[hidden]{display:none!important}
-@media(min-width:1550px){.plot{min-height:270px}.controls{padding:25px}.second{margin-top:22px}.presets{margin:22px 0}}@media(max-width:970px){.bar,.shell{width:calc(100% - 38px)}.bar{gap:26px}.bar nav{gap:15px}.topgrid{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr)}.panel{padding:17px}.scopehead{padding:17px 16px 0}.scopefoot{padding:10px 13px}.legend{gap:9px}.metric{padding:13px}.lowergrid{grid-template-columns:1.15fr 1fr}}
-@media(max-width:720px){.mast{height:auto}.bar,.shell{width:calc(100% - 28px)}.bar{flex-wrap:wrap;gap:0;min-height:59px}.brand{margin:11px 0}.brandmark{height:32px;width:32px}.barend{order:1;margin-left:auto;gap:10px}.bar nav{order:2;width:100%;gap:23px;height:39px}.bar nav button{font-size:.86rem}.shell{padding-top:20px}.intro{margin:9px 0 16px;align-items:flex-start}.intro p{font-size:.89rem}.intro .btn{padding:6px 8px;font-size:.79rem;min-height:33px;gap:4px}.intro .btn svg{width:15px;height:15px}.topgrid,.lowergrid,.twocol{grid-template-columns:1fr;gap:12px}.plot{min-height:232px}.controls .paneltitle{margin-bottom:8px}.readouts{grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}.metric{padding:11px 14px}.metric strong{font-size:1.55rem}.lowergrid{margin-top:12px}.scopefoot{flex-wrap:wrap}.summarygrid{gap:6px}.summarygrid>div{padding:9px}.sheet{padding:16px}.teacher{font-size:.85rem}.taskrow{padding:12px 0}.panel .paneltitle h2,.scope h2{font-size:1.02rem}.legend{gap:9px}.legend span{font-size:.73rem}.play{padding:6px 7px}.sw{width:11px}.scopehead{padding:15px 13px 0}footer{font-size:.72rem}.sr-only-small{display:none}}
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112b32"><title>康普顿效应 · 光子实验室</title><style>*{box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}body{margin:0;background:#f5f7f5;color:#172925;font-family:Inter,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:4px}button{cursor:pointer}button{color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #38a392}h1,h2,h3,h4,p{margin:0}a{color:#086d60}i[data-ico],span[data-ico]{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}i[data-ico] svg{width:19px;height:19px}svg{display:block}.mast{height:68px;background:#fff;border-bottom:1px solid #dae2de}.bar,.shell{width:min(1380px,calc(100% - clamp(36px,8vw,144px)));margin:auto}.bar{display:flex;align-items:center;height:100%;gap:clamp(25px,4.6vw,78px)}.brand{display:flex;align-items:center;gap:10px;color:#142e28;text-decoration:none;white-space:nowrap;font-size:1.16rem;letter-spacing:-.03em}.brandmark{background:#116b57;width:35px;height:35px;color:#f1fff4;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff24}.brandmark svg{width:28px;height:28px}.bar nav{display:flex;align-items:stretch;align-self:stretch;gap:26px}.bar nav button,.teacher,.profile{background:none;border:0}.bar nav button{position:relative;color:#63716b;padding:0 2px;font-size:.92rem;font-weight:550;white-space:nowrap}.bar nav button.current,.bar nav button:hover{color:#106a52}.bar nav button.current:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#147d61;border-radius:3px 3px 0 0}.barend{margin-left:auto;display:flex;align-items:center;gap:18px}.teacher{display:flex;align-items:center;gap:7px;font-size:.92rem;white-space:nowrap}.teacher.current{color:#067055}.divide{height:20px;width:1px;background:#d7e1db}.profile{border-radius:50%;width:34px;height:34px;color:#2d634d;font-weight:650;background:#e4eddf}.shell{padding:29px 0 18px}.crumb{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:560;color:#63756d}.course-dot{width:7px;height:7px;background:#438b70;border-radius:2px}.slash{color:#a3aea6}.intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:11px 0 23px}.intro h1,.pageheading h1{font-weight:750;font-size:clamp(2rem,3.1vw,3.05rem);letter-spacing:-.065em;line-height:1.23}.intro p,.pageheading p{margin-top:8px;color:#5d6b64;line-height:1.6}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;padding:9px 16px;border-radius:8px;font-size:.91rem;font-weight:580;min-height:40px;line-height:1.35;white-space:nowrap}.outline{border-color:#cdd9d2;background:#fff}.outline:hover,.iconbtn:hover,.presets button:hover{background:#edf4ee}.solid{background:#126f56;color:white;border-color:#126f56}.solid:hover{background:#0d5b46}.wide{width:100%}.panel,.scope,.metric,.sheet{border-radius:15px;border:1px solid #d9e1dc;background:#fff;box-shadow:0 2px 5px #243f2a04}.panel{padding:21px 23px}.scope{display:flex;flex-direction:column;background:#0b202a;color:#f5fbfc;overflow:hidden;border-color:#1e3942;position:relative;background-image:radial-gradient(ellipse at 53% 46%,#173640 0,#102932 44%,#0b1f28 82%)}.scopehead,.scopefoot,.paneltitle,.titleline{display:flex;align-items:center}.scopehead,.scopefoot,.paneltitle{justify-content:space-between;gap:10px}.scopehead{padding:20px 22px 0;position:relative;z-index:1}.titleline{gap:10px}.titleline>i{color:#3b6a58}.scopehead .titleline>i{color:#79e3c8}.scope h2,.panel h2,.sheet h2{font-size:1.12rem;line-height:1.45;letter-spacing:-.03em}.scopebadge{display:flex;align-items:center;gap:7px;font-size:.76rem;color:#b6d5cc;background:#1d3840;border:1px solid #39525a;border-radius:5px;padding:4px 8px}.scopebadge b{font-weight:500}.scopebadge span{width:6px;height:6px;background:#76cab1;border-radius:50%}.plot{position:relative;min-height:228px;flex:1;margin:4px 5px 0}.plot canvas{position:absolute;inset:0;width:100%;height:100%}.scopefoot{padding:10px 21px 15px;gap:8px;border-top:1px solid #98b9b919;background:#0a202733}.legend{display:flex;gap:18px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px;color:#d3dedf;font-size:.78rem;white-space:nowrap}.sw{width:14px;height:3px;border-radius:2px}.incoming{background:#64e9cc}.scattered{background:#bdadff}.recoil{background:#f8bf74}.play{border:1px solid #5e777b;background:#244047;color:#f2faf8;border-radius:7px;display:flex;align-items:center;gap:6px;padding:7px 11px;font-size:.8rem;white-space:nowrap}.play:hover{background:#325159}.play i[data-ico] svg{width:15px;height:15px}.controls{display:flex;flex-direction:column}.controls .paneltitle{margin-bottom:15px}.iconbtn{border:0;border-radius:6px;background:transparent;color:#61756a;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px}.param{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.91rem;font-weight:570}.param em{font-family:Georgia,serif;font-size:1rem;color:#6f7f75;margin-left:3px;font-weight:400}.num{display:flex;align-items:baseline;gap:3px;color:#326754;border:1px solid #d8e3dc;background:#f6f9f6;border-radius:6px;padding:3px 7px}.num span{font-size:.76rem}.num input{background:transparent;border:0;color:#185a45;font:600 .98rem ui-monospace,Consolas,monospace;width:3ch;text-align:right;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{appearance:none}.controls input[type=range]{--fill:50%;display:block;width:100%;height:18px;margin:8px 0 0;appearance:none;background:transparent;cursor:pointer}.controls input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,#218461 var(--fill),#dfe8e1 var(--fill))}.controls input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:#fff;border:3.5px solid #207e5e;box-shadow:0 1px 3px #102c2333}.controls input[type=range]::-moz-range-track{height:5px;background:#dfe8e1}.controls input[type=range]::-moz-range-progress{background:#218461;height:5px}.ends,.presets{display:flex;align-items:center;font-size:.76rem;color:#68796f}.ends{justify-content:space-between;font-family:ui-monospace,Consolas,monospace}.second{margin-top:13px}.presets{gap:6px;margin:15px 0 15px}.presets span{margin-right:auto}.presets button,.suggest button{font-size:.8rem;line-height:1.4;padding:4px 9px;border:1px solid #d9e4de;background:#fff;border-radius:6px;color:#426353}.presets button.active{background:#e3f1e7;border-color:#8cb79c;color:#175a40}.controls>.btn{margin-top:auto}.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 20px}.metric{padding:16px 17px 14px;position:relative}.metric .top{display:flex;align-items:center;gap:9px;color:#53665d;font-size:.86rem;font-weight:550}.symbol{width:27px;height:25px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#246c57;background:#e3f2e9;font:italic 600 1rem Georgia,serif}.metric:nth-child(2) .symbol{background:#edebfa;color:#6a57a9}.metric:nth-child(3) .symbol{background:#e6eef8;color:#456c9c}.metric:nth-child(4) .symbol{background:#fcf0dc;color:#996626}.metric strong{font:600 clamp(1.45rem,2.1vw,2.05rem) ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:-.06em;display:inline-block;margin-top:7px;color:#1e332a;font-variant-numeric:tabular-nums}.metric small{margin-left:7px;color:#65736a;font-size:.85rem}.assistanticon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#def0de;color:#217154}.assistanticon i[data-ico] svg{width:23px;height:23px}.paneltitle small{font-size:.76rem;color:#6b7b70}.agentcard .paneltitle{margin-bottom:13px}.chat{font-size:.9rem;line-height:1.75;display:flex;flex-direction:column;gap:9px;max-height:230px;overflow:auto}.bubble{border-radius:3px 10px 10px 10px;background:#f0f5ef;color:#2b4436;padding:10px 13px;white-space:pre-line;overflow-wrap:anywhere;align-self:flex-start}.bubble.user{background:#e0f0e7;align-self:flex-end;border-radius:10px 3px 10px 10px}.suggest{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.suggest button:hover{background:#edf4ef}.ask{border:1px solid #cbd8d0;display:flex;gap:4px;padding:5px;border-radius:9px;align-items:center}.ask:focus-within{border-color:#258867}.ask input{min-width:0;border:0;border-radius:4px;outline:none;flex:1;padding:6px;font-size:.9rem;color:#253b31;background:transparent}.ask button{background:#176c50;color:white;border:0;border-radius:6px;width:32px;height:32px;display:grid;place-items:center}.ask i[data-ico] svg{width:16px;height:16px}.progressnum,.statuschip,.tag{font-size:.77rem;color:#3e6a52;background:#edf4ec;border:1px solid #dbe9da;border-radius:5px;padding:3px 7px;font-weight:540}.challenge .paneltitle{margin-bottom:8px}.taskrow{border:0;border-top:1px solid #e6eae6;background:white;display:flex;width:100%;align-items:center;text-align:left;padding:11px 0;gap:12px}.taskrow:first-child{border-top:0}.taskrow:hover{color:#167153}.taskindex{border-radius:50%;border:1px solid #ccd6ce;width:26px;height:26px;display:grid;place-items:center;font:.8rem ui-monospace,Consolas,monospace;color:#65786e;flex-shrink:0}.taskrow.done .taskindex,.taskrow.next .taskindex{color:#186347;background:#e5f1e6;border-color:#b5d5bf}.taskrow b{font-size:.92rem;font-weight:580}.taskrow small{margin-left:auto;color:#6e7d73;white-space:nowrap}.taskrow>i{color:#8b9b90}.taskrow i svg{width:14px;height:14px}footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dae3db;margin-top:26px;padding:15px 1px 0;color:#738078;font-size:.77rem}footer span{display:flex;align-items:center;gap:6px}footer i[data-ico] svg{width:15px;height:15px}.pageheading{margin:10px 0 20px}.pageheading .crumb{margin-bottom:12px}.sheet{padding:22px;margin-bottom:15px}.sheet h2{margin-bottom:12px}.sheet p,.sheet li,.prose p,.prose li{line-height:1.75}.muted,.small{color:#64756b}.small{font-size:.86rem}.sheetrow,.actions,.fieldhead,.sampletoolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{justify-content:flex-start;margin:12px 0}.sheetrow h2{margin:0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.field{display:block;margin:15px 0 10px;font-weight:600;font-size:.94rem}.field small{font-weight:400;color:#607267}.entry,textarea,select{padding:9px 11px;border:1px solid #c9d6cd;border-radius:7px;background:#fcfdfb;color:#253c2e;width:100%;line-height:1.5}textarea{min-height:76px;resize:vertical}.choice{display:flex;gap:9px;align-items:baseline;background:#fbfcfa;border:1px solid #d8e2db;border-radius:8px;margin:8px 0;padding:10px 12px;line-height:1.5;cursor:pointer}.choice:has(input:checked){background:#edf6ed;border-color:#6da789}.choice input{accent-color:#167657}.feed{background:#eef5ed;border-left:3px solid #659e74;border-radius:4px;padding:11px 13px;margin:12px 0;line-height:1.65}.feed.warn{background:#fff5e5;border-color:#c48e35;color:#704d1d}.empty{padding:16px 0;color:#63766a;line-height:1.7}.scrolltable{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:.88rem}td,th{padding:10px 9px;border-bottom:1px solid #e1e8e2}th{color:#586b60;font-weight:550;background:#f4f7f3}td.long{white-space:normal;min-width:180px;overflow-wrap:anywhere}.summarygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.summarygrid>div{padding:14px;border:1px solid #dce6dd;border-radius:9px;background:#f7faf5}.summarygrid b{display:block;font:650 1.45rem ui-monospace,Consolas,monospace;color:#285b43}.summarygrid small{color:#67796d}.record{padding:12px 0;border-top:1px solid #e2e9e1;line-height:1.6;font-size:.92rem}.record small{display:block;color:#728175}.record p{white-space:pre-wrap;overflow-wrap:anywhere}.notelist{padding-inline-start:22px}.quietbtn{background:none;border:0;color:#166b52;padding:5px;text-decoration:underline;text-underline-offset:3px}.sampletoolbar{margin-top:13px}.formula{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;background:#edf4ed;border:1px solid #d7e5d9;padding:12px;border-radius:6px;color:#1f503a;margin:9px 0}.prose h3{margin:16px 0 5px;font-size:1.02rem}.prose ul,.prose ol{margin:5px 0;padding-left:22px}.prose a{word-break:break-word}.prose p{margin:7px 0}.toast{pointer-events:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(10px);background:#183b2e;color:white;padding:10px 16px;border-radius:8px;opacity:0;transition:.15s;z-index:100;font-size:.9rem;max-width:90vw}.toast.show{opacity:1;transform:translateX(-50%)}dialog{background:#fff;color:#1a3024;border:1px solid #d0ded4;border-radius:15px;padding:0;width:min(580px,calc(100% - 24px));max-height:86vh;box-shadow:0 22px 80px #13261d36}dialog::backdrop{background:#10271f67;backdrop-filter:blur(3px)}.modalhead{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e9e4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:1}.modalhead h2{font-size:1.17rem}#dlgBody{padding:17px 21px 22px}.taskstep{margin-bottom:9px;color:#557760;font-size:.82rem;font-weight:600}.question{font-size:1.02rem;line-height:1.65;margin:6px 0 13px}.hintbox{margin-top:12px;font-size:.88rem;line-height:1.7}.hintbox summary{cursor:pointer;color:#366e4d}.filelabel{cursor:pointer}.filelabel:focus-within{outline:3px solid #38a392}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#fff;border:1px solid #d2dfd5;border-radius:6px;padding:6px 9px;font-size:.85rem}.tabs .active{background:#e3efe4;color:#205c39;border-color:#94bba0}.stack{display:flex;flex-direction:column;gap:10px}.stack .btn{align-self:flex-start}[hidden]{display:none!important}
+@media(min-width:1550px){.plot{min-height:270px}.controls{padding:25px}.second{margin-top:22px}.presets{margin:22px 0}}@media(max-width:970px){.bar,.shell{width:calc(100% - 38px)}.bar{gap:26px}.bar nav{gap:15px}.panel{padding:17px}.scopehead{padding:17px 16px 0}.scopefoot{padding:10px 13px}.legend{gap:9px}.metric{padding:13px}}
+@media(max-width:720px){.mast{height:auto}.bar,.shell{width:calc(100% - 28px)}.bar{flex-wrap:wrap;gap:0;min-height:59px}.brand{margin:11px 0}.brandmark{height:32px;width:32px}.barend{order:1;margin-left:auto;gap:10px}.bar nav{order:2;width:100%;gap:23px;height:39px}.bar nav button{font-size:.86rem}.shell{padding-top:20px}.intro{margin:9px 0 16px;align-items:flex-start}.intro p{font-size:.89rem}.intro .btn{padding:6px 8px;font-size:.79rem;min-height:33px;gap:4px}.intro .btn svg{width:15px;height:15px}.topgrid,.lowergrid,.twocol{grid-template-columns:1fr;gap:12px}.plot{min-height:232px}.controls .paneltitle{margin-bottom:8px}.readouts{grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}.metric{padding:11px 14px}.metric strong{font-size:1.55rem}.scopefoot{flex-wrap:wrap}.summarygrid{gap:6px}.summarygrid>div{padding:9px}.sheet{padding:16px}.teacher{font-size:.85rem}.taskrow{padding:12px 0}.panel .paneltitle h2,.scope h2{font-size:1.02rem}.legend{gap:9px}.legend span{font-size:.73rem}.play{padding:6px 7px}.sw{width:11px}.scopehead{padding:15px 13px 0}footer{font-size:.72rem}.sr-only-small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .headbuttons{margin:0}.mailcode,.mailfilters{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:14px}.mailcode{justify-content:space-between;padding:10px 14px;background:#edf5ee;border-radius:8px}.mailcode strong{font:600 1.1rem ui-monospace,Consolas,monospace;color:#225f49;letter-spacing:.04em}.mailcode .actions{margin:0}.mailfilters label{flex:1;min-width:140px;font-size:.86rem;color:#51685a}.mailfilters input,.mailfilters select{margin-top:4px}.classroom .sheetrow p{margin-top:6px}#sendError,#restoreErr{color:#864817;line-height:1.6;margin-top:8px}.relaycheck{font-size:.86rem;line-height:1.6}.headbuttons .btn{min-height:38px}@media(max-width:680px){.intro{flex-wrap:wrap}.headbuttons{width:100%}.mailfilters label{min-width:125px}.mailcode strong{font-size:1rem}}
+
+
+/* Experiment and tutor share a work area. */
+:root{--ink:#163f35;--accent:#0b715b;--line:#dce6df}
+body{background:#f3f7f5}
+.bar,.shell{max-width:1320px}
+.mast{height:64px}.shell{padding-top:23px}
+.intro{margin:7px 0 19px}.intro h1,.pageheading h1{letter-spacing:-.04em;font-size:clamp(1.85rem,2.8vw,2.48rem)}
+.intro p{margin-top:6px;font-size:.94rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(365px,1fr);gap:18px;align-items:start}
+.bench,.side{display:flex;flex-direction:column;min-width:0;gap:14px}
+.bench,.agentcard,.challenge{scroll-margin-top:14px}
+.scope,.panel,.sheet,.readouts{box-shadow:0 3px 10px #183e3005;border-radius:16px}
+.bench .scope{border-radius:16px 16px 0 0;border-bottom:0}
+.scopehead{padding:16px 20px 0}.scopefoot{padding:11px 19px}
+.plot{min-height:clamp(235px,18.5vw,285px)}
+.readouts{margin:-14px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #d6e1db;border-radius:0 0 16px 16px;background:white;padding:14px 0}
+.readouts .metric{padding:0 clamp(9px,1.4vw,22px);border:none;box-shadow:none;border-radius:0}
+.readouts .metric+.metric{border-left:1px solid #e0e8e3}
+.metric strong{font:620 clamp(1.2rem,1.84vw,1.7rem) 'Cascadia Mono',Consolas,monospace;letter-spacing:-.05em}
+.metric .top{font-size:.8rem;gap:6px;white-space:nowrap}.metric small{font-size:.77rem;margin-left:4px}
+.symbol{width:24px;height:22px;font-size:.93rem}
+.controls{padding:15px 21px 17px}.controls .paneltitle{margin-bottom:12px}
+.controls .second{margin-top:0}.paramgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.3vw,48px)}
+.controlrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:15px;border-top:1px solid #e7ede8;padding-top:12px}
+.presets,.controlrow .presets{margin:0;gap:7px}.presets span{margin-right:4px}.presets button{padding:5px 10px}
+.param input{min-width:3.6ch}.param label{font-size:.88rem}
+.panel.agentcard{padding:17px 18px 16px;position:relative;background:linear-gradient(132deg,#e3f4ec 0%,#f4fbf8 15%,white 41%);border-color:#cbded6}
+.assistanticon{background:linear-gradient(140deg,#1d9076,#0d594b);color:white;box-shadow:0 2px 6px #16504220}
+.agentcard .titleline{gap:11px}.agentcard h2{color:var(--ink)}#contextLine{color:#467363}
+.agentcard .paneltitle{margin-bottom:14px}
+.chat{line-height:1.65;max-height:222px;font-size:.895rem;scrollbar-width:thin;overscroll-behavior:contain}
+.bubble{background:#f3f6f5;color:#214339;flex:none}.bubble.user{background:#dff3eb;color:#14594c}
+.chat>.welcome{background:transparent;padding:0 2px 3px;line-height:1.78;color:#29463e}
+#coachAction{margin-top:12px}
+.guide{padding:12px 13px;background:#f1f8f5;border:1px solid #d6e9df;border-radius:11px;color:#245646}
+.guide strong{display:block;line-height:1.55;font-size:.89rem}.guide p{line-height:1.65;font-size:.84rem;color:#425d54;margin-top:4px}
+.guide small{display:block;font-size:.75rem;margin-bottom:4px;color:#457c68}
+.guidetools{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.guidetools button{border:1px solid #b7d5c6;color:#18644f;background:white;border-radius:7px;padding:6px 10px;font-size:.8rem;font-weight:540;line-height:1.4}
+.guidetools .prime{background:#126f56;color:white;border-color:#126f56}
+.guidetools button:hover{border-color:#196954;box-shadow:0 2px 5px #245b4025}
+.guidetools .exit{background:none;border-color:transparent;font-weight:400;color:#4d6b61;margin-left:auto;padding-inline:3px}
+.guide table{font-size:.8rem;white-space:normal;font-variant-numeric:tabular-nums;margin-top:5px}
+.guide td,.guide th{padding:4px 3px;text-align:right;background:none;border-color:#d9e8df}
+.guide th:first-child,.guide td:first-child{text-align:left}
+.suggest{margin:12px 0 10px}.suggest button{padding:5px 9px;border-radius:16px;color:#326d5b}
+.ask{border-color:#c6d9cf;background:#fff;border-radius:11px}.ask button{border-radius:8px}
+.panel.challenge{padding:16px 19px 8px}
+.taskrow{padding:10px 0;gap:9px}.taskrow b{font-size:.89rem}.taskrow small{font-size:.76rem}
+.taskrow.next .taskindex{background:var(--accent);color:#fff;border-color:var(--accent)}
+.delivery{text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}#participantBadge,#deliveryBadge{border:0;background:transparent;color:var(--accent);font-size:.82rem;margin:-5px 0 10px;max-width:100%;overflow-wrap:anywhere}
+.jump,.jumpbar{display:none}
+@media(max-width:1120px){
+ .bar,.shell{width:calc(100% - 36px)}.workspace{gap:13px;grid-template-columns:minmax(0,1.6fr) minmax(342px,1fr)}
+ .panel.agentcard,.controls{padding:15px}.paramgrid{gap:16px}.param em{display:none}.metric .top{font-size:.76rem}.readouts .metric{padding:0 9px}
+ .legend{gap:11px}.taskrow{gap:7px}.taskrow b{font-size:.86rem}.challenge .taskrow>i{display:none}
+}
+@media(max-width:910px){
+ .workspace{grid-template-columns:minmax(0,1fr);gap:14px}.bar,.shell{max-width:760px}.param em{display:inline}
+ .jumpbar{position:sticky;top:0;z-index:3;display:flex;align-items:stretch;background:#f3f7f5;padding:6px 0 10px;margin-top:-10px;gap:6px}
+ .jumpbar button{display:flex;flex:1;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:8px 4px;font-size:.86rem;border:1px solid var(--line);background:#fff;color:#46675b}
+ .jumpbar button.picked{color:#0a624e;background:#dff2e9;border-color:#b9dcca;font-weight:650}
+ .jumpbar i[data-ico] svg{width:16px;height:16px}
+ .bench,.agentcard,.challenge{scroll-margin-top:56px}.paramgrid{gap:28px}.suggest{gap:9px}
+ .taskrow{padding:13px 0}.chat{max-height:270px}.plot{min-height:245px}
+}
+@media(max-width:720px){
+ .mast{height:auto}.shell,.bar{width:calc(100% - 26px)}.shell{padding-top:15px}.intro{gap:10px;align-items:flex-start;flex-wrap:wrap}
+ .intro p{font-size:.87rem}.headbuttons{width:auto;gap:7px}.headbuttons .btn{min-height:33px}.headbuttons button i{display:none}
+ .scopehead{padding:14px 14px 0}.scopefoot{padding:9px 12px;gap:8px}.plot{min-height:205px}
+ .metric strong{font-size:1.17rem}.legend span{font-size:.7rem;gap:4px}
+ .paramgrid{gap:14px}.param em{display:none}.readouts .metric{padding:0 8px}
+ .sheet{padding:15px}.twocol{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .intro{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:9px;margin-bottom:14px}
+ .intro p{display:none}.intro h1{font-size:1.72rem}.intro .btn{font-size:.78rem;padding:6px 8px}
+ .headbuttons{gap:5px}.crumb{font-size:.77rem}.paramgrid{grid-template-columns:1fr}
+ .plot{min-height:190px}.scopebadge{padding:3px 6px;font-size:.7rem}.legend{gap:7px}.legend .sw{width:8px}.scopefoot{gap:4px}.play{font-size:.73rem;padding:5px;gap:3px}
+ .readouts{grid-template-columns:1fr 1fr;row-gap:12px;padding:12px 0}.readouts .metric{padding:0 14px}
+ .readouts .metric:nth-child(3){border-left:none}.metric strong{margin-top:3px;font-size:1.31rem}
+ .controlrow .presets{gap:4px}.presets span{display:none}.presets button{padding:6px 8px}.controlrow .btn{font-size:.81rem;padding:6px 9px;min-height:33px}
+ .panel.challenge,.panel.agentcard,.controls{padding:13px}.panel.challenge{padding-bottom:4px}
+ .param em{display:inline}.ask input,.entry,textarea,select{font-size:16px}.suggest{gap:5px}.suggest button{font-size:.77rem;padding:5px 8px}
+ .twocol>*,.summarygrid>*{min-width:0}.sheet .actions{gap:6px}.sheet .btn{font-size:.81rem;padding:8px 10px}
+}
+@media(max-width:365px){.intro h1{font-size:1.42rem}.intro .btn{padding-inline:5px}.legend .sw{width:5px}.play i[data-ico]{display:none}.controlrow .btn i{display:none}.bar nav{gap:14px}.scopefoot{padding:9px 6px}.taskrow small{display:none}}
 </style></head>
 <body>
 <header class="mast"><div class="bar">
@@ -16,26 +104,34 @@
 <main id="content" class="shell">
 <section id="lab" class="view">
 <div class="crumb"><span class="course-dot"></span>基础物理学 B(2)<span class="slash">/</span>量子物理</div>
-<div class="intro"><div><h1>康普顿效应</h1><p>改变入射能量与散射角，观察一次光子与电子的碰撞。</p></div><div class="actions headbuttons"><button data-mail="send" class="btn solid"><i data-ico="send"></i>提交给教师</button><button id="manualBtn" class="btn outline"><i data-ico="book"></i>实验手册</button></div></div>
-<div class="topgrid">
+<div class="intro"><div><h1>康普顿效应</h1><p>光子改变传播方向后，有多少能量传给了电子？</p></div><div class="actions headbuttons"><button data-mail="send" class="btn solid"><i data-ico="send"></i>提交给教师</button><button id="manualBtn" class="btn outline"><i data-ico="book"></i>实验手册</button></div></div>
+<div class="delivery"><button id="participantBadge" data-mail="identity" hidden></button><button id="deliveryBadge" data-go="journal" hidden></button></div>
+<div class="jumpbar" aria-label="实验区导航"><button data-jump="bench" class="picked"><i data-ico="wave"></i>观测台</button><button data-jump="assistant"><i data-ico="spark"></i>光子助教</button><button data-jump="challenges"><i data-ico="route"></i>探究任务</button></div>
+<div class="workspace"><div class="bench" id="bench">
 <section class="scope"><div class="scopehead"><div class="titleline"><i data-ico="wave"></i><h2>散射观测台</h2></div><span class="scopebadge"><span></span><b id="scopeStatus">轨迹预览</b></span></div>
 <div class="plot"><canvas id="scene" role="img" aria-label="光子入射、光子散射和电子反冲的平面轨迹"></canvas></div>
 <div class="scopefoot"><div class="legend"><span><b class="sw incoming"></b>入射光子</span><span><b class="sw scattered"></b>散射光子</span><span><b class="sw recoil"></b>反冲电子</span></div><button id="play" class="play"><i data-ico="play"></i><span>播放散射</span></button></div></section>
+<div class="readouts" id="readouts"></div>
 <section class="panel controls"><div class="paneltitle"><div class="titleline"><i data-ico="sliders"></i><h2>实验参数</h2></div><button id="reset" class="iconbtn" title="恢复默认参数" aria-label="恢复默认参数"><i data-ico="reset"></i></button></div>
+<div class="paramgrid"><div>
 <div class="param"><label for="energy">入射光子能量 <em>E₀</em></label><div class="num"><input type="number" id="energyN" aria-label="入射光子能量数值" min="10" max="500" step="1" value="100"><span>keV</span></div></div>
 <input type="range" id="energy" aria-label="入射光子能量" min="10" max="500" step="1" value="100"><div class="ends"><span>10 keV</span><span>500 keV</span></div>
+</div><div>
 <div class="param second"><label for="angle">光子散射角 <em>θ</em></label><div class="num"><input type="number" id="angleN" aria-label="光子散射角数值" min="0" max="180" step="1" value="60"><span>°</span></div></div>
 <input type="range" id="angle" aria-label="光子散射角" min="0" max="180" step="1" value="60"><div class="ends"><span>0°</span><span>180°</span></div>
-<div class="presets" aria-label="快捷角度"><span>快捷角度</span><button data-angle="0">0°</button><button data-angle="90">90°</button><button data-angle="180">180°</button></div>
-<button id="sample" class="btn solid wide"><i data-ico="pin"></i>记录本组数据</button></section></div>
-<div class="readouts" id="readouts"></div>
-<div class="lowergrid">
-<section class="panel agentcard"><div class="paneltitle"><div class="titleline"><span class="assistanticon"><i data-ico="spark"></i></span><div><h2>光子助教</h2><small>随当前实验参数解答</small></div></div><button class="iconbtn" id="agentInfo" aria-label="查看助教能力" title="查看助教能力"><i data-ico="info"></i></button></div>
+</div></div>
+<div class="controlrow"><div class="presets" aria-label="快捷角度"><span>快捷角度</span><button data-angle="0">0°</button><button data-angle="90">90°</button><button data-angle="180">180°</button></div>
+<button id="sample" class="btn solid"><i data-ico="pin"></i>记录本组数据</button></div></section>
+</div>
+<div class="side">
+<section class="panel agentcard" id="assistant"><div class="paneltitle"><div class="titleline"><span class="assistanticon"><i data-ico="spark"></i></span><div><h2>光子助教</h2><small id="contextLine"></small></div></div><button class="iconbtn" id="agentInfo" aria-label="查看助教能力" title="查看助教能力"><i data-ico="info"></i></button></div>
 <div id="chat" class="chat" role="log" aria-live="polite"></div>
-<div class="suggest" id="suggest"><button>解释当前结果</button><button>分析我的实验</button><button>针对我出题</button></div>
-<form id="askForm" class="ask"><input id="ask" maxlength="400" aria-label="向光子助教提问" placeholder="输入问题，或让助教调整实验参数…" autocomplete="off"><button type="submit" aria-label="发送问题" title="发送问题"><i data-ico="send"></i></button></form></section>
-<section class="panel challenge"><div class="paneltitle"><div class="titleline"><i data-ico="route"></i><h2>探究任务</h2></div><span class="progressnum" id="taskCount"></span></div><div id="taskList"></div></section>
-</div></section>
+<div id="coachAction"></div><div class="suggest" id="suggest"><button>解读参数</button><button>分析记录</button><button>针对我出题</button></div>
+<form id="askForm" class="ask"><input id="ask" maxlength="400" aria-label="向光子助教提问" placeholder="例如，把散射角调到 120°" autocomplete="off"><button type="submit" aria-label="发送问题" title="发送问题"><i data-ico="send"></i></button></form></section>
+
+<section class="panel challenge" id="challenges"><div class="paneltitle"><div class="titleline"><i data-ico="route"></i><h2>探究任务</h2></div><span class="progressnum" id="taskCount"></span></div><div id="taskList"></div></section>
+</div></div></section>
+
 <section class="view" id="journal" hidden></section><section class="view" id="review" hidden></section><section class="view" id="teacher" hidden></section>
 <footer><span><i data-ico="wave"></i> 光子实验室</span><span>基础物理学 B(2) · 课后探究</span></footer>
 </main>
@@ -59,7 +155,7 @@ function joinDB(a,b){
  if((person.modified||0)>(old.modified||0)){old.name=person.name;old.modified=person.modified}
  if(validIdentity(person)){old.studentNo=person.studentNo;old.teachingClass=person.teachingClass;old.lastReceived=Math.max(old.lastReceived||0,person.lastReceived||0)}
  const ev=new Map(old.events.map(e=>[e.id,e]));for(const e of person.events)if(!ev.has(e.id))ev.set(e.id,e);
- old.events=[...ev.values()].sort((x,y)=>x.t-y.t||x.id.localeCompare(y.id))}
+ old.events=[...ev.values()].sort((x,y)=>x.t-y.t)}
  return {v:1,people:[...map.values()]}}
 function save(){try{db=joinDB(readStore(),db);localStorage.setItem(KEY,JSON.stringify(db))}catch{if(!ephemeral){ephemeral=true;setTimeout(()=>toast('本机存储不可用，请在离开前导出学习记录。'),20)}}}
 let active;try{active=sessionStorage.getItem(PREFIX+'active')||localStorage.getItem(PREFIX+'active')}catch{}
@@ -90,7 +186,7 @@ function renderValues(){for(const [id,v,min,max] of [['energy',E,10,500],['angle
  const f=physics(E,A);
  const vals=[['λ₀','入射波长',f.lin,'pm'],['Δλ','波长位移',f.dl,'pm'],['E′','散射光子能量',f.out,'keV'],['T','反冲电子动能',f.kin,'keV']];
  $('#readouts').innerHTML=vals.map(([s,l,v,u])=>'<div class="metric"><div class="top"><span class="symbol">'+s+'</span>'+l+'</div><strong>'+fmt(v)+'</strong><small>'+u+'</small></div>').join('');
- $('#scene').setAttribute('aria-label','光子从左向右入射，散射角 '+A+' 度，'+(A?'电子反冲角 '+fmt(f.phi,1)+' 度。':'电子无反冲。'));drawScene()}
+ $('#scene').setAttribute('aria-label','光子从左向右入射，散射角 '+A+' 度，'+(A?'电子反冲角 '+fmt(f.phi,1)+' 度。':'电子无反冲。'));drawScene();renderCoach()}
 function setParams(e,a,source,record=true){if(e===E&&a===A){renderValues();return}const fromE=E,fromA=A;E=e;A=a;stopPlay();renderValues();if(record)add('params',{e:E,a:A,fromE,fromA,source})}
 function recordSample(){const f=physics(E,A), list=events('sample');const item=add('sample',{e:E,a:A,lin:f.lin,lout:f.lout,dl:f.dl,out:f.out,kin:f.kin,n:list.length+1});toast('已将第 '+(list.length+1)+' 组数据加入学习记录');renderTasks();return item}
 let moving=false,start=0,raf=0;
@@ -110,7 +206,7 @@ function drawScene(progress=null){
  for(let x=cx%48;x<w;x+=48)for(let y=cy%48;y<h;y+=48)point(x,y,.8,'#92c6c72c');
  line(pad*.65,cy,w-pad*.55,cy,'#99c7c648',1,[4,5]);line(cx,9,cx,h-8,'#8bb8b331',1,[3,5]);
  function txt(s,x,y,col,align='left',size=12,mono=false){c.save();c.font=(mono?'500 ':'500 ')+size+'px '+(mono?'Consolas, monospace':'"Microsoft YaHei", system-ui, sans-serif');c.fillStyle=col;c.textAlign=align;c.shadowColor='#0c242b';c.shadowBlur=4;c.fillText(s,x,y);c.restore()}
- txt('x',w-pad*.52,cy-7,'#92abae','right',12,true);txt('y',cx+7,13,'#92abae','left',12,true);
+ if(A>12&&A<165)txt('x',w-pad*.52,cy-7,'#92abae','right',12,true);if(Math.abs(A-90)>18)txt('y',cx+7,13,'#92abae','left',12,true);
  const L=(ang)=>{const dx=Math.cos(ang),dy=Math.sin(ang);return Math.min(dx>.001?(w-pad-cx)/dx:dx<-.001?(pad-cx)/dx:Infinity,dy>.001?(h-18-cy)/dy:dy<-.001?(14-cy)/dy:Infinity)};
  function path(ax,ay,dir,len,col,amp,period,phase=0,dashed=false){c.save();c.translate(ax,ay);c.rotate(dir);
  const stops=c.createLinearGradient(0,0,Math.max(len,1),0);stops.addColorStop(0,col+'44');stops.addColorStop(.5,col+'ce');stops.addColorStop(1,col+'77');
@@ -125,18 +221,17 @@ function drawScene(progress=null){
  if(A){c.save();c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,rad,-th,0);c.closePath();c.fillStyle='#b7abff14';c.fill();c.beginPath();c.arc(cx,cy,rad,-th,0);c.strokeStyle='#bdabf594';c.lineWidth=1.4;c.stroke();c.restore()}
  const centerGlow=c.createRadialGradient(cx,cy,1,cx,cy,30);centerGlow.addColorStop(0,'#86f2c949');centerGlow.addColorStop(1,'#78e2ce00');point(cx,cy,30,centerGlow);
  c.beginPath();c.arc(cx,cy,15,0,Math.PI*2);c.strokeStyle='#71c9ad77';c.stroke();point(cx,cy,9,'#85d9b9');txt('e⁻',cx,cy+3,'#154632','center',11,true);
- const tx=Math.max(pad+28,Math.min(w-pad-28,cx+(rad+18)*Math.cos(th/2))),ty=cy-(rad+11)*Math.sin(th/2)+(A<18?-17:2);
+ const tx=Math.max(pad+28,Math.min(w-pad-28,cx+(rad+18)*Math.cos(th/2))),ty=cy-(rad+11)*Math.sin(th/2)+(A<22?-36:2);
  txt('θ = '+A+'°',tx,ty,'#e0d7ff','center',w<420?12:14,true);
  const x1=cx+Math.cos(-th)*outs*.84,y1=cy+Math.sin(-th)*outs*.84;
  const x2=cx+Math.cos(ph)*rl*.83,y2=cy+Math.sin(ph)*rl*.83;
- txt('入射光子',left+3,cy+((rev)?25:-17),green,'left',w<420?11:13);
+ txt('入射光子',left+3,cy+((A>152)?25:-17),green,'left',w<420?11:13);
  const outLabelX=Math.max(pad+20,Math.min(w-pad-22,x1));
  txt('散射光子',outLabelX,Math.max(12,Math.min(h-5,y1-13)),violet,'center',w<420?11:13);
  if(!zero)txt('反冲电子',Math.min(w-pad-20,x2),Math.min(h-3,y2+16),gold,'center',w<420?11:13);
  if(zero)txt('无反冲',cx,cy+32,gold,'center',12);
  if(progress!==null){c.save();c.shadowBlur=14;if(p<.43){c.shadowColor=green;point(left+p/.43*(cx-left),cy,4,green)}else{const u=(p-.43)/.57;c.shadowColor=violet;point(cx+Math.cos(th)*outs*u,cy-Math.sin(th)*outs*u,4,violet);if(!zero){c.shadowColor=gold;point(cx+Math.cos(ph)*rl*u,cy+Math.sin(ph)*rl*u,3.8,gold)}}c.restore()}
 }
-
 
 const extraGuidance=['先把 θ 设为 0° 并读出 Δλ，再设为 180°。把各自位移加到同一入射波长上，比较两个和。','选 90°、50 keV 记录第一组，再选 90°、100 keV 记录第二组。核对除了能量，其他输入都没改变。','将 θ 写为度，使用角度模式求 cos θ。算出 1 − cos θ，再乘以 E₀/511 并加 1，最后用 E₀ 除以这个数。','逐项检查：散射前电子能近似看成静止吗？束缚能可忽略吗？从入射到观测是否只发生一次碰撞？'];
 const tasks=[
@@ -157,10 +252,10 @@ function route(p=person()){
  const i=nextTask(p);if(i>=0)return ['先做一次预测，再选取 0° 和 180° 对照。','保持散射角相同，取两个不同的入射能量，各记录一组数据。','把公式用于不同的入射能量，先估算散射光子的能量范围。','检查电子初态和碰撞次数，再判断模型能否使用。'][i];
  if(!attempts(p).some(x=>x.d.i===2&&x.d.ok&&!x.d.hinted))return '换一组定量迁移题，独立计算一次，再用仿真复核。';
  return '把你的推理写入实验笔记，并在自评中引用一组能支持结论的数据。'}
-function renderTasks(){const completed=tasks.filter((_,i)=>passed(i)).length;$('#taskCount').textContent=completed+' / 4 已完成';$('#taskList').innerHTML=tasks.map((t,i)=>'<button class="taskrow '+(passed(i)?'done':nextTask()===i?'next':'')+'" data-task="'+i+'"><span class="taskindex">'+(passed(i)?'✓':String(i+1).padStart(2,'0'))+'</span><b>'+t.name+'</b><small>'+(passed(i)?'已完成':nextTask()===i?'进入探究':'未完成')+'</small><i data-ico="chev"></i></button>').join('');icons($('#taskList'))}
+function renderTasks(){const completed=tasks.filter((_,i)=>passed(i)).length;$('#taskCount').textContent=completed+' / 4 已完成';$('#taskList').innerHTML=tasks.map((t,i)=>'<button class="taskrow '+(passed(i)?'done':nextTask()===i?'next':'')+'" data-task="'+i+'"><span class="taskindex">'+(passed(i)?'✓':String(i+1).padStart(2,'0'))+'</span><b>'+t.name+'</b><small>'+(passed(i)?'已完成':nextTask()===i?'进入探究':'未完成')+'</small><i data-ico="chev"></i></button>').join('');icons($('#taskList'));renderCoach()}
 let session=null,edge=Date.now(),touch=Date.now();
 for(const type of ['pointerdown','pointermove','keydown','wheel'])window.addEventListener(type,()=>touch=Date.now(),{passive:true});
-function tickTime(){const now=Date.now(),delta=Math.min(now-edge,3000);edge=now;if(session&&!document.hidden&&now-touch<60000)session.ms+=delta}
+function tickTime(){const now=Date.now(),delta=Math.min(now-edge,3000);edge=now;if(session&&!session.answered&&!document.hidden&&now-touch<60000)session.ms+=delta}
 setInterval(tickTime,1000);
 function flushTime(){tickTime();if(session){const sec=Math.round(session.ms/1000);if(sec>0)add('dwell',{i:session.i,seconds:sec,possible:sec>=45&&!session.answered});session.ms=0}}
 function stopTask(){flushTime();session=null;taskOpen=null}
@@ -172,7 +267,13 @@ function openTask(i){if(session)stopTask();taskOpen=i;touch=Date.now();edge=touc
  const pairs=i===1?'<div class="feed">需两组非零角度相同、入射能量不同的数据。已记录 '+samples.length+' 组。</div><div class="twocol"><label>第一组<select id="pair1" required><option value="">选择数据</option>'+samples.map(opt).join('')+'</select></label><label>第二组<select id="pair2" required><option value="">选择数据</option>'+samples.map(opt).join('')+'</select></label></div><button type="button" class="quietbtn" id="backExperiment">返回实验取数</button>':'';
  const opts=i===2?'<label class="field" for="transfer">散射光子能量 / keV</label><input type="number" id="transfer" class="entry" min="0" max="99999" step="any" required>':t.opts.map((v,k)=>'<label class="choice"><input type="radio" required name="answer" value="'+k+'">'+esc(v)+'</label>').join('');
  modal(t.name,'<p class="taskstep">探究任务 '+(i+1)+' / 4 · '+t.short+'</p><p class="question">'+q+'</p><form id="taskForm">'+pairs+opts+'<label class="field" for="why">你的判断依据 <small>记录预测、计算过程或实验观察</small></label><textarea id="why" required maxlength="1200" placeholder="我观察到…，因此…"></textarea><div class="actions"><button class="btn solid">'+(identityOf()?'检验并提交给教师':'检验答案')+'</button><button type="button" class="btn outline" id="askHint">给我提示</button><button type="button" class="quietbtn" id="stuck">标记卡点</button></div></form><div id="taskFeedback" aria-live="polite"></div>');
- if(i===1)$('#backExperiment').onclick=()=>{closeModal();go('lab');$('#energy').focus()};
+ if(i===1){
+ const g=guideState(),auto=g?.step===3?guideSamples(g):validPair();
+ if(auto.length===2){$('#pair1').value=auto[0].id;$('#pair2').value=auto[1].id}
+ $('#backExperiment').onclick=()=>{stopTask();closeModal();go('lab');jumpLab('bench')};
+ $('#backExperiment').insertAdjacentHTML('afterend','<button type="button" class="quietbtn" id="guideFromTask">让助教带我取数</button>');
+ $('#guideFromTask').onclick=()=>{stopTask();closeModal();ask('带我做对照');jumpLab('assistant')}
+ }
  $('#askHint').onclick=()=>{add('hint',{i,caseKey:key});$('#taskFeedback').innerHTML='<div class="feed">'+esc(hintPace(i)==='guided'?extraGuidance[i]:t.hint)+'</div>'};
  $('#stuck').onclick=()=>{const reason=$('#why').value.trim()||'学生主动标记卡点';add('stuck',{i,reason});$('#taskFeedback').innerHTML='<div class="feed warn">已记录这个卡点。'+esc(t.hint)+'</div>';add('hint',{i,caseKey:key})};
  $('#taskForm').onsubmit=ev=>{ev.preventDefault();const why=$('#why').value.trim();if(!why){$('#why').focus();return}
@@ -183,13 +284,17 @@ function openTask(i){if(session)stopTask();taskOpen=i;touch=Date.now();edge=touc
  err=Math.abs(sel-f.kin)<=.2?'把反冲动能当成了散射光子能量':sel>=pair[0]?'遗漏了光子传给电子的能量':'能量公式、角度或单位代入有误'}else err=t.errors[sel]||'尚需复核'}
  const hinted=i===2?person().events.some(x=>x.kind==='hint'&&x.d.i===2&&x.d.caseKey===key):events('hint').some(x=>x.d.i===i);
  add('answer',{i,ok,err,repair:ok?'':repair,why,answer:i===2?sel+' keV':t.opts[sel],ids,detail,caseKey:i===2?key:'',hinted});
- flushTime();session.answered=true;renderTasks();$('#taskForm').querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);
+ session.answered=true;flushTime();if(i===1&&ok)setGuide(null);renderTasks();$('#taskForm').querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);
  const nx=nextTask();$('#taskFeedback').innerHTML='<div class="feed '+(ok?'':'warn')+'"><b>'+(ok?'已验证':'再检查一下')+'</b><p>'+esc(ok?t.ok:err+'。'+repair)+'</p></div><div class="actions"><button class="btn solid" id="taskContinue">'+(ok&&nx>=0?'继续下一项':ok?'返回实验':i===2?'换一组数值再试':'重新作答')+'</button><button class="btn outline" id="taskToLab">回到观测台</button></div>';
+ if(!ok||nx===1){
+  const guided=nx===1&&ok||i===1&&!validPair().length;
+  $('#taskFeedback').insertAdjacentHTML('beforeend','<button class="btn outline" id="letCoach"><span style="width:17px">'+icon('spark')+'</span>'+(guided?'让助教带我取数':'让助教针对错因出题')+'</button>');
+  $('#letCoach').onclick=()=>{stopTask();closeModal();ask(guided?'带我做对照':'针对我出题');jumpLab('assistant')};
+ }
  $('#taskContinue').onclick=()=>ok?(nx>=0?openTask(nx):closeModal()):openTask(i);$('#taskToLab').onclick=closeModal;
- $('#taskFeedback').insertAdjacentHTML('beforeend','<p id="taskDelivery" class="small"></p><button class="quietbtn" data-mail="send">提交本次练习给教师</button>');if(validIdentity(identityOf()))void submitCurrent();
+ $('#taskFeedback').insertAdjacentHTML('beforeend','<p id="taskDelivery" class="small"></p>'+(validIdentity(identityOf())?'':'<button class="quietbtn" data-mail="send">提交本次练习给教师</button>'));if(validIdentity(identityOf()))void submitCurrent();
  $('#taskFeedback').scrollIntoView({block:'nearest'})}
 }
-
 
 const topics=[
  ['result','解释当前结果 当前参数 读数是多少 这个图怎么看 发生了什么 帮我算一下 数据分析 现在结果 计算波长和能量 演示结果'],
@@ -213,7 +318,7 @@ function sim(a,b){let dot=0,n1=0,n2=0;const idf=k=>Math.log(1+intentDocs.length/
 function intent(q){const v=grams(q),scores=intentDocs.map(d=>[d.key,sim(v,d.v)]).sort((a,b)=>b[1]-a[1]);return scores[0][1]>.235?scores[0][0]:'other'}
 const greetings=/^(你好|您好|嗨|hello|在吗|hi)[！!？?。.\s]*$/i;
 function tutor(question){
- const action=coachTurn(question);if(action)return action;
+ const action=guidedTurn(question)||coachTurn(question);if(action)return action;
  const q=question.toLowerCase().replace(/，/g,','),history=events('chat'),last=history.at(-1)?.d,old=person().events.filter(e=>e.kind==='params').at(-1)?.d;
  const cmd=/(设为|改为|改成|调为|设置|调到|调成|切换到|调至|设成|设到|调整到|增大到|减小到|固定在|换成|帮我调|把.+(?:改|调|设|增|减))/.test(q);
  let e=E,a=A,has=false;
@@ -225,36 +330,45 @@ function tutor(question){
  if(ang||looseA){a=+(ang||looseA)[1];has=true}
  if(/再|比刚才/.test(q)&&!/(改为|调到|增大到|减小到)/.test(q)){if(ang&&/(增大|增加|加上|调高|升高)/.test(q))a=A+Number(ang[1]);if(ang&&/(减小|减少|减去|调低|降低)/.test(q))a=A-Number(ang[1])}
  if(has&&(!Number.isFinite(e)||e<=0||a<0||a>180))return {key:'range',msg:'请给出大于零的入射能量，散射角取 0° 至 180°。例如“100 keV、90° 时的位移是多少？”'};
+ if(has&&Math.abs(e-transferCase()[0])<.01&&a===transferCase()[1]&&cmd)add('hint',{i:2,caseKey:transferCase().join('-')});
  if(cmd&&has){if(e<10||e>500||!Number.isInteger(a)||!Number.isInteger(e))return {key:'range',msg:'观测台能量旋钮支持 10–500 keV 的整数值，角度支持 0–180° 的整数值。也可以直接问小数参数的计算结果。'};
- setParams(e,a,'助教调参');return {key:'result',msg:'观测台已设为 '+e+' keV、'+a+'°。'+resultLine(physics(e,a))}}
+ setParams(e,a,'助教调参');return {key:'result',calcE:e,calcA:a,msg:'观测台已设为 '+e+' keV、'+a+'°。'+resultLine(physics(e,a))}}
  if(/(?:帮我|请|替我)?(?:记录|保存|记下|采集)(?:本组|这组|当前|一组|一下)(?:实验)?数据/.test(q)){recordSample();return {key:'data',msg:'当前数据已写入学习记录。改变一个变量，再记录一组，就可以做对照。'}}
  if(/和刚才|与刚才|相比刚才|和上次参数/.test(q)&&old){const prior=physics(old.fromE,old.fromA),cur=physics(E,A);return {key:'data',msg:'上次调参前为 '+prior.e+' keV、'+prior.a+'°，Δλ = '+fmt(prior.dl)+' pm。当前为 '+E+' keV、'+A+'°，Δλ = '+fmt(cur.dl)+' pm。散射光子能量由 '+fmt(prior.out)+' 变为 '+fmt(cur.out)+' keV。'}}
  if(greetings.test(q))return {key:'start',msg:'你好。你可以让我解释当前读数，也可以说“把角度调到 90°”，一起验证散射规律。'};
  const f=physics(e,a),context='在 '+fmt(e,Number.isInteger(e)?0:2)+' keV、'+a+'° 下，';
  let k=intent(q);if(/^(为什么|然后呢|再解释一下|能详细点吗|为什么呢)[?？。\s]*$/.test(q)&&last)k=last.key;
  if(/(推导|动量守恒|反冲角)/.test(q))k='momentum';if(/(最近|最后|刚记录|记录的).{0,10}(两组|数据)/.test(q))k='data';
- if(has&&(!/(为什么|为何|假设|条件|比较|推导|换算)/.test(q)))k='result';
+ if(has&&(!/(为什么|为何|假设|条件|比较|推导|换算|反冲角|动量)/.test(q)))k='result';
  const replies={
  result:()=>context+resultLine(f)+' 可以只改变角度，观察 Δλ 和电子动能是不是一起增长。',
  shift:()=>'Δλ = λC(1 − cos θ)，其中 λC ≈ 2.42631 pm。'+context+'位移为 '+fmt(f.dl)+' pm。固定 θ 时，改变入射能量会改变初始波长，但这项绝对位移保持不变。',
  energy:()=>context+'入射光子携带 '+fmt(e,2)+' keV，散射后保留 '+fmt(f.out)+' keV，余下 '+fmt(f.kin)+' keV 转为电子动能。由 E = hc/λ 可知，光子失去能量时波长变长。',
  momentum:()=>'取入射方向为 x 轴。动量守恒给出 pₑ,x = (E₀ − E′cos θ)/c，pₑ,y = −E′sin θ/c。能量守恒给出 Tₑ = E₀ − E′。代入 pₑ²c² = Tₑ² + 2Tₑmₑc² 并整理，得到 1/E′ − 1/E₀ = (1 − cos θ)/(mₑc²)。'+(a?'此时电子相对 +x 轴向下的夹角为 '+fmt(f.phi,1)+'°。':'此时电子动量为零，反冲角没有定义。'),
- limit:()=>'模型假定光子与一个初始静止的自由电子发生一次散射。真实材料中，当电子的束缚和初始运动影响很小时，可作近似；强束缚、热运动或多次散射会改变观测谱线。旋钮的范围只是本网页的实验设置。',
+ limit:()=>'模型假定光子与一个初始静止的自由电子发生一次散射。真实材料中，当电子的束缚和初始运动影响很小时，可作近似。强束缚、热运动或多次散射会改变观测谱线。旋钮的范围只是本网页的实验设置。',
  angle:()=>'0° 时没有动量转移，Δλ = 0。90° 时 Δλ = λC ≈ 2.426 pm。180° 时光子反向，Δλ = 2λC ≈ 4.853 pm。试把能量保持为 '+E+' keV，依次取这三个角度。',
  compare:()=>'先固定一个非零散射角（例如 90°），把入射能量分别设为 50 和 100 keV，各记录一组。对比两组的 Δλ，再对比两组的 E′。哪一个量保持不变？',
  data:()=>compareSamples(),path:()=>route(),mistake:()=>{const err=attempts().filter(x=>!x.d.ok).at(-1);return err?'你最近在“'+tasks[err.d.i].name+'”遇到的问题是“'+err.d.err+'”。'+err.d.repair:'目前还没有答错记录。'+route()},
  concept:()=>'康普顿效应是光子与电子碰撞后，散射光波长发生改变的现象。光子同时携带能量 E 和动量 E/c。实验中的角度与波长位移关系，支持了光子具有粒子动量的解释。',
  unit:()=>'1 keV = 1000 eV，1 nm = 1000 pm，1 pm = 10⁻¹² m。用 λ(pm) = 1239.841984 / E(keV) 换算，当前入射波长为 '+fmt(f.lin)+' pm。',
- spectrum:()=>'实际散射谱中可同时出现移位峰和近似未移位峰。与弱束缚电子的非相干散射产生康普顿位移；原子整体参与的相干散射位移极小。这里展示选定角度的一次碰撞，峰强和峰宽需要额外的散射与仪器模型。',
- operation:()=>'在观测台调整两个参数，点击“记录本组数据”。完成探究任务后，点击“提交给教师”，填写学号、教学班级和班级码。教师端开通收件箱后即可接收；自评和互评在对应页填写。',
+ spectrum:()=>'实际散射谱中可同时出现移位峰和近似未移位峰。与弱束缚电子的非相干散射产生康普顿位移。原子整体参与的相干散射位移极小。这里展示选定角度的一次碰撞，峰强和峰宽需要额外的散射与仪器模型。',
+ operation:()=>'在观测台调整两个参数，点击“记录本组数据”。完成探究任务后，点击“提交给教师”，填写学号、教学班级和班级码。教师端开通收件箱后即可接收。自评和互评在对应页填写。',
  other:()=>'我还不能确定你问的是哪个物理量。可以给出能量和角度让我计算，或说明你想讨论波长、动量、模型边界还是某次错题。'};
  if(has&&Math.abs(e-transferCase()[0])<.01&&a===transferCase()[1]&&k==='result'){add('hint',{i:2,caseKey:transferCase().join('-')})}
- return {key:k,msg:(replies[k]||replies.other)()}}
+ const response={key:k,msg:(replies[k]||replies.other)()};
+ if(['result','energy','shift','momentum'].includes(k)){
+  response.calcE=e;response.calcA=a;
+  if(has&&Number.isInteger(e)&&Number.isInteger(a)&&e>=10&&e<=500){response.applyE=e;response.applyA=a}
+ }
+ return response}
 function resultLine(f){return '散射波长从 '+fmt(f.lin)+' pm 变为 '+fmt(f.lout)+' pm，位移 Δλ = '+fmt(f.dl)+' pm。光子散射能量为 '+fmt(f.out)+' keV，电子获得 '+fmt(f.kin)+' keV。'}
 function compareSamples(){const ss=events('sample').slice(-2);if(ss.length<2)return '目前已记录 '+ss.length+' 组。先取得两组数据，再问我“比较最近两组数据”。';const [a,b]=ss.map(x=>x.d);return '第 '+a.n+' 组（'+a.e+' keV，'+a.a+'°）与第 '+b.n+' 组（'+b.e+' keV，'+b.a+'°）的 Δλ 分别为 '+fmt(a.dl)+' 和 '+fmt(b.dl)+' pm。'+(a.a===b.a&&a.e!==b.e?'散射角相同，虽然入射能量改变，绝对位移相同。':a.e===b.e&&a.a!==b.a?'入射能量相同，角度较大的一组位移也较大。':a.e===b.e&&a.a===b.a?'两组条件完全相同。要检验变量的影响，请只改变一个参数。':'两项参数都发生了变化。请再采一组，保持其中一项相同。')}
-function renderChat(){const logs=events('chat').slice(-18);$('#chat').innerHTML='<div class="bubble">我是光子助教。先试着预测：如果只增大散射角，散射光子的波长会怎样变化？</div>'+logs.map(x=>'<div class="bubble user">'+esc(x.d.q)+'</div><div class="bubble">'+esc(x.d.msg)+'</div>').join('');$('#chat').scrollTop=$('#chat').scrollHeight}
+function renderChat(){
+ const logs=events('chat').slice(-18);
+ $('#chat').innerHTML=logs.length?logs.map(x=>'<div class="bubble user">'+esc(x.d.q)+'</div><div class="bubble">'+esc(x.d.msg)+'</div>').join(''):'<div class="welcome">我是光子助教。我能帮你调节参数、比较实验数据，也能根据你的错因出一道新题。</div>';
+ $('#chat').scrollTop=$('#chat').scrollHeight;renderCoach()
+}
 function ask(q){q=q.trim().slice(0,400);if(!q)return;const reply=tutor(q);add('chat',{q,...reply,e:E,a:A});renderChat();$('#ask').value=''}
-
 
 const FILETAG='photon-lab-learning-records',CLASSKEY=PREFIX+'class';
 let classDB=blank();
@@ -284,14 +398,14 @@ function sampleTable(ss){if(!ss.length)return '<p class="empty">还没有实验�
 function timeline(items,cap=60){const sorted=[...items].reverse();return sorted.length?sorted.slice(0,cap).map(e=>'<article class="record"><small>'+ts(e.t)+' · '+esc(eventNames[e.kind])+'</small><p>'+esc(describe(e))+'</p></article>').join('')+(items.length>cap?'<p class="small">显示最近 '+cap+' 条，导出文件包含全部记录。</p>':''):'<p class="empty">当前还没有这类记录。</p>'}
 function summary(p){return '<div class="summarygrid">'+[[events('sample',p).length,'组实验数据'],[tasks.filter((_,i)=>passed(i,p)).length+' / 4','项任务已完成'],[events('note',p).length,'条实验笔记']].map(([n,l])=>'<div><b>'+n+'</b><small>'+l+'</small></div>').join('')+'</div>'}
 let journalFilter='全部';
-const filters={'全部':null,'实验与思考':['params','sample','play','answer','note','task'],'卡点与提示':['hint','stuck','dwell'],'助教对话':['chat'],'评价':['self','peer']};
+const filters={'全部':null,'实验与思考':['params','sample','play','answer','note','task'],'卡点与提示':['hint','stuck','dwell'],'助教对话':['chat'],'专项练习':['practice'],'评价':['self','peer']};
 function recordFilter(k){journalFilter=k;renderJournal()}
 function renderJournal(){const p=person();$('#journal').innerHTML=heading('学习记录',p.name+ ' 的实验数据、判断依据和探究轨迹。')+submissionPanel()+
- '<section class="sheet"><div class="sheetrow"><h2>本次探究</h2><button id="personalExport" class="btn solid"><i data-ico="download"></i>导出个人记录</button></div>'+summary(p)+'<p class="feed"><b>下一步学习建议</b><br>'+esc(route())+'</p><p class="small">可在线提交练习，也可导出完整个人记录作为备份。</p></section>'+
+ '<section class="sheet"><div class="sheetrow"><h2>本次探究</h2><button id="personalExport" class="btn solid"><i data-ico="download"></i>导出个人记录</button></div>'+summary(p)+'<p class="feed"><b>下一步学习建议</b><br>'+esc(route())+'</p><p class="small">完整个人记录包含已绑定的学号和教学班级、助教对话、笔记与评价。请妥善保管。</p></section>'+
  '<section class="sheet"><div class="sheetrow"><h2>实验数据</h2><button class="btn outline" data-go="lab">继续实验</button></div>'+sampleTable(events('sample'))+'</section>'+
  '<section class="sheet"><h2>实验笔记</h2><form id="noteForm"><label for="noteText" class="field">哪组数据支持你的判断？</label><textarea id="noteText" required maxlength="1500" placeholder="记录原先的预测、观察到的变化，以及你如何修正想法。"></textarea><div class="actions"><button class="btn outline"><i data-ico="note"></i>保存笔记</button></div></form></section>'+
  '<section class="sheet"><h2>探究时间线</h2><div class="tabs">'+Object.keys(filters).map(k=>'<button data-filter="'+k+'" class="'+(k===journalFilter?'active':'')+'">'+k+'</button>').join('')+'</div><div style="margin-top:12px">'+timeline(filters[journalFilter]?p.events.filter(e=>filters[journalFilter].includes(e.kind)):p.events)+'</div></section>';
- icons($('#journal'));studentStatus();$('#personalExport').onclick=()=>jsonOut([person()],'康普顿探究_'+safeName(person().name));$('#noteForm').onsubmit=e=>{e.preventDefault();const val=$('#noteText').value.trim();if(!val)return;add('note',{text:val,e:E,a:A});renderJournal();toast('笔记已保存')}}
+ icons($('#journal'));studentStatus();$('#personalExport').onclick=async()=>{const p=person(),w=identityOf(),exported=validIdentity(w)?{...p,id:await personKey(w.code,w),studentNo:w.studentNo,teachingClass:w.teachingClass}:p;jsonOut([exported],'康普顿探究_'+safeName(p.name))};$('#noteForm').onsubmit=e=>{e.preventDefault();const val=$('#noteText').value.trim();if(!val)return;add('note',{text:val,e:E,a:A});renderJournal();toast('笔记已保存')}}
 const selfScales=['尚在探索','能在引导下完成','能独立完成'],peerScales=['建议完善','基本达成','达成充分'];
 function selectRating(id,label,options,last){return '<label class="field" for="'+id+'">'+label+'</label><select id="'+id+'" required><option value="">请选择</option>'+options.map(s=>'<option '+(last===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'}
 function renderReview(){const prev=latest('self')?.d||{};$('#review').innerHTML=heading('自评与互评','将评价与具体实验、任务或界面操作联系起来，供个人反思和教师回看。')+
@@ -301,8 +415,8 @@ function renderReview(){const prev=latest('self')?.d||{};$('#review').innerHTML=
  $('#selfForm').onsubmit=e=>{e.preventDefault();const txt=$('#selfText').value.trim();if(!txt)return;add('self',{completion:$('#completion').value,knowledge:$('#knowledge').value,ability:$('#ability').value,text:txt});renderReview();toast('自评已保存')};
  $('#peerForm').onsubmit=e=>{e.preventDefault();const target=$('#target').value.trim(),txt=$('#peerText').value.trim(),advice=$('#advice').value.trim();if(!target||!txt||!advice)return;add('peer',{target,design:$('#design').value,implementation:$('#implementation').value,text:txt,advice});renderReview();toast('互评已保存')}}
 function tierWhy(p){const base=[0,3].filter(i=>passed(i,p)).length,control=passed(1,p),transfer=attempts(p).some(x=>x.d.i===2&&x.d.ok&&!x.d.hinted);return '基础判断 '+base+'/2 · 有效对照取证 '+(control?'已达成':'待观察')+' · 无本题提示的定量迁移 '+(transfer?'已达成':'待观察')}
-function csvOut(roster){const rows=[['学习者ID','学习者代号','学号','教学班级','诊断档位','达成证据','活动时间','事件','任务','实验能量_keV','散射角_度','作答','判断依据','错因','活跃停留_秒','卡点类型','事件详情','下一步建议']];
- for(const p of roster){const common=[p.id,p.name,p.studentNo||'',p.teachingClass||'',tier(p),tierWhy(p)];const es=p.events.length?p.events:[null];for(const e of es){const d=e?.d||{},details=e?describe(e):'尚无作答证据';rows.push([...common,e?new Date(e.t).toISOString():'',eventNames[e?.kind]||'尚无记录',Number.isInteger(d.i)?tasks[d.i].name:'',d.e??'',d.a??'',d.answer||'',d.why||'',d.err||'',d.seconds??'',e?.kind==='stuck'?'主动标记':d.possible?'停留待核实':'',details,route(p)])}}
+function csvOut(roster){const rows=[['学习者ID','学习者代号','学号','教学班级','诊断档位','达成证据','活动时间','事件','任务','实验能量_keV','散射角_度','作答','判断依据','错因','活跃停留_秒','卡点类型','事件详情','下一步建议','最近接收时间','专项题目','专项反馈']];
+ for(const p of roster){const common=[p.id,p.name,p.studentNo||'',p.teachingClass||'',tier(p),tierWhy(p)];const es=p.events.length?p.events:[null];for(const e of es){const d=e?.d||{},details=e?describe(e):'尚无作答证据';rows.push([...common,e?new Date(e.t).toISOString():'',eventNames[e?.kind]||'尚无记录',Number.isInteger(d.i)?tasks[d.i].name:'',d.e??'',d.a??'',d.answer||'',d.why||'',d.err||'',d.seconds??'',e?.kind==='stuck'?'主动标记':d.possible?'停留待核实':'',details,route(p),p.lastReceived?new Date(p.lastReceived).toISOString():'',d.question||'',d.feedback||''])}}
  const cell=v=>{let s=String(v??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
  makeFile('康普顿实验_教师诊断.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 function validPeople(j){
@@ -325,18 +439,17 @@ async function importClass(files){if(!files.length)return;let store=joinDB(blank
  for(const file of files){try{if(file.size>32e6)throw Error('单个文件超过 32 MB');const incoming=validPeople(JSON.parse(await file.text()));store=joinDB(store,incoming);received+=incoming.people.length;ok++;selectedTeacher=incoming.people[0].id}catch(err){errors.push(file.name+'：'+err.message)}}
  classDB={...joinDB(classDB,store),room:classDB.room};let persist=true;try{await writeVault()}catch{persist=false}
  if(!vaultKey||view!=='teacher'){classDB=blank();return}const after=classRoster().reduce((s,p)=>s+p.events.length,0);importMessage='成功读取 '+ok+' 个文件，包含 '+received+' 份学习者记录，新增 '+(after-before)+' 条事件。'+(errors.length?' 未导入：'+errors.join('；'):'')+(persist?'':' 本机空间不足，请导出班级备份以留存。');renderTeacher()}
-function renderTeacher(){const roster=classRoster(),counts=Object.fromEntries(['A 方法级','B 了解级','C 需关注','待采集'].map(x=>[x,roster.filter(p=>tier(p)===x).length]));
- const show=roster.filter(p=>(teacherFilter==='全部'||tier(p)===teacherFilter)&&(teacherClass==='全部'||p.teachingClass===teacherClass)&&(!teacherSearch||(p.studentNo||p.name).toLowerCase().includes(teacherSearch.toLowerCase())));if(!show.some(p=>p.id===selectedTeacher))selectedTeacher=show[0]?.id||'';const selected=show.find(p=>p.id===selectedTeacher);
+function renderTeacher(){const roster=classRoster(),scope=roster.filter(p=>(teacherClass==='全部'||p.teachingClass===teacherClass)&&(!teacherSearch||(p.studentNo||p.name).toLowerCase().includes(teacherSearch.toLowerCase()))),counts=Object.fromEntries(['A 方法级','B 了解级','C 需关注','待采集'].map(x=>[x,scope.filter(p=>tier(p)===x).length]));
+ const show=scope.filter(p=>teacherFilter==='全部'||tier(p)===teacherFilter);if(!show.some(p=>p.id===selectedTeacher))selectedTeacher=show[0]?.id||'';const selected=show.find(p=>p.id===selectedTeacher);
  $('#teacher').innerHTML=heading('教师诊断','汇总学习者的探究证据，查看具体错因和需要进一步核实的卡点。')+mailTeacherPanel()+
  '<section class="sheet"><div class="sheetrow"><div><h2>班级记录</h2><p class="small">按教学班级和学号查看已收到的练习，可导出当前筛选结果。</p></div><div class="actions"><label class="btn outline filelabel"><i data-ico="upload"></i>导入学生记录<input class="sr" type="file" accept=".json,application/json" multiple id="importStudents"></label><button id="teacherCSV" class="btn solid"><i data-ico="download"></i>导出诊断 CSV</button><button id="teacherBackup" class="btn outline">班级备份</button></div></div>'+
- (importMessage?'<p class="feed" role="status">'+esc(importMessage)+'</p>':'')+'<div class="tabs">'+['全部',...Object.keys(counts)].map(k=>'<button data-level="'+k+'" class="'+(teacherFilter===k?'active':'')+'">'+k+' · '+(k==='全部'?roster.length:counts[k])+'</button>').join('')+'</div>'+
- '<div class="mailfilters"><label>教学班级<select id="classFilter"><option>全部</option>'+[...new Set(roster.map(p=>p.teachingClass).filter(Boolean))].sort().map(c=>'<option '+(c===teacherClass?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label><label>查找学号<input id="lookupStudent" class="entry" value="'+esc(teacherSearch)+'" placeholder="输入全部或部分学号"></label></div><div class="scrolltable"><table><thead><tr><th>学号 / 代号</th><th>教学班级</th><th>诊断档位</th><th>任务达成</th><th>错因记录</th><th>实验组数</th><th>诊断详情</th></tr></thead><tbody>'+show.map(p=>'<tr><td>'+esc(p.studentNo||p.name)+'</td><td>'+esc(p.teachingClass||'未提供')+'</td><td>'+tier(p)+'</td><td>'+tasks.filter((_,i)=>passed(i,p)).length+' / 4</td><td>'+attempts(p).filter(e=>!e.d.ok).length+'</td><td>'+events('sample',p).length+'</td><td><button class="quietbtn" data-student="'+esc(p.id)+'">'+(selectedTeacher===p.id?'当前查看':'查看证据')+'</button></td></tr>').join('')+'</tbody></table></div>'+
+ (importMessage?'<p class="feed" role="status">'+esc(importMessage)+'</p>':'')+'<div class="tabs">'+['全部',...Object.keys(counts)].map(k=>'<button data-level="'+k+'" class="'+(teacherFilter===k?'active':'')+'">'+k+' · '+(k==='全部'?scope.length:counts[k])+'</button>').join('')+'</div>'+
+ '<div class="mailfilters"><label>教学班级<select id="classFilter"><option>全部</option>'+[...new Set(roster.map(p=>p.teachingClass).filter(Boolean))].sort().map(c=>'<option '+(c===teacherClass?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label><label>查找学号<input id="lookupStudent" class="entry" value="'+esc(teacherSearch)+'" placeholder="输入全部或部分学号"></label></div><div class="scrolltable"><table><thead><tr><th>学号 / 代号</th><th>教学班级</th><th>诊断档位</th><th>任务达成</th><th>错因记录</th><th>实验组数</th><th>最近接收</th><th>诊断详情</th></tr></thead><tbody>'+show.map(p=>'<tr><td>'+esc(p.studentNo||p.name)+'</td><td>'+esc(p.teachingClass||'未提供')+'</td><td>'+tier(p)+'</td><td>'+tasks.filter((_,i)=>passed(i,p)).length+' / 4</td><td>'+attempts(p).filter(e=>!e.d.ok).length+'</td><td>'+events('sample',p).length+'</td><td>'+(p.lastReceived?ts(p.lastReceived):'文件导入')+'</td><td><button class="quietbtn" data-student="'+esc(p.id)+'">'+(selectedTeacher===p.id?'当前查看':'查看证据')+'</button></td></tr>').join('')+'</tbody></table></div>'+
  (!show.length?'<p class="empty">暂无匹配的学习者。请导入学生记录或切换筛选条件。</p>':'')+'<details class="hintbox"><summary>查看分层判据与卡点说明</summary><p>待采集代表暂无作答。A 方法级要求同时完成趋势、边界、有效对照取证，以及无本题提示记录的定量迁移。B 了解级要求完成趋势与边界判断。有作答但基础判断证据尚不完整的暂列 C 需关注。自由文本依据保留给教师复核。提示节奏、自评、停留时长和尝试次数不计入档位或成绩。</p><p>任务窗口中有活动且未切到后台时累计停留。单段达到 45 秒且尚未提交时标为待核实；学生也可以主动标记卡点。</p></details></section>'+
  '<section class="sheet"><h2>助教 · 班级讲评建议</h2>'+teachingBrief(show)+'</section>'+(selected?teacherDetail(selected):'');
  icons($('#teacher'));$('#classFilter').onchange=e=>{teacherClass=e.target.value;refreshTeacher()};$('#lookupStudent').oninput=e=>{teacherSearch=e.target.value;refreshTeacher()};$('#restoreRoomFile').onchange=e=>restoreRoom(e.target.files[0]);$('#teacherCSV').onclick=()=>csvOut(show);$('#teacherBackup').onclick=()=>jsonOut(roster,'康普顿实验_班级备份');$('#importStudents').onchange=e=>importClass([...e.target.files]);$('#singleCSV')?.addEventListener('click',()=>csvOut([selected]))}
 function teacherDetail(p){const wrong=attempts(p).filter(x=>!x.d.ok),stuck=p.events.filter(x=>x.kind==='stuck'||(x.kind==='dwell'&&x.d.possible));
- const reviews=p.events.filter(e=>['self','peer'].includes(e.kind));return '<section class="sheet" id="studentDetails"><div class="sheetrow"><div><h2>'+esc(p.name)+' · 诊断详情</h2><small class="muted">'+(validIdentity(p)?esc(p.teachingClass+' · 学号 '+p.studentNo)+' · ':'')+'档案编号 '+esc(p.id.slice(-8))+'</small></div><button class="btn outline" id="singleCSV">导出此人明细</button></div><p class="feed"><b>'+tier(p)+'</b><br>'+tierWhy(p)+'</p><p class="small">'+esc(route(p))+'</p></section><div class="twocol"><section class="sheet"><h2>错因与修正依据</h2>'+timeline(wrong,12)+'</section><section class="sheet"><h2>卡点与停留</h2>'+timeline(stuck,12)+'</section></div><section class="sheet"><h2>实验对照数据</h2>'+sampleTable(events('sample',p))+'</section><section class="sheet"><h2>自评与互评底稿</h2>'+timeline(reviews,15)+'</section><section class="sheet"><h2>完整探究轨迹</h2>'+timeline(p.events)+'</section>'}
-
+ const reviews=p.events.filter(e=>['self','peer'].includes(e.kind));return '<section class="sheet" id="studentDetails"><div class="sheetrow"><div><h2>'+esc(p.name)+' · 诊断详情</h2><small class="muted">'+(validIdentity(p)?esc(p.teachingClass+' · 学号 '+p.studentNo)+' · ':'')+'档案编号 '+esc(p.id.slice(-8))+'</small></div><button class="btn outline" id="singleCSV">导出此人明细</button></div><p class="feed"><b>'+tier(p)+'</b><br>'+tierWhy(p)+'</p><p class="small">'+esc(route(p))+'</p></section><div class="twocol"><section class="sheet"><h2>错因与修正依据</h2>'+timeline(wrong,12)+'</section><section class="sheet"><h2>卡点与停留</h2>'+timeline(stuck,12)+'</section></div><section class="sheet"><h2>实验对照数据</h2>'+sampleTable(events('sample',p))+'</section><section class="sheet"><h2>助教专项练习</h2>'+timeline(events('practice',p),15)+'</section><section class="sheet"><h2>自评与互评底稿</h2><p class="small">仅在学生主动提供完整个人记录并导入后显示。</p>'+timeline(reviews,15)+'</section><section class="sheet"><h2>完整探究轨迹</h2>'+timeline(p.events)+'</section>'}
 
 const relayBase='https://ntfy.sh/';
 const enc=new TextEncoder(), dec=new TextDecoder();
@@ -396,11 +509,13 @@ function personKey(code,s){return fingerprint(code+'\n'+s.teachingClass+'\n'+s.s
 
 const OUT='send-v3.', pendingJobs=new Set();
 let sending=false, studentStream=null, subscribedCode='', lastAckReplay=0, ackCursor='', submitBusy=false;
-function outbox(){const arr=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key?.startsWith(PREFIX+OUT))continue;try{const item=JSON.parse(localStorage.getItem(key));if(item&&idFmt(item.id))arr.push(item)}catch{}}return arr.sort((a,b)=>a.created-b.created)}
+function outbox(){const arr=[];try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key?.startsWith(PREFIX+OUT))continue;try{const item=JSON.parse(localStorage.getItem(key));if(item&&idFmt(item.id))arr.push(item)}catch{}}}catch{}return arr.sort((a,b)=>a.created-b.created)}
 function saveJob(job){storeJSON(OUT+job.id,job)}
 function ownJobs(){return outbox().filter(j=>j.owner===active)}
 function statusOf(j){if(!j)return '尚未提交';if(j.done)return '教师已接收 · '+ts(j.done);if(j.sent)return '已中转，等待教师回执';return j.error?'待重试 · '+j.error:'已保存，等待发送'}
-function studentStatus(){const all=ownJobs(),pending=all.filter(j=>!j.done),j=pending.find(x=>!x.sent)||pending.at(-1)||all.at(-1),msg=(pending.length>1?pending.length+' 份待确认 · ':'')+statusOf(j);for(const b of $$('#submitStatus,#deliveryBadge')){b.textContent=msg;if(b.id==='deliveryBadge')b.hidden=!j}
+function studentStatus(){
+ const w=identityOf(),identity=$('#participantBadge');if(identity){identity.hidden=!w;identity.textContent=w?w.teachingClass+' · 学号 '+w.studentNo+' · 修改':''}
+ const all=ownJobs().filter(j=>!w||w.code===j.code),pending=all.filter(j=>!j.done),j=pending.find(x=>!x.sent)||pending.at(-1)||all.at(-1),msg=(pending.length>1?pending.length+' 份待确认 · ':'')+statusOf(j);for(const b of $$('#submitStatus,#deliveryBadge')){b.textContent=msg;if(b.id==='deliveryBadge')b.hidden=!j}
  const list=$('#mailHistory');if(list){list.innerHTML=ownJobs().slice(-8).reverse().map(j=>'<div class="record"><b>'+esc(statusOf(j))+'</b><small>'+ts(j.created)+' · '+esc(formatCode(j.code))+' · '+j.ids.length+' 条记录</small></div>').join('')||'<p class="small">还没有提交。</p>'}
  const fb=$('#taskDelivery');if(fb&&j)fb.textContent=msg}
 function observeAck(w,code){if(w?.v!==1||!Array.isArray(w.acks))return;
@@ -432,7 +547,7 @@ async function queueExercises(who){
  if(submitBusy)return;submitBusy=true;
  try{const p=person(),owner=active,studentKey=await personKey(who.code,who);const covered=new Set(outbox().filter(j=>j.owner===owner&&j.key===studentKey).flatMap(j=>j.ids));
  const fresh=p.events.filter(e=>exerciseKinds.has(e.kind)&&!covered.has(e.id)),hasWork=p.events.some(e=>['answer','sample','practice','stuck'].includes(e.kind));
- if(!hasWork){toast('身份已保存。做一道练习或记录一组实验后即可提交。');return}
+ if(!hasWork){studentStatus();toast('身份已保存。做一道练习或记录一组实验后即可提交。');return}
  if(!fresh.length){toast('当前的练习已加入提交记录');watchStudent();void flushJobs(true);return}
  const groups=[];let group=[],size=0;for(const e of fresh){const n=enc.encode(JSON.stringify(e)).length+1;if(size+n>25000&&group.length){groups.push(group);group=[];size=0}group.push(e);size+=n}if(group.length)groups.push(group);
  for(const ev of groups){const id=eid(),proof=b64url(crypto.getRandomValues(new Uint8Array(24)));const data={v:1,id,proof,studentNo:who.studentNo,teachingClass:who.teachingClass,person:{id:studentKey,name:who.studentNo,modified:Date.now(),events:ev}};
@@ -440,9 +555,9 @@ async function queueExercises(who){
  studentStatus();watchStudent();toast('练习已加入发送队列');void flushJobs(true)
  }finally{submitBusy=false}}
 function submitDialog(){if(view==='teacher')return;const owner=active,old=identityOf()||{},invite=readInvite();if(session)stopTask();
- modal('提交练习给教师','<p class="small">填写教师发放的班级码、你的学号和教学班级。教学班级请按教师统一的写法填写。</p><form id="sendForm"><label class="field" for="joinCode">班级码</label><input class="entry" id="joinCode" required maxlength="30" placeholder="例如 XXXX-XXXX-XXXX-XXXX" value="'+esc(invite?.code||old.code||'')+'"><label class="field" for="studentNo">学号</label><input class="entry" id="studentNo" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\\-]{0,31}" placeholder="保留学号开头的 0" value="'+esc(old.studentNo||'')+'"><label class="field" for="teachingClass">教学班级</label><input class="entry" id="teachingClass" required maxlength="60" placeholder="如：基础物理 05 班" value="'+esc(old.teachingClass||'')+'"><p class="small" style="margin:12px 0">发送内容包括学号、教学班级、作答依据、调参和实验数据、专项练习及卡点。确认后，在该档案中点击题目的提交按钮也会发送新增练习。助教聊天原文、自评和互评保留在本机。</p><button class="btn solid" id="sendConfirm">'+(person().events.some(e=>['sample','practice','answer','stuck'].includes(e.kind))?'确认并提交':'保存信息，开始练习')+'</button><p id="sendError" role="status"></p></form>');
+ modal('提交练习给教师','<p class="small">填写教师发放的班级码、你的学号和教学班级。教学班级请按教师统一的写法填写。共用设备时，请先点头像切换到自己的学习档案。</p><form id="sendForm"><label class="field" for="joinCode">班级码</label><input class="entry" id="joinCode" required maxlength="30" placeholder="例如 XXXX-XXXX-XXXX-XXXX" value="'+esc(invite?.code||old.code||'')+'"><label class="field" for="studentNo">学号</label><input class="entry" id="studentNo" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\\-]{0,31}" placeholder="保留学号开头的 0" value="'+esc(old.studentNo||'')+'"><label class="field" for="teachingClass">教学班级</label><input class="entry" id="teachingClass" required maxlength="60" placeholder="如：基础物理 05 班" value="'+esc(old.teachingClass||'')+'"><p class="small" style="margin:12px 0">发送内容包括学号、教学班级、作答依据、调参和实验数据、专项练习及卡点。确认后，在该档案中点击题目的提交按钮也会发送新增练习。助教聊天原文、自评和互评保留在本机。练习在本机加密后经 ntfy.sh 中转。</p><button class="btn solid" id="sendConfirm">'+(person().events.some(e=>['sample','practice','answer','stuck'].includes(e.kind))?'确认并提交':'保存信息，开始练习')+'</button><p id="sendError" role="status"></p></form>');
  $('#sendForm').onsubmit=async e=>{e.preventDefault();const who={studentNo:$('#studentNo').value.trim(),teachingClass:$('#teachingClass').value.trim()},code=cleanCode($('#joinCode').value),btn=$('#sendConfirm'),err=$('#sendError');if(!validIdentity(who)){err.textContent='请填写完整的学号和教学班级。';return}btn.disabled=true;err.textContent='正在核对班级…';
- try{const key=invite?.code===code?invite.pub:old.code===code?old.pub:'';const room=await resolveRoom(code,key);if(owner!==active||!btn.isConnected||!$('#dialog').open)return;Object.assign(who,room);storeJSON('submit-who.'+active,who);await queueExercises(who);if($('#sendForm'))closeModal();if(view==='journal')renderJournal()}catch(ex){err.textContent='尚未提交。'+(ex.message||'请检查网络后重试。')}finally{btn.disabled=false}}}
+ try{const key=invite?.code===code?invite.pub:old.code===code?old.pub:'';const room=await resolveRoom(code,key);if(owner!==active||!btn.isConnected||!$('#dialog').open)return;Object.assign(who,room);storeJSON('submit-who.'+active,who);await queueExercises(who);studentStatus();if(btn.isConnected)closeModal();if(view==='journal')renderJournal()}catch(ex){err.textContent='尚未提交。'+(ex.message||'请检查网络后重试。')}finally{btn.disabled=false}}}
 async function submitCurrent(){const who=identityOf();if(!validIdentity(who)||!isCode(who.code)){submitDialog();return}
  try{await queueExercises(who)}catch(e){toast('尚未发送：'+e.message)}}
 function submissionPanel(){const w=identityOf();return '<section class="sheet"><div class="sheetrow"><div><h2>向教师提交练习</h2><p class="small">'+(w?esc(w.teachingClass+' · 学号 '+w.studentNo+' · '+formatCode(w.code)):'首次提交需填写学号、教学班级和班级码。')+'</p></div><div class="actions"><button class="btn solid" data-mail="send">提交给教师</button>'+(w?'<button class="btn outline" data-mail="identity">修改提交信息</button>':'')+'</div></div><p id="submitStatus" class="feed" role="status"></p><details class="hintbox"><summary>查看提交与回执</summary><div id="mailHistory"></div><button class="quietbtn" data-mail="retry">检查回执并重试</button><p>中转通常保留约 12 小时。收到教师回执前，本机保留待确认提交。离线后请重新打开网页继续发送。中转服务为 ntfy.sh。</p>'+networkButton()+'</details></section>'}
@@ -456,7 +571,7 @@ async function announceRoom(room,force=false){if(announcementBusy||!room||(!forc
  try{await publishMessage(room.code,'key',{v:1,pub:room.pub});if(classDB.room?.code===room.code&&vaultKey){classDB.room.published=Date.now();await writeVault()}}catch{setInboxState('班级码登记暂未成功。入班链接内含公钥，仍可使用。')}finally{announcementBusy=false}}
 async function sendAcks(){const room=classDB.room,run=inboxRun;if(ackBusy||!room||!ackQueue.size)return;ackBusy=true;
  try{const acks=[...ackQueue].slice(0,32);await publishMessage(room.code,'ok',{v:1,acks});if(run===inboxRun){for(const [id] of acks){ackQueue.delete(id);ackTimes.set(id,Date.now())}}}catch{if(run===inboxRun)setInboxState('练习已保存，回执等待网络重试')}finally{ackBusy=false}}
-function refreshTeacher(){if(view!=='teacher'||!vaultKey)return;const focus=document.activeElement,editing=focus?.id==='lookupStudent',pos=editing?focus.selectionStart:0;renderTeacher();if(editing){const n=$('#lookupStudent');n.focus({preventScroll:true});n.setSelectionRange(pos,pos)}}
+function refreshTeacher(){const openDetails=$$('#teacher details').map(el=>el.open);if(view!=='teacher'||!vaultKey)return;const focus=document.activeElement,editing=focus?.id==='lookupStudent',pos=editing?focus.selectionStart:0;renderTeacher();$$('#teacher details').forEach((el,i)=>el.open=!!openDetails[i]);if(editing){const n=$('#lookupStudent');n.focus({preventScroll:true});n.setSelectionRange(pos,pos)}}
 async function receivePart(room,w,stamp,run){if(run!==inboxRun||!vaultKey||view!=='teacher')return;
  if(w?.v!==1||!idFmt(w.id)||!Number.isInteger(w.i)||!Number.isInteger(w.n)||w.n<1||w.n>90||w.i<0||w.i>=w.n||typeof w.b!=='string'||w.b.length>3200)return;
  const remembered=classDB.room?.acks?.[w.id];if(remembered){if(Date.now()-(ackTimes.get(w.id)||0)>45000)ackQueue.set(w.id,remembered);return}
@@ -476,27 +591,38 @@ function startInbox(){const room=classDB.room;if(!room||view!=='teacher'||!vault
  void announceRoom(room);void pullInbox(true)}
 async function pullInbox(force=false){const room=classDB.room,run=inboxRun;if(!room||view!=='teacher'||!vaultKey||navigator.onLine===false)return;if(!force&&Date.now()-inboxPollAt<(inboxStream?.readyState===1?120000:25000))return;inboxPollAt=Date.now();
  try{const data=await replay(room.code,'in',force?'all':inboxCursor||'all');if(run!==inboxRun)return;for(const m of data)enqueueInbox(m,room,run);await receiveChain;if(run===inboxRun){setInboxState(inboxStream?.readyState===1?'实时收件已连接':'已补收 · '+ts(Date.now()));void sendAcks()}}catch{if(run===inboxRun)setInboxState('网络暂不可用，重新连接后会补收')}}
-function mailTeacherPanel(){const r=classDB.room;return '<section class="sheet classroom"><div class="sheetrow"><div><h2>班级实时收件箱</h2><p class="small">'+(r?'把班级码或入班链接发给学生。收到的练习按教学班级和学号归档。':'开通后会生成专属班级码。学生提交时必须提供学号和教学班级。')+'</p></div>'+(r?'<span class="statuschip" id="inboxState">'+esc(inboxState||'连接中')+'</span>':'<button data-mail="open" class="btn solid">开通班级收件箱</button>')+'</div>'+(r?'<div class="mailcode"><strong>'+formatCode(r.code)+'</strong><div class="actions"><button class="btn solid" data-mail="invite">复制入班链接</button><button class="btn outline" data-mail="pull">立即收取</button></div></div>':'')+'<details class="hintbox"><summary>收件说明与密钥备份</summary><p>练习在学生设备上加密，中转只保存密文，通常缓存约 12 小时。教师端打开时实时接收，重新进入时补收缓存。学生收到回执前可从原设备补发。教学班级和学号均由学生填写。中转服务为 ntfy.sh。</p>'+networkButton()+'<div class="actions">'+(r?'<button data-mail="backup" class="btn outline">下载加密工作区备份</button>':'')+'<label class="btn outline filelabel">恢复工作区备份<input type="file" accept=".json" class="sr" id="restoreRoomFile"></label></div></details></section>'}
+function mailTeacherPanel(){const r=classDB.room;return '<section class="sheet classroom"><div class="sheetrow"><div><h2>班级实时收件箱</h2><p class="small">'+(r?'把入班链接或班级码发给学生。上课时保持本页打开，首次开通请备份工作区。':'开通后会生成专属班级码。学生提交时必须提供学号和教学班级。')+'</p></div>'+(r?'<span class="statuschip" id="inboxState">'+esc(inboxState||'连接中')+'</span>':'<button data-mail="open" class="btn solid">开通班级收件箱</button>')+'</div>'+(r?'<div class="mailcode"><strong>'+formatCode(r.code)+'</strong><div class="actions"><button class="btn outline" data-mail="copyCode">复制班级码</button><button class="btn solid" data-mail="invite">复制入班链接</button><button class="btn outline" data-mail="pull">立即收取</button></div></div>':'')+'<details class="hintbox"><summary>收件说明与密钥备份</summary><p>练习在学生设备上加密，中转只保存密文，通常缓存约 12 小时。教师端打开时实时接收，重新进入时补收缓存。学生收到回执前可从原设备补发。教学班级和学号均由学生填写。学生持入班链接可直接获取班级公钥。仅使用班级码时，教师需在缓存有效期内打开收件箱。中转服务为 ntfy.sh。</p>'+networkButton()+'<div class="actions">'+(r?'<button data-mail="backup" class="btn outline">下载加密工作区备份</button>':'')+'<label class="btn outline filelabel">恢复工作区备份<input type="file" accept=".json" class="sr" id="restoreRoomFile"></label></div></details></section>'}
 async function createRoom(b){b.disabled=true;try{const run=inboxRun;const r=await makeRoom();if(!vaultKey||view!=='teacher'||run!==inboxRun)return;classDB.room=r;await writeVault();refreshTeacher();startInbox()}catch(e){toast('未能开通收件箱：'+e.message)}finally{b.disabled=false}}
+async function copyRoomCode(){const code=formatCode(classDB.room.code);try{await navigator.clipboard.writeText(code);toast('班级码已复制')}catch{modal('复制班级码','<input class="entry" id="plainCode" readonly value="'+code+'">');$('#plainCode').select()}}
 async function copyInvite(){const url=joinInvite(classDB.room);try{await navigator.clipboard.writeText(url);toast('入班链接已复制')}catch{modal('入班链接','<p class="small">复制给学生，打开后会自动带入班级码。</p><input class="entry" readonly id="inviteText" value="'+esc(url)+'">');$('#inviteText').select()}}
 function backupRoom(){const text=localStorage.getItem(CLASSKEY);if(text)makeFile('光子实验室_加密工作区.json',JSON.stringify({format:'photon-vault-v1',vault:JSON.parse(text)}),'application/json')}
 function restoreRoom(file){if(!file||file.size>32e6)return;modal('恢复加密工作区','<form id="restoreForm"><label class="field" for="restorePw">备份时的教师口令</label><input type="password" class="entry" id="restorePw" required><p class="small">现有学生档案会保留；可恢复同一收件箱或在空白工作区恢复。</p><div class="actions"><button class="btn solid">恢复</button></div><p id="restoreErr" role="status"></p></form>');$('#restoreForm').onsubmit=async e=>{e.preventDefault();const run=inboxRun,err=$('#restoreErr');try{const f=JSON.parse(await file.text());if(f.format!=='photon-vault-v1')throw Error('请选择加密工作区备份');const key=await deriveKey($('#restorePw').value,un64(f.vault.salt));const old=await openVault(JSON.stringify(f.vault),key);const room=old.room;if(!room||!isCode(room.code))throw Error('备份中没有收件密钥');await verifyPub(room.code,room.pub);if(classDB.room&&classDB.room.code!==room.code)throw Error('当前设备已绑定其他收件箱，请在独立浏览器恢复。');if(run!==inboxRun||!vaultKey)return;classDB={...joinDB(classDB,old),room:mergeRoom(classDB.room,room)};await writeVault();closeModal();refreshTeacher();startInbox();toast('已恢复收件箱和学生档案')}catch(ex){err.textContent=ex.message?.includes('备份')||ex.message?.includes('设备')?ex.message:'恢复失败，请核对文件和原口令。'}}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const a=b.dataset.mail;if(a==='send')void submitCurrent();if(a==='identity')submitDialog();if(a==='open')void createRoom(b);if(a==='pull'){void pullInbox(true);void announceRoom(classDB.room,true)}if(a==='invite')void copyInvite();if(a==='backup')backupRoom();if(a==='retry'){lastAckReplay=0;void pollAcks();for(const j of ownJobs().filter(j=>j.sent&&!j.done&&Date.now()-j.sent>60000)){j.sent=0;j.nextPart=0;saveJob(j)}void flushJobs(true);toast('正在检查回执和待发记录')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const a=b.dataset.mail;if(a==='send')void submitCurrent();if(a==='identity')submitDialog();if(a==='open')void createRoom(b);if(a==='pull'){void pullInbox(true);void announceRoom(classDB.room,true)}if(a==='invite')void copyInvite();if(a==='copyCode')void copyRoomCode();if(a==='backup')backupRoom();if(a==='retry'){lastAckReplay=0;void pollAcks();for(const j of ownJobs().filter(j=>j.sent&&!j.done&&Date.now()-j.sent>60000)){j.sent=0;j.nextPart=0;saveJob(j)}void flushJobs(true);toast('正在检查回执和待发记录')}});
 window.addEventListener('online',()=>{void flushJobs(true);void pullInbox(true);void pollAcks()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){void flushJobs();void pullInbox();void pollAcks()}});
 setInterval(()=>{if(document.hidden)return;if(view==='teacher'){void pullInbox();void sendAcks();void announceRoom(classDB.room)}else{watchStudent();void pollAcks();void flushJobs()}},10000);
 
 function latestEvidence(p=person()){const m=new Map();for(const ev of attempts(p))m.set(ev.d.i,ev);return m}
-function evidenceReport(p=person()){const samples=events('sample',p),a=attempts(p),m=latestEvidence(p),open=[...m.values()].filter(x=>!x.d.ok);const recent=open.at(-1);let report='你已记录 '+samples.length+' 组数据，提交 '+a.length+' 次任务作答。';
+function evidenceReport(p=person()){const samples=events('sample',p),a=attempts(p),m=latestEvidence(p),open=[...m.values()].filter(x=>!x.d.ok);const recent=lastUnresolved(p);let report='你已记录 '+samples.length+' 组数据，提交 '+a.length+' 次任务作答。';
  if(recent)return report+'最近需要复核的是“'+tasks[recent.d.i].name+'”：'+recent.d.err+'。'+recent.d.repair;
  if(samples.length>=2)return report+compareSamples()+' 可以说“针对我出题”，用一题检查这个判断。';
  return report+route(p)}
-function newPractice(){const latest=latestEvidence(),wrong=[...latest.values()].filter(x=>!x.d.ok).sort((a,b)=>b.t-a.t)[0];const cases=events('practice').length,i=wrong?.d.i??(nextTask()>=0?nextTask():cases%4),factors=[45,65,85,115,145,175],e=factors[cases%factors.length],a=[60,90,120][cases%3];
+function newPractice(){const latest=latestEvidence(),wrong=[...latest.values()].filter(x=>!x.d.ok).sort((a,b)=>b.t-a.t)[0];const cases=new Set(events('practice').map(x=>x.d.round)).size,i=wrong?.d.i??(nextTask()>=0?nextTask():cases%4),factors=[45,65,85,115,145,175],e=factors[cases%factors.length],a=[60,90,120][cases%3];
  const basis=wrong?'根据你在“'+tasks[i].name+'”的最近错因：'+wrong.d.err+'。':'根据你的探究进度，练习“'+tasks[i].short+'”。';
  const casesBank=[
  {q:'固定入射能量，散射角从 60° 改为 120°。后一次的波长位移是前一次的几倍？',target:3,unit:'倍',tol:.02,hints:['比较两次的 1 − cos θ。','cos 60° = 0.5，cos 120° = −0.5。用两个位移因子相除。'],why:'(1 − cos 120°)/(1 − cos 60°) = 1.5/0.5 = 3。'},
  {q:'在相同的 90° 下将入射能量翻倍，绝对位移 Δλ 如何改变？回复 A 增大、B 不变或 C 减小。',target:'B',hints:['看看位移公式里有哪些自变量。','两组的电子质量和散射角均相同，比较 1 − cos 90°。'],why:'固定散射角时，Δλ = λC(1 − cos θ) 保持相同。变化的是入射波长和光子能量。'},
  {q:'入射能量 '+e+' keV，散射角 '+a+'°。求反冲电子动能 T（keV，误差 ±0.2）。',target:physics(e,a).kin,unit:'keV',tol:.2,hints:['先确定题目要求的是电子动能还是散射光子能量。','先算 E′ = E₀/[1 + (E₀/511)(1 − cos θ)]，然后算 E₀ − E′。'],why:'散射光子保留 '+fmt(physics(e,a).out)+' keV，因此电子获得 '+fmt(physics(e,a).kin)+' keV。'},
  {q:'光子在材料中经历两次散射，仅给出最终偏转角。能否直接用单次散射公式求总位移？回复 A 能或 B 不能。',target:'B',hints:['一次碰撞中的 θ 指哪两个方向之间的夹角？','总位移与两次独立碰撞各自的 1 − cos θ 有关。'],why:'两次位移分别由各自的散射角决定，只知道总偏转角通常不能恢复各次散射角。'}];
+ const roundNo=new Set(events('practice').filter(x=>x.d.i===i).map(x=>x.d.round)).size;
+ if(i===0&&roundNo%3!==0){
+  const [from,to]=roundNo%3===1?[60,90]:[90,180];
+  casesBank[0]={q:'固定入射能量，散射角由 '+from+'° 增至 '+to+'°，波长位移变成原来的几倍？',target:physics(100,to).dl/physics(100,from).dl,unit:'倍',tol:.02,hints:['先分别计算 1 − cos θ。','把新角度的因子除以旧角度的因子。'],why:'位移之比为 (1 − cos '+to+'°) / (1 − cos '+from+'°) = 2。'}
+ }
+ if(i===1&&roundNo%3!==0){
+  const relative=roundNo%3===1;
+  casesBank[1]={q:'固定 90°，入射能量加倍，'+(relative?'相对位移 Δλ / λ₀':'入射波长 λ₀')+' 怎样变化？回复 A 增大、B 不变或 C 减小。',target:relative?'A':'C',hints:['用 E₀ = hc / λ₀ 确定入射波长的变化。','绝对位移 Δλ 不变，λ₀ 减半。注意题目要求的量。'],why:relative?'分子 Δλ 不变，分母 λ₀ 减半，相对位移加倍。':'根据 λ₀ = hc / E₀，能量翻倍，入射波长减半。'}
+ }
+ if(i===3&&roundNo%2===1)casesBank[3]={q:'一次散射中，电子初速很低且束缚能相对能量转移可忽略。能否近似采用静止自由电子公式？回复 A 能或 B 不能。',target:'A',hints:['先检查碰撞次数，再看电子初态。','检查初速度、束缚能是否能忽略。'],why:'满足单次散射、电子近似静止且束缚可忽略这三个条件时，可以作此近似。'};
  const drill={...casesBank[i],i,id:eid(),h:0,basis,tries:0};storeJSON('coach.'+active,drill);return {key:'drill',msg:basis+'\n'+drill.q+'\n直接回复答案。需要线索时可说“给我提示”。'}}
 function coachTurn(text){const q=text.trim();if(/(针对.*出题|出.*练习|再来一题|出题|专项练习|练一题)/.test(q))return newPractice();
  if(/(分析我的实验|学习诊断|诊断我的|证据分析)/.test(q))return {key:'diagnosis',msg:evidenceReport()};
@@ -504,20 +630,34 @@ function coachTurn(text){const q=text.trim();if(/(针对.*出题|出.*练习|再
  if(/^(给我提示|提示|再提示|下一条提示|不会|没思路)[？?！!。]*$/.test(q)){const hint=d.hints[Math.min(d.h,1)];d.h++;storeJSON('coach.'+active,d);return {key:'drill',msg:hint+'\n试着回答：'+d.q}}
  let actual=null;
  if(typeof d.target==='number'){const m=q.match(/^(?:我算出|我认为|答案是|约等于|等于|大约|约|是)?\s*(-?\d+(?:\.\d+)?)\s*(倍|keV|千电子伏|MeV|兆电子伏|eV|电子伏)?[。！!\s]*$/i);
- if(m){if(d.unit==='倍'&&m[2]&&m[2]!=='倍')return {key:'drill',msg:'本题问倍数，答案应当没有能量单位。'};const u=(m[2]||'').toLowerCase();actual=Number(m[1])*(u==='mev'||u==='兆电子伏'?1000:u==='ev'||u==='电子伏'?.001:1)}}
+ if(m){if(d.unit==='keV'&&m[2]==='倍')return {key:'drill',msg:'本题求动能，请以 keV 为单位回答。'};if(d.unit==='倍'&&m[2]&&m[2]!=='倍')return {key:'drill',msg:'本题问倍数，答案应当没有能量单位。'};const u=(m[2]||'').toLowerCase();actual=Number(m[1])*(u==='mev'||u==='兆电子伏'?1000:u==='ev'||u==='电子伏'?.001:1)}}
  else{const m=q.match(/^(?:我选|选择|应该是|选|答案是)?\s*([ABC])(?:[\.、，,\s]*[^？?]{0,12})?$/i);if(m)actual=m[1].toUpperCase();else{const labels=d.i===1?{'增大':'A','不变':'B','相同':'B','减小':'C'}:{'能':'A','可以':'A','不能':'B','不可以':'B'};actual=labels[q.replace(/[。！!]/g,'')]||null}}
  if(actual===null)return null;
  const ok=typeof d.target==='number'?Math.abs(actual-d.target)<=d.tol:actual===d.target;
  d.tries++;const feedback=ok?d.why:d.hints[Math.min(d.tries-1,1)];add('practice',{i:d.i,ok,question:d.q,answer:q,feedback,hints:d.h,round:d.id});
  if(ok)storeJSON('coach.'+active,null);else {d.h++;storeJSON('coach.'+active,d)}
  return {key:'drill',msg:(ok?'判断正确。':'再试一次。')+feedback+(ok?'\n这条专项练习已记入学习记录，可以提交给教师。':'\n重新回复答案即可。')}}
-function teachingBrief(roster){if(!roster.length)return '<p class="small">收到练习后，将按当前筛选范围分析。</p>';
- const groups=new Map();let submitted=0,practice=0;
- for(const p of roster){const evidence=latestEvidence(p);const a=[...evidence.values()];if(a.length)submitted++;
- for(const x of a.filter(x=>!x.d.ok)){const key=x.d.i+'|'+x.d.err,s=groups.get(key)||{i:x.d.i,err:x.d.err,count:0};s.count++;groups.set(key,s)}
- practice+=events('practice',p).length}
- const top=[...groups.values()].sort((a,b)=>b.count-a.count)[0];return '<p class="small">当前 '+roster.length+' 名学生，其中 '+submitted+' 名有任务作答，另有 '+practice+' 条助教专项练习。</p>'+(top?'<p class="feed"><b>优先讲评 · '+esc(tasks[top.i].name)+'</b><br>'+top.count+' 名学生在这一任务的最近一次作答仍出现“'+esc(top.err)+'”。<br>课堂追问：'+esc(['0° 和 180° 时，光子少掉的能量去了哪里？','哪两个输入必须保持相同，才能把位移差归因于单个变量？','算出的量代表散射光子，还是反冲电子？两者相加应等于多少？','观测到的偏转由一次还是多次碰撞造成？'][top.i])+'</p>':'<p class="feed">'+(submitted?'当前筛选范围内，各项任务的最近作答均未记录未修正的错因。可抽查学生的文字依据。':'可先让学生完成趋势预测，再根据作答证据安排讲评。')+'</p>')}
-
+function teachingBrief(roster){
+ if(!roster.length)return '<p class="small">收到练习后，助教会汇总每项任务的首答、订正和卡点，给出优先讲解的概念。</p>';
+ const stats=tasks.map((t,i)=>{
+  let tried=0,first=0,fixed=0,blocked=0,now=0;
+  const causes=new Map();
+  for(const p of roster){
+   const all=attempts(p).filter(x=>x.d.i===i),last=all.at(-1)?.d;
+   if(p.events.some(x=>x.d.i===i&&(x.kind==='stuck'||x.kind==='dwell'&&x.d.possible)))blocked++;
+   if(!last)continue;tried++;
+   if(all[0].d.ok)first++;
+   if(last.ok&&all.some(x=>!x.d.ok))fixed++;
+   if(!last.ok){now++;causes.set(last.err,(causes.get(last.err)||0)+1)}
+  }
+  return {i,t,tried,first,fixed,blocked,now,problem:[...causes].sort((a,b)=>b[1]-a[1])[0]}
+ });
+ const priority=stats.slice().sort((a,b)=>b.now-a.now||b.blocked-a.blocked||a.tried-b.tried)[0];
+ const drills=roster.flatMap(p=>events('practice',p)),rounds=new Set(drills.map(x=>x.d.round));
+ const tips=['固定能量，对照 0° 和 180° 的 λ′，再解释反冲电子的能量来源。','固定 90°，对照 50 和 100 keV。先比较 Δλ，再比较 Δλ / λ₀。','请学生标出 E′ 和 T 分别属于哪个粒子，再检查两者之和。','先列出电子初态、束缚能和碰撞次数，再判断公式能否直接使用。'];
+ const focus=priority.problem?'最近仍有 '+priority.now+' 人需要订正，其中 '+priority.problem[1]+' 人出现“'+esc(priority.problem[0])+'”。':priority.blocked?'有 '+priority.blocked+' 人曾标记卡点或停留较久，可先核实思考过程。':priority.tried<roster.length?'还有 '+(roster.length-priority.tried)+' 人没有这项任务的作答记录。':'最近作答都已通过，可抽查判断依据。';
+ return '<p class="small">筛选范围内共 '+roster.length+' 人，'+roster.filter(x=>attempts(x).length).length+' 人提交过任务。助教专项练习共 '+rounds.size+' 题、'+drills.length+' 次作答。</p><p class="feed"><b>优先讲评 · '+esc(priority.t.short)+'</b><br>'+focus+tips[priority.i]+'</p><div class="scrolltable"><table><thead><tr><th>任务</th><th>作答人数</th><th>首答正确</th><th>已订正</th><th>仍需订正</th><th>曾有卡点</th></tr></thead><tbody>'+stats.map(s=>'<tr><td>'+s.t.short+'</td><td>'+s.tried+'</td><td>'+(s.tried?Math.round(100*s.first/s.tried)+'%':'—')+'</td><td>'+s.fixed+'</td><td>'+s.now+'</td><td>'+s.blocked+'</td></tr>').join('')+'</tbody></table></div><p class="small">按人统计。订正状态取每项任务最近一次作答，停留较久仅供复核。文字依据请结合个人明细判断。</p>'
+}
 
 async function networkCheck(button){
  const output=button.parentElement.querySelector('[data-network-status]');button.disabled=true;
@@ -551,6 +691,138 @@ async function networkCheck(button){
 function networkButton(){return '<div class="actions relaycheck"><button type="button" class="quietbtn" data-network-check>检测收发连接</button><span role="status" data-network-status>仅使用临时测试数据。</span></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-network-check]');if(b)void networkCheck(b)});
 
+// Guided experiments run on the same parameters and evidence as the student's lab.
+const guideState=()=>readJSON('guided.'+active,null);
+function setGuide(g){storeJSON('guided.'+active,g);renderCoach()}
+function jumpLab(id){
+ const section=$('#'+id);
+ if(!section)return;
+ section.scrollIntoView({block:window.innerWidth>910?'nearest':'start'});
+ $$('.jumpbar button').forEach(b=>b.classList.toggle('picked',b.dataset.jump===id))
+}
+function lastUnresolved(p=person()){return [...latestEvidence(p).values()].filter(x=>!x.d.ok).sort((a,b)=>b.t-a.t)[0]}
+function validPair(){
+ const a=events('sample').slice().reverse(),seen=new Map();
+ for(const s of a){if(!s.d.a)continue;const t=seen.get(s.d.a);if(t&&t.d.e!==s.d.e)return [s,t];seen.set(s.d.a,s)}
+ return []
+}
+function guideSamples(g){const samples=events('sample');return (g?.ids||[]).map(id=>samples.find(x=>x.id===id)).filter(Boolean)}
+function beginGuide(){
+ storeJSON('coach.'+active,null);
+ setGuide({step:0,ids:[],guess:''});
+ return {key:'guide',msg:'我们只改变入射能量，固定散射角为 90°。先做预测，再由我调参。每次记录前，你都可以核对读数。'}
+}
+function predict(guess){
+ const g=guideState();if(!g||g.step!==0)return;
+ g.guess=guess;g.started=Date.now();g.step=1;setGuide(g);
+ setParams(50,90,'助教对照 · 第一组');
+ return {key:'guide',msg:'你预测位移会'+guess+'。第 1 组已就绪，50 keV、90°。请看 Δλ 和 T，下一组只把入射能量加倍。'}
+}
+function logCoach(q,reply){if(!reply)return;add('chat',{q,...reply,e:E,a:A});renderChat();renderCoach()}
+function takeGuidedSample(){
+ const g=guideState();if(!g||![1,2].includes(g.step))return;
+ const goal=g.step*50;
+ if(E!==goal||A!==90){setParams(goal,90,'助教恢复对照条件');return}
+ const last=latest('sample'),item=last&&last.d.e===E&&last.d.a===A&&last.t>=g.started&&g.started?last:recordSample();
+ g.ids.push(item.id);g.step++;g.started=Date.now();setGuide(g);
+ if(g.step===2){
+  setParams(100,90,'助教对照 · 第二组');
+  logCoach('记录第 1 组并改变能量',{key:'guide',msg:'第 1 组 Δλ = '+fmt(item.d.dl)+' pm。现在是 100 keV，角度仍为 90°。看看电子获得的动能也保持不变吗？'})
+ }else{
+  const [a,b]=guideSamples(g).map(x=>x.d);
+  logCoach('对照两组读数',{key:'guide',msg:(g.guess==='不变'?'预测与数据吻合。':'你的预测是“'+g.guess+'”，实测绝对位移没有变化。')+'两组的 Δλ 都是 '+fmt(a.dl)+' pm，电子动能却从 '+fmt(a.kin)+' 增到 '+fmt(b.kin)+' keV。\n固定 θ 时，λC(1 − cos θ) 不变。想一想，为什么同样的波长增量对应不同的能量损失？'})
+ }
+}
+function renderCoach(){
+ const root=$('#coachAction');if(!root)return;
+ $('#contextLine').textContent='跟随实验 · '+E+' keV  /  '+A+'°';
+ const g=guideState(),d=readJSON('coach.'+active,null),wrong=lastUnresolved(),next=nextTask();
+ const button=(action,label,cls='')=>'<button type="button" class="'+cls+'" data-coach="'+action+'">'+esc(label)+'</button>';
+ const prime=(action,label)=>button(action,label,'prime');
+ const close=button('cancel','结束','exit');
+ const card=(title,note,actions,extra='',step='')=>{
+  const html='<div class="guide">'+(step?'<small>'+esc(step)+'</small>':'')+'<strong>'+esc(title)+'</strong>'+(note?'<p>'+esc(note)+'</p>':'')+extra+'<div class="guidetools">'+actions+'</div></div>';
+  if(root.innerHTML!==html)root.innerHTML=html
+ };
+ if(d){
+  const options=typeof d.target==='number'?prime('answer','输入答案'):(d.i===1?['增大','不变','减小']:['能','不能']).map((t,i)=>button('choice'+i,'ABC'[i]+' '+t)).join('');
+  return card('专项练习 · '+tasks[d.i].short,d.q.split('回复')[0],options+button('hint',d.h?'再提示':'提示')+close)
+ }
+ if(g){
+  if(g.step===0)return card('入射能量加倍，Δλ 会怎样变？','保持 θ = 90°，将 E₀ 从 50 调至 100 keV。',['增大','不变','减小'].map(x=>button('guess'+x,x)).join('')+close,'','对照实验  1 / 4  ·  预测')
+  if(g.step<3){
+   const expected=50*g.step,match=E===expected&&A===90,f=physics(E,A);
+   return card(match?'Δλ = '+fmt(f.dl)+' pm   ·   T = '+fmt(f.kin)+' keV':'当前参数与本组条件不同',match?'已设为 '+expected+' keV、90°。'+(g.step===1?'记录后只改变能量。':'记录后会与第一组并排比较。'):'本组需要 '+expected+' keV、90°。可先恢复条件，再记录。',prime('take',match?g.step===1?'记录并换到 100 keV':'记录并比较':'恢复本组参数')+button('look','看轨迹')+close,'','对照实验  '+(g.step+1)+' / 4  ·  第 '+g.step+' 组')
+  }
+  const pair=guideSamples(g);
+  if(pair.length===2)return card('同角度下，位移相同，动能不同','',prime('pair','引用数据，写下依据')+button('explain','为什么？')+close,'<table><thead><tr><th>E₀ / keV</th><th>Δλ / pm</th><th>T / keV</th></tr></thead><tbody>'+pair.map(({d})=>'<tr><td>'+d.e+'</td><td>'+fmt(d.dl)+'</td><td>'+fmt(d.kin)+'</td></tr>').join('')+'</tbody></table>','对照实验  4 / 4  ·  验证预测')
+ }
+ const last=latest('chat')?.d;
+ if(last?.applyE&&last?.applyA!=null&&(last.applyE!==E||last.applyA!==A)){
+  return card('在观测台复现这组结果',last.applyE+' keV、'+last.applyA+'°。'+(last.approx?'按最接近的整数角度演示。':''),prime('apply','应用参数并播放')+button('start','带我做对照'))
+ }
+ if(wrong){
+  const i=wrong.d.i;
+  return card('再看一次 · '+tasks[i].short,wrong.d.err+'。'+(i===1&&!validPair().length?'让我帮你重新取两组有效数据。':'先做一道同类题，再回到原任务。'),prime('drill','针对错因练习')+button('task'+i,'重新作答')+(i===1?button('start','做对照'):''))
+ }
+ const recent=latest('practice');
+ if(recent?.d.ok&&last?.key==='drill')return card('已完成 · '+tasks[recent.d.i].short,'这次练习已记入你的学习记录。',prime('submit','提交给教师')+button('drill','再来一题'))
+ const pair=validPair();
+ if(next===1&&!pair.length)return card('下一步 · 固定角度做对照','我会调好两组参数，帮你核对控制变量。',prime('start','带我做对照')+button('task1','自己选数据'))
+ if(next===-1)return card('四项任务已完成','试着独立解一道新题，或提交你的实验和作答依据。',prime('submit','提交给教师')+button('drill','迁移练习')+button('start','再做对照'))
+ return card(next?'下一步 · '+tasks[next].short:'从一个预测开始',next?route():'保持入射能量不变，增大散射角，散射光子的波长会怎样变化？',prime('task'+next,next?'进入任务':'写下预测')+button('start','带我做对照'))
+}
+function guidedTurn(text){
+ const q=text.trim(),g=guideState();
+ if(/带我.*对照|指导.*实验|开始对照|帮我做对照|开始实验/.test(q))return beginGuide();
+ if(g&&/结束对照|退出对照/.test(q)){setGuide(null);return {key:'path',msg:route()}}
+ if(g?.step===0){
+  const guess=q.replace(/^(我猜|我认为|我觉得|会|应该|预测|位移|我选)/,'').replace(/[。！？!?]/g,'');
+  if(['增大','不变','减小'].includes(guess))return predict(guess)
+ }
+ if(g?.step===3&&/为什么|能量差|动能差/.test(q))return {key:'energy',msg:'E = hc/λ，所以 T = hc·Δλ / [λ₀(λ₀ + Δλ)]。两组的 Δλ 相同，能量较高的一组 λ₀ 更短，分母更小，电子获得的动能更大。'};
+ if(/^(解读参数|解释当前结果)$/.test(q))return {key:'result',msg:resultLine(physics(E,A))+'\n'+(A===0?'前向散射没有动量转移。试试调到 90°。':A===180?'光子反向，位移达到单次散射的上限。':'将 θ 改为 180°，保留入射能量，预测散射光子的能量将如何变化。'),calcE:E,calcA:A};
+ if(/^(分析记录|分析我的实验)$/.test(q))return {key:'diagnosis',msg:evidenceReport()};
+ const shift=q.match(/(?:Δλ|波长位移|波长变化量|波长差|位移|波长增加(?:了)?)\s*(?:是|=|为|约为|约|等于)?\s*(-?\d*\.?\d+)\s*(pm|皮米|nm|纳米)/i);
+ if(shift){
+  const dl=+shift[1]*(/nm|纳米/i.test(shift[2])?1000:1),limit=2*HC/ME;
+  if(dl<0||dl>limit+.0005)return {key:'angle',msg:'单次散射、电子初始静止时，Δλ 只能在 0 到约 '+fmt(limit,5)+' pm 之间。请检查单位、波长差的正负和碰撞次数。'};
+  const a=Math.acos(Math.max(-1,1-dl*ME/HC))*180/Math.PI;
+  return {key:'angle',msg:'由 Δλ = λC(1 − cos θ) 反推，θ = arccos(1 − Δλ / λC) ≈ '+fmt(a,2)+'°。这里 λC ≈ 2.42631 pm。',applyE:E,applyA:Math.round(a),approx:Math.abs(a-Math.round(a))>.005}
+ }
+ const last=latest('chat')?.d;
+ if(/^(为什么|为什么呢|怎么算的|推一下|再解释一下|能详细点吗|怎么算出来的)[?？。！!\s]*$/.test(q)&&last?.calcE){
+  const f=physics(last.calcE,last.calcA);
+  return {key:'energy',msg:'先求 1 − cos '+f.a+'° = '+fmt(f.dl*ME/HC,4)+'，乘以 2.42631 pm，得到 Δλ ≈ '+fmt(f.dl)+' pm。\n再用 E′ = hc / (λ₀ + Δλ) ≈ '+fmt(f.out)+' keV。能量守恒给出 T = E₀ − E′ ≈ '+fmt(f.kin)+' keV。',calcE:f.e,calcA:f.a,applyE:last.applyE,applyA:last.applyA}
+ }
+ return null
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-coach],[data-jump]');if(!b)return;
+ if(b.dataset.jump){jumpLab(b.dataset.jump);return}
+ const a=b.dataset.coach,g=guideState(),last=latest('chat')?.d;
+ if(a==='start')ask('带我做对照');
+ if(a.startsWith('guess'))ask(a.slice(5));
+ if(a==='take')takeGuidedSample();
+ if(a==='look'){jumpLab('bench');playback()}
+ if(a==='pair')openTask(1);
+ if(a==='explain')ask('为什么？');
+ if(a==='cancel'){if(readJSON('coach.'+active,null))ask('结束练习');else setGuide(null)}
+ if(a==='apply'&&last?.applyE){setParams(last.applyE,last.applyA,'助教复现实验');jumpLab('bench');playback()}
+ if(a==='answer')$('#ask').focus();
+ if(a.startsWith('choice'))ask('ABC'[Number(a.slice(-1))]);
+ if(a==='hint')ask('给我提示');
+ if(a==='drill')ask('针对我出题');
+ if(a==='submit')void submitCurrent();
+ if(a.startsWith('task'))openTask(Number(a.slice(4)));
+});
+function updateSection(){
+ if(view!=='lab'||window.innerWidth>910)return;
+ const markers=$$('.jumpbar button'),selected=markers.filter(b=>$('#'+b.dataset.jump).getBoundingClientRect().top<=window.innerHeight*.42).at(-1)||markers[0];
+ markers.forEach(b=>b.classList.toggle('picked',b===selected))
+}
+window.addEventListener('scroll',updateSection,{passive:true});
+
 let vaultKey=null,saltText='',authCounter=0,vaultLast='';
 function b64(buf){let s='';for(const n of new Uint8Array(buf))s+=String.fromCharCode(n);return btoa(s)}
 function un64(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0))}
@@ -579,18 +851,17 @@ function go(target,track=true){if(!Object.hasOwn(viewNames,target))target='lab';
  const changed=view!==target;view=target;if(changed&&moving)stopPlay();if(track&&changed&&target!=='teacher')add('view',{page:target});
  $$('.view').forEach(s=>s.hidden=s.id!==target);$$('[data-view]').forEach(b=>{b.classList.toggle('current',b.dataset.view===target);if(b.dataset.view===target)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const b=$('#profileBtn');b.textContent=[...person().name][0];b.title='当前学习者：'+person().name+' · 切换档案';b.setAttribute('aria-label',b.title);
- if(target==='lab'){renderValues();renderTasks();renderChat()}else if(target==='journal')renderJournal();else if(target==='review')renderReview();else {renderTeacher();startInbox()}watchStudent();
+ if(target==='lab'){renderValues();renderTasks();renderChat();studentStatus()}else if(target==='journal')renderJournal();else if(target==='review')renderReview();else {renderTeacher();startInbox()}watchStudent();
  if(changed)window.scrollTo({top:0,behavior:'instant'})}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,label');if(!b)return;if(b.dataset.view)go(b.dataset.view);if(b.matches('.brand')){e.preventDefault();go('lab')}if(b.dataset.go)go(b.dataset.go);if(b.hasAttribute('data-angle'))setParams(E,+b.dataset.angle,'快捷角度');if(b.dataset.task!==undefined)openTask(+b.dataset.task);if(b.dataset.filter)recordFilter(b.dataset.filter);if(b.dataset.level){teacherFilter=b.dataset.level;renderTeacher()}if(b.dataset.student){selectedTeacher=b.dataset.student;renderTeacher();$('#studentDetails')?.scrollIntoView({block:'start'})}});
 for(const [id,min,max] of [['energy',10,500],['angle',0,180]]){const s=$('#'+id),n=$('#'+id+'N');let origin=null;
  s.addEventListener('input',()=>{if(!origin)origin={e:E,a:A};setParams(id==='energy'?+s.value:E,id==='angle'?+s.value:A,'滑块',false)});s.addEventListener('change',()=>{if(origin&&(origin.e!==E||origin.a!==A))add('params',{e:E,a:A,fromE:origin.e,fromA:origin.a,source:'滑块'});origin=null});
  n.addEventListener('change',()=>{const v=n.valueAsNumber;if(!Number.isInteger(v)||v<min||v>max){toast('请输入 '+min+' 至 '+max+' 的整数');renderValues();return}setParams(id==='energy'?v:E,id==='angle'?v:A,'数值输入')});n.addEventListener('keydown',e=>{if(e.key==='Enter')n.blur()})}
 $('#sample').onclick=recordSample;$('#play').onclick=playback;$('#reset').onclick=()=>{setParams(100,60,'恢复默认');toast('已恢复为 100 keV、60°')};$('#profileBtn').onclick=()=>{if(view==='teacher')go('lab');profileDialog()};$('#manualBtn').onclick=manual;
-$('#agentInfo').onclick=()=>modal('光子助教能做什么','<div class="prose"><p>这是能参考当前实验、错误记录并给出专项练习的康普顿专题助教。它使用文本向量匹配识别提问意图，调用散射计算、实验记录和诊断规则回答问题。</p><ul><li>问计算：“80 keV、120° 时散射能量是多少？”</li><li>调参数：“把散射角调到 90°。”</li><li>看证据：“比较最近两组数据。”</li><li>查错因：“上次为什么错了？”</li><li>说“针对我出题”，直接回复答案，或逐级索取提示。</li></ul><p>回答范围为本实验。聊天原文保存在本机。点击提交后，教师可以看到专项练习表现。</p></div>');
+$('#agentInfo').onclick=()=>modal('光子助教能做什么','<div class="prose"><p>这是能参考当前实验、错误记录并给出专项练习的康普顿专题助教。它使用文本向量匹配识别提问意图，调用散射计算、实验记录和诊断规则回答问题。</p><ul><li>说“带我做对照”，先预测，再逐组取数，生成可引用的数据表。</li><li>反推角度，例如“Δλ = 1.5 pm，角度是多少？”</li><li>问计算：“80 keV、120° 时散射能量是多少？”</li><li>调参数：“把散射角调到 90°。”</li><li>看证据：“比较最近两组数据。”</li><li>查错因：“上次为什么错了？”</li><li>说“针对我出题”，直接回复答案，或逐级索取提示。</li></ul><p>回答范围为本实验。聊天原文保存在本机。点击提交后，教师可以看到专项练习表现。</p></div>');
 $('#askForm').onsubmit=e=>{e.preventDefault();ask($('#ask').value)};$('#suggest').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
 window.addEventListener('storage',e=>{if(e.key===KEY){db=joinDB(readStore(),db);if(view==='journal')renderJournal();if(view==='lab'){renderChat();renderTasks()}}});
 window.addEventListener('resize',()=>drawScene());if(window.ResizeObserver)new ResizeObserver(()=>drawScene()).observe($('#scene'));
 icons();go('lab',false);if(readInvite()){setTimeout(submitDialog,0)}else{void flushJobs();void pollAcks()}
-
 
 })();</script></body></html>
