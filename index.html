@@ -367,18 +367,32 @@ async function http(url,options={}){const ctl=new AbortController(),timer=setTim
  try{const r=await fetch(url,{...options,signal:ctl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error(r.status===429?'中转服务限流，将自动重试':'中转服务暂时不可用（'+r.status+'）');return r}finally{clearTimeout(timer)}}
 async function publishMessage(code,kind,msg){const body=JSON.stringify(msg);if(enc.encode(body).length>3900)throw Error('提交分片过大');const r=await http(channel(code,kind),{method:'POST',body});const receipt=await r.json();if(!receipt.id||receipt.event!=='message')throw Error('中转服务未确认接收');return receipt.id}
 async function replay(code,kind,since='all'){const r=await http(channel(code,kind)+'/json?poll=1&since='+encodeURIComponent(since));const lines=(await r.text()).trim().split('\n').filter(Boolean);const items=[];for(const line of lines){try{const m=JSON.parse(line);if(m.event==='message')items.push(m)}catch{}}return items}
-async function resolveRoom(code,pub=''){if(!isCode(code))throw Error('班级码应为教师提供的 16 位字符');if(pub){await verifyPub(code,pub);return {code,pub}}
- const all=await replay(code,'key');for(const item of all.reverse()){try{const m=JSON.parse(item.message);await verifyPub(code,m.pub);return {code,pub:m.pub}}catch{}}
- throw Error('未查到该班级。请核对班级码，或使用教师复制的入班链接。')}
+async function waitForRelay(code,kind,accept){
+ // Publishing can complete before the relay's cache becomes readable.
+ for(const wait of [0,1100,2200,3500]){
+  if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+  const batch=await replay(code,kind);
+  for(const item of batch.reverse()){
+   try{const msg=JSON.parse(item.message);if(await accept(msg))return msg}catch{}
+  }
+ }
+ return null
+}
+async function resolveRoom(code,pub=''){
+ if(!isCode(code))throw Error('班级码应为教师提供的 16 位字符');
+ if(pub){await verifyPub(code,pub);return {code,pub}}
+ const entry=await waitForRelay(code,'key',m=>verifyPub(code,m.pub));
+ if(entry)return {code,pub:entry.pub};
+ throw Error('未查到该班级，请核对班级码或打开教师分享的入班链接')
+}
 function joinInvite(room){return location.origin+location.pathname+'#class='+room.code+'.'+room.pub}
 function readInvite(){const match=location.hash.match(/^#class=([A-Fa-f0-9]{16})\.([A-Za-z0-9_-]{87})$/);return match?{code:match[1].toUpperCase(),pub:match[2]}:null}
 function storeJSON(key,v){localStorage.setItem(PREFIX+key,JSON.stringify(v))}
 function readJSON(key,fallback){try{return JSON.parse(localStorage.getItem(PREFIX+key))??fallback}catch{return fallback}}
-const exerciseKinds=new Set(['answer','sample','dwell','stuck','hint','task','practice']);
+const exerciseKinds=new Set(['params','play','answer','sample','dwell','stuck','hint','task','practice']);
 function validIdentity(s){return s&&typeof s.studentNo==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/.test(s.studentNo)&&typeof s.teachingClass==='string'&&s.teachingClass.trim()===s.teachingClass&&s.teachingClass.length>0&&s.teachingClass.length<=60&&!/[\u0000-\u001f]/.test(s.teachingClass)}
 function identityOf(id=active){return readJSON('submit-who.'+id,null)}
 function personKey(code,s){return fingerprint(code+'\n'+s.teachingClass+'\n'+s.studentNo).then(k=>'sc-'+k.slice(0,32))}
-
 
 const OUT='send-v3.', pendingJobs=new Set();
 let sending=false, studentStream=null, subscribedCode='', lastAckReplay=0, ackCursor='', submitBusy=false;
@@ -386,9 +400,9 @@ function outbox(){const arr=[];for(let i=0;i<localStorage.length;i++){const key=
 function saveJob(job){storeJSON(OUT+job.id,job)}
 function ownJobs(){return outbox().filter(j=>j.owner===active)}
 function statusOf(j){if(!j)return '尚未提交';if(j.done)return '教师已接收 · '+ts(j.done);if(j.sent)return '已中转，等待教师回执';return j.error?'待重试 · '+j.error:'已保存，等待发送'}
-function studentStatus(){const j=ownJobs().at(-1),b=$('#submitStatus');if(b)b.textContent=statusOf(j);
+function studentStatus(){const all=ownJobs(),pending=all.filter(j=>!j.done),j=pending.find(x=>!x.sent)||pending.at(-1)||all.at(-1),msg=(pending.length>1?pending.length+' 份待确认 · ':'')+statusOf(j);for(const b of $$('#submitStatus,#deliveryBadge')){b.textContent=msg;if(b.id==='deliveryBadge')b.hidden=!j}
  const list=$('#mailHistory');if(list){list.innerHTML=ownJobs().slice(-8).reverse().map(j=>'<div class="record"><b>'+esc(statusOf(j))+'</b><small>'+ts(j.created)+' · '+esc(formatCode(j.code))+' · '+j.ids.length+' 条记录</small></div>').join('')||'<p class="small">还没有提交。</p>'}
- const fb=$('#taskDelivery');if(fb&&j)fb.textContent=statusOf(j)}
+ const fb=$('#taskDelivery');if(fb&&j)fb.textContent=msg}
 function observeAck(w,code){if(w?.v!==1||!Array.isArray(w.acks))return;
  for(const item of w.acks){if(!Array.isArray(item)||!idFmt(item[0]))continue;const job=readJSON(OUT+item[0],null);
  if(!job||job.code!==code||job.done||job.proof!==item[1])continue;
@@ -400,9 +414,9 @@ function watchStudent(){let code=ownJobs().filter(j=>!j.done).at(-1)?.code||'';i
 async function flushJobs(force=false){if(sending||navigator.onLine===false)return;sending=true;
  try{for(const before of outbox().filter(x=>!x.done)){
  const j=readJSON(OUT+before.id,null);if(!j||j.done||!j.box)continue;
- if(j.sent&&Date.now()-j.sent>10*3600000){j.nextPart=0;j.sent=0}
+ if((j.sent||j.started)&&Date.now()-(j.started||j.sent)>10*3600000){j.nextPart=0;j.sent=0;j.started=0}
  if(j.sent||(!force&&j.retry>Date.now()))continue;
- const total=Math.ceil(j.box.length/3200);try{
+ const total=Math.ceil(j.box.length/3200);j.started=j.started||Date.now();try{
  for(let i=j.nextPart||0;i<total;i++){
  if(readJSON(OUT+j.id,null)?.done)break;
  await publishMessage(j.code,'in',{v:1,id:j.id,i,n:total,b:j.box.slice(i*3200,(i+1)*3200)});
@@ -425,28 +439,27 @@ async function queueExercises(who){
  const box=await seal(who,id,data);saveJob({id,proof,box,owner,key:studentKey,code:who.code,created:Date.now(),ids:ev.map(x=>x.id),nextPart:0,sent:0,done:0})}
  studentStatus();watchStudent();toast('练习已加入发送队列');void flushJobs(true)
  }finally{submitBusy=false}}
-function submitDialog(){if(view==='teacher')return;const old=identityOf()||{},invite=readInvite();if(session)stopTask();
- modal('提交练习给教师','<p class="small">填写教师发放的班级码、你的学号和教学班级。教学班级请按教师统一的写法填写。</p><form id="sendForm"><label class="field" for="joinCode">班级码</label><input class="entry" id="joinCode" required maxlength="30" placeholder="例如 XXXX-XXXX-XXXX-XXXX" value="'+esc(invite?.code||old.code||'')+'"><label class="field" for="studentNo">学号</label><input class="entry" id="studentNo" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\\-]{0,31}" placeholder="保留学号开头的 0" value="'+esc(old.studentNo||'')+'"><label class="field" for="teachingClass">教学班级</label><input class="entry" id="teachingClass" required maxlength="60" placeholder="如：基础物理 05 班" value="'+esc(old.teachingClass||'')+'"><p class="small" style="margin:12px 0">发送内容包括学号、教学班级、作答依据、实验数据和卡点。确认后，在该档案中点击题目的提交按钮也会发送新增练习。助教聊天原文、自评和互评保留在本机。</p><button class="btn solid" id="sendConfirm">确认并提交</button><p id="sendError" role="status"></p></form>');
+function submitDialog(){if(view==='teacher')return;const owner=active,old=identityOf()||{},invite=readInvite();if(session)stopTask();
+ modal('提交练习给教师','<p class="small">填写教师发放的班级码、你的学号和教学班级。教学班级请按教师统一的写法填写。</p><form id="sendForm"><label class="field" for="joinCode">班级码</label><input class="entry" id="joinCode" required maxlength="30" placeholder="例如 XXXX-XXXX-XXXX-XXXX" value="'+esc(invite?.code||old.code||'')+'"><label class="field" for="studentNo">学号</label><input class="entry" id="studentNo" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\\-]{0,31}" placeholder="保留学号开头的 0" value="'+esc(old.studentNo||'')+'"><label class="field" for="teachingClass">教学班级</label><input class="entry" id="teachingClass" required maxlength="60" placeholder="如：基础物理 05 班" value="'+esc(old.teachingClass||'')+'"><p class="small" style="margin:12px 0">发送内容包括学号、教学班级、作答依据、调参和实验数据、专项练习及卡点。确认后，在该档案中点击题目的提交按钮也会发送新增练习。助教聊天原文、自评和互评保留在本机。</p><button class="btn solid" id="sendConfirm">'+(person().events.some(e=>['sample','practice','answer','stuck'].includes(e.kind))?'确认并提交':'保存信息，开始练习')+'</button><p id="sendError" role="status"></p></form>');
  $('#sendForm').onsubmit=async e=>{e.preventDefault();const who={studentNo:$('#studentNo').value.trim(),teachingClass:$('#teachingClass').value.trim()},code=cleanCode($('#joinCode').value),btn=$('#sendConfirm'),err=$('#sendError');if(!validIdentity(who)){err.textContent='请填写完整的学号和教学班级。';return}btn.disabled=true;err.textContent='正在核对班级…';
- try{const key=invite?.code===code?invite.pub:old.code===code?old.pub:'';const room=await resolveRoom(code,key);Object.assign(who,room);storeJSON('submit-who.'+active,who);await queueExercises(who);if($('#sendForm'))closeModal();if(view==='journal')renderJournal()}catch(ex){err.textContent='尚未提交。'+(ex.message||'请检查网络后重试。')}finally{btn.disabled=false}}}
+ try{const key=invite?.code===code?invite.pub:old.code===code?old.pub:'';const room=await resolveRoom(code,key);if(owner!==active||!btn.isConnected||!$('#dialog').open)return;Object.assign(who,room);storeJSON('submit-who.'+active,who);await queueExercises(who);if($('#sendForm'))closeModal();if(view==='journal')renderJournal()}catch(ex){err.textContent='尚未提交。'+(ex.message||'请检查网络后重试。')}finally{btn.disabled=false}}}
 async function submitCurrent(){const who=identityOf();if(!validIdentity(who)||!isCode(who.code)){submitDialog();return}
  try{await queueExercises(who)}catch(e){toast('尚未发送：'+e.message)}}
 function submissionPanel(){const w=identityOf();return '<section class="sheet"><div class="sheetrow"><div><h2>向教师提交练习</h2><p class="small">'+(w?esc(w.teachingClass+' · 学号 '+w.studentNo+' · '+formatCode(w.code)):'首次提交需填写学号、教学班级和班级码。')+'</p></div><div class="actions"><button class="btn solid" data-mail="send">提交给教师</button>'+(w?'<button class="btn outline" data-mail="identity">修改提交信息</button>':'')+'</div></div><p id="submitStatus" class="feed" role="status"></p><details class="hintbox"><summary>查看提交与回执</summary><div id="mailHistory"></div><button class="quietbtn" data-mail="retry">检查回执并重试</button><p>中转通常保留约 12 小时。收到教师回执前，本机保留待确认提交。离线后请重新打开网页继续发送。中转服务为 ntfy.sh。</p>'+networkButton()+'</details></section>'}
 
-
 let inboxStream=null,inboxCode='',inboxState='',inboxRun=0,receiveChain=Promise.resolve(),inboxCursor='',inboxPollAt=0,announcementBusy=false,ackBusy=false,teacherClass='全部',teacherSearch='';
-const fragments=new Map(),ackQueue=new Map();
+const fragments=new Map(),ackQueue=new Map(),ackTimes=new Map();
 function mergeRoom(a,b){if(!a)return b;if(!b)return a;if(a.code!==b.code)throw Error('两个工作区使用不同的班级密钥');return {...a,...b,published:Math.max(a.published||0,b.published||0),acks:{...a.acks,...b.acks}}}
-function stopInbox(){inboxRun++;inboxStream?.close();inboxStream=null;inboxCode='';inboxState='';inboxCursor='';inboxPollAt=0;fragments.clear();ackQueue.clear();teacherSearch='';teacherClass='全部'}
+function stopInbox(){inboxRun++;inboxStream?.close();inboxStream=null;inboxCode='';inboxState='';inboxCursor='';inboxPollAt=0;fragments.clear();ackQueue.clear();ackTimes.clear();teacherSearch='';teacherClass='全部'}
 function setInboxState(s){inboxState=s;const label=$('#inboxState');if(label)label.textContent=s}
 async function announceRoom(room,force=false){if(announcementBusy||!room||(!force&&Date.now()-(room.published||0)<2*3600000))return;announcementBusy=true;
  try{await publishMessage(room.code,'key',{v:1,pub:room.pub});if(classDB.room?.code===room.code&&vaultKey){classDB.room.published=Date.now();await writeVault()}}catch{setInboxState('班级码登记暂未成功。入班链接内含公钥，仍可使用。')}finally{announcementBusy=false}}
 async function sendAcks(){const room=classDB.room,run=inboxRun;if(ackBusy||!room||!ackQueue.size)return;ackBusy=true;
- try{const acks=[...ackQueue].slice(0,32);await publishMessage(room.code,'ok',{v:1,acks});if(run===inboxRun){for(const [id] of acks)ackQueue.delete(id)}}catch{if(run===inboxRun)setInboxState('练习已保存，回执等待网络重试')}finally{ackBusy=false}}
+ try{const acks=[...ackQueue].slice(0,32);await publishMessage(room.code,'ok',{v:1,acks});if(run===inboxRun){for(const [id] of acks){ackQueue.delete(id);ackTimes.set(id,Date.now())}}}catch{if(run===inboxRun)setInboxState('练习已保存，回执等待网络重试')}finally{ackBusy=false}}
 function refreshTeacher(){if(view!=='teacher'||!vaultKey)return;const focus=document.activeElement,editing=focus?.id==='lookupStudent',pos=editing?focus.selectionStart:0;renderTeacher();if(editing){const n=$('#lookupStudent');n.focus({preventScroll:true});n.setSelectionRange(pos,pos)}}
 async function receivePart(room,w,stamp,run){if(run!==inboxRun||!vaultKey||view!=='teacher')return;
  if(w?.v!==1||!idFmt(w.id)||!Number.isInteger(w.i)||!Number.isInteger(w.n)||w.n<1||w.n>90||w.i<0||w.i>=w.n||typeof w.b!=='string'||w.b.length>3200)return;
- const remembered=classDB.room?.acks?.[w.id];if(remembered){ackQueue.set(w.id,remembered);return}
+ const remembered=classDB.room?.acks?.[w.id];if(remembered){if(Date.now()-(ackTimes.get(w.id)||0)>45000)ackQueue.set(w.id,remembered);return}
  let parts=fragments.get(w.id);if(!parts){if(fragments.size>=160)fragments.delete(fragments.keys().next().value);parts={n:w.n,chunks:new Map()};fragments.set(w.id,parts)}if(parts.n!==w.n)return;parts.chunks.set(w.i,w.b);if(parts.chunks.size!==w.n)return;
  fragments.delete(w.id);const box=Array.from({length:w.n},(_,i)=>parts.chunks.get(i)).join('');
  const msg=await unseal(room,w.id,box);if(run!==inboxRun||!vaultKey||msg.id!==w.id||!idFmt(msg.proof)||!validIdentity(msg))return;
@@ -455,7 +468,7 @@ async function receivePart(room,w,stamp,run){if(run!==inboxRun||!vaultKey||view!
  const v=validPeople({format:FILETAG,version:1,people:[p]});if(run!==inboxRun||!vaultKey)return;
  const oldRoom=classDB.room;classDB={...joinDB(classDB,v),room:{...oldRoom,acks:{...oldRoom.acks,[w.id]:msg.proof}}};
  try{await writeVault()}catch{if(run===inboxRun&&classDB.room)delete classDB.room.acks[w.id];throw Error('本机保存失败，尚未回执。请释放空间后点“立即收取”。')}
- if(run!==inboxRun||!vaultKey)return;ackQueue.set(w.id,msg.proof);selectedTeacher=p.id;importMessage='已接收 '+p.teachingClass+' · '+p.studentNo+' 的 '+p.events.length+' 条练习记录。';refreshTeacher();void sendAcks()}
+ if(run!==inboxRun||!vaultKey)return;ackQueue.set(w.id,msg.proof);if(!selectedTeacher)selectedTeacher=p.id;importMessage='已接收 '+p.teachingClass+' · '+p.studentNo+' 的 '+p.events.length+' 条练习记录。';refreshTeacher();setTimeout(()=>{if(run===inboxRun)void sendAcks()},400)}
 function enqueueInbox(m,room,run){if(m.event!=='message')return;let w;try{w=JSON.parse(m.message)}catch{return}
  receiveChain=receiveChain.then(async()=>{if(run!==inboxRun)return;await receivePart(room,w,Number(m.time)*1000||Date.now(),run);if(run===inboxRun)inboxCursor=m.id}).catch(err=>{if(run===inboxRun)setInboxState(err.message?.includes('本机保存')?err.message:'已跳过一条无法验证的提交')})}
 function startInbox(){const room=classDB.room;if(!room||view!=='teacher'||!vaultKey||inboxCode===room.code)return;stopInbox();inboxCode=room.code;const run=inboxRun;setInboxState('正在连接班级收件箱…');
@@ -471,7 +484,6 @@ function restoreRoom(file){if(!file||file.size>32e6)return;modal('恢复加密�
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(!b)return;const a=b.dataset.mail;if(a==='send')void submitCurrent();if(a==='identity')submitDialog();if(a==='open')void createRoom(b);if(a==='pull'){void pullInbox(true);void announceRoom(classDB.room,true)}if(a==='invite')void copyInvite();if(a==='backup')backupRoom();if(a==='retry'){lastAckReplay=0;void pollAcks();for(const j of ownJobs().filter(j=>j.sent&&!j.done&&Date.now()-j.sent>60000)){j.sent=0;j.nextPart=0;saveJob(j)}void flushJobs(true);toast('正在检查回执和待发记录')}});
 window.addEventListener('online',()=>{void flushJobs(true);void pullInbox(true);void pollAcks()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){void flushJobs();void pullInbox();void pollAcks()}});
 setInterval(()=>{if(document.hidden)return;if(view==='teacher'){void pullInbox();void sendAcks();void announceRoom(classDB.room)}else{watchStudent();void pollAcks();void flushJobs()}},10000);
-
 
 function latestEvidence(p=person()){const m=new Map();for(const ev of attempts(p))m.set(ev.d.i,ev);return m}
 function evidenceReport(p=person()){const samples=events('sample',p),a=attempts(p),m=latestEvidence(p),open=[...m.values()].filter(x=>!x.d.ok);const recent=open.at(-1);let report='你已记录 '+samples.length+' 组数据，提交 '+a.length+' 次任务作答。';
@@ -508,24 +520,36 @@ function teachingBrief(roster){if(!roster.length)return '<p class="small">收到
 
 
 async function networkCheck(button){
- const output=button.parentElement.querySelector('[data-network-status]');button.disabled=true;const started=Date.now();
+ const output=button.parentElement.querySelector('[data-network-status]');button.disabled=true;
+ const started=Date.now();let stream,live=false,stage='班级登记';
  try{
-  output.textContent='正在检测班级登记…';
+  output.textContent='1 / 3 · 正在登记临时班级并核对公钥…';
   const room=await makeRoom(),id=eid(),proof=b64url(crypto.getRandomValues(new Uint8Array(24)));
   await publishMessage(room.code,'key',{v:1,pub:room.pub});
   const joined=await resolveRoom(room.code);
-  output.textContent='正在发送并读取加密测试记录…';
-  const box=await seal(joined,id,{proof,check:'课堂网络检测'});await publishMessage(room.code,'in',{v:1,id,i:0,n:1,b:box});
-  const delivered=(await replay(room.code,'in')).map(x=>JSON.parse(x.message)).find(x=>x.id===id);
-  if(!delivered||(await unseal(room,id,delivered.b)).proof!==proof)throw Error('未能读取这条加密测试记录');
-  output.textContent='正在核对收件回执…';await publishMessage(room.code,'ok',{v:1,acks:[[id,proof]]});
-  const confirmed=(await replay(room.code,'ok')).some(x=>{try{return JSON.parse(x.message).acks?.some(a=>a[0]===id&&a[1]===proof)}catch{return false}});
-  if(!confirmed)throw Error('回执未返回，请稍后重试');output.textContent='检测通过：班级登记、加密投递、读取和回执均可用。用时 '+((Date.now()-started)/1000).toFixed(1)+' 秒。';
- }catch(e){output.textContent='检测未通过：'+(e.message||'网络不可用')+'。请检查网络，练习仍可在本机保存。'}
- finally{button.disabled=false}}
+  stage='练习收发';output.textContent='2 / 3 · 正在验证加密投递、接收和解密…';
+  if(window.EventSource){
+   stream=new EventSource(channel(room.code,'in')+'/sse?since=all');
+   stream.onmessage=e=>{try{live=live||JSON.parse(JSON.parse(e.data).message).id===id}catch{}};
+   await new Promise(done=>{stream.onopen=stream.onerror=done;setTimeout(done,2600)})
+  }
+  const who={studentNo:'00000000',teachingClass:'收发测试'},key=await personKey(room.code,who),testEvent={id:eid(),kind:'sample',t:Date.now(),d:{...physics(100,60),n:1}};
+  const box=await seal(joined,id,{v:1,id,proof,...who,person:{id:key,name:who.studentNo,events:[testEvent]}});
+  await publishMessage(room.code,'in',{v:1,id,i:0,n:1,b:box});
+  const delivered=await waitForRelay(room.code,'in',x=>x.id===id);
+  if(!delivered)throw Error('未读到测试包');
+  const msg=await unseal(room,id,delivered.b);
+  if(msg.proof!==proof||!validIdentity(msg)||await personKey(room.code,msg)!==key)throw Error('测试包校验失败');
+  validPeople({format:FILETAG,version:1,people:[msg.person]});
+  stage='回执';output.textContent='3 / 3 · 正在核对收件回执…';
+  await publishMessage(room.code,'ok',{v:1,acks:[[id,msg.proof]]});
+  const confirmed=await waitForRelay(room.code,'ok',x=>x.acks?.some(a=>a[0]===id&&a[1]===proof));
+  if(!confirmed)throw Error('未读到回执');
+  output.textContent='检测通过 · 班级码、加密投递、解密和回执均正常。'+(live?'已收到实时推送。':'当前可用定时补收。')+'用时 '+((Date.now()-started)/1000).toFixed(1)+' 秒。';
+ }catch(e){output.textContent='检测未通过 · '+stage+'环节，'+(e.message||'网络不可用')+'。练习仍可在本机保存。'}
+ finally{stream?.close();button.disabled=false}}
 function networkButton(){return '<div class="actions relaycheck"><button type="button" class="quietbtn" data-network-check>检测收发连接</button><span role="status" data-network-status>仅使用临时测试数据。</span></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-network-check]');if(b)void networkCheck(b)});
-
 
 let vaultKey=null,saltText='',authCounter=0,vaultLast='';
 function b64(buf){let s='';for(const n of new Uint8Array(buf))s+=String.fromCharCode(n);return btoa(s)}
