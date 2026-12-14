@@ -94,6 +94,34 @@ body{background:#f3f7f5}
  .twocol>*,.summarygrid>*{min-width:0}.sheet .actions{gap:6px}.sheet .btn{font-size:.81rem;padding:8px 10px}
 }
 @media(max-width:365px){.intro h1{font-size:1.42rem}.intro .btn{padding-inline:5px}.legend .sw{width:5px}.play i[data-ico]{display:none}.controlrow .btn i{display:none}.bar nav{gap:14px}.scopefoot{padding:9px 6px}.taskrow small{display:none}}
+
+/* The four indicators describe the effect of increasing theta at constant E0. */
+.measurements{margin-top:-14px;background:white;border:1px solid #d6e1db;border-top:none;border-radius:0 0 16px 16px;overflow:hidden}
+.measurements .readouts{margin:0;padding:13px 0 11px;border:0;box-shadow:none;border-radius:0}
+.trend{display:flex;align-items:center;gap:5px;font-size:.75rem;color:#17755c;line-height:1.4;margin-top:7px}
+.trend svg{flex:none}.trend.down{color:#416ba3}.trend.flat{color:#66746e}
+.trendfoot{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:7px 17px;background:#f9fbfa;border-top:1px solid #e7eeeb;color:#5d7368;font-size:.79rem}
+.trendfoot b{font-weight:550}.trendfoot button{font-weight:580;background:none;border:0;padding:4px 0;display:inline-flex;align-items:center;gap:3px;color:#086852;font-size:.8rem}
+.trendfoot button:hover{text-decoration:underline}.trendfoot i[data-ico] svg{width:14px;height:14px}
+.measureCase{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 13px;background:#102c33;color:#f4fbf8;border-radius:10px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.measureCase small{font-size:.77rem;color:#acf1dc}
+.measureCase strong{font-weight:600}
+.measureStep{display:flex;gap:9px;align-items:center;font-size:.97rem;margin:17px 0 8px;color:#18483c}
+.measureStep span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e0f1e9;color:#13664c;font-size:.8rem}
+.calcFormula{color:#183b34;background:#f2f7f5;border-radius:9px;padding:11px 13px;line-height:1.6;font-size:.93rem;overflow-wrap:anywhere}
+.calcFormula b{font:600 1.12rem Georgia,serif;color:#116550}.calcFormula small{display:block;margin-top:2px;color:#46645b;font-size:.83rem}
+.measureLine{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:11px 0}
+.measureLine label{font-size:.86rem;font-weight:550;display:block;flex:1;min-width:min(100%,175px)}
+.measureLine input{margin-top:5px;font-variant-numeric:tabular-nums}
+.measureLine .btn{min-height:44px}.measureLine .reading{flex:1;min-width:135px;font-size:.82rem;color:#4c665d}
+.reading output{display:block;font-size:1.04rem;letter-spacing:.01em;font-weight:630;line-height:1.6;color:#13533d}
+#shiftHelp,#readHelp{font-size:.83rem;color:#536f62;line-height:1.65}
+#shiftHelp{margin-bottom:8px}#shiftHelp:empty{display:none}
+#taskForm.calcTask textarea{min-height:55px;height:65px}
+.calcTask .field{font-size:.89rem;margin:11px 0 6px}
+#checkShift{scroll-margin-top:68px}
+@media(max-width:1070px){.trend{font-size:.715rem;gap:3px}.trendfoot{padding-inline:10px;font-size:.74rem}.trendfoot button{font-size:.75rem}}
+@media(max-width:560px){.trend{margin-top:4px;font-size:.74rem}.trendfoot{justify-content:center;gap:0;text-align:center}.trendfoot button{min-height:29px;font-size:.8rem}.measureLine .btn{flex:1;min-width:124px}.measureLine label{min-width:min(100%,132px)}.measureLine input{font-size:1rem}.calcFormula{font-size:.85rem}.measurements .readouts{row-gap:15px}.measureCase{gap:4px 10px}.measureCase small{width:100%}.measureLine{gap:7px}}
 </style></head>
 <body>
 <header class="mast"><div class="bar">
@@ -111,7 +139,10 @@ body{background:#f3f7f5}
 <section class="scope"><div class="scopehead"><div class="titleline"><i data-ico="wave"></i><h2>散射观测台</h2></div><span class="scopebadge"><span></span><b id="scopeStatus">轨迹预览</b></span></div>
 <div class="plot"><canvas id="scene" role="img" aria-label="光子入射、光子散射和电子反冲的平面轨迹"></canvas></div>
 <div class="scopefoot"><div class="legend"><span><b class="sw incoming"></b>入射光子</span><span><b class="sw scattered"></b>散射光子</span><span><b class="sw recoil"></b>反冲电子</span></div><button id="play" class="play"><i data-ico="play"></i><span>播放散射</span></button></div></section>
+<section class="measurements" aria-label="固定入射能量时的读数及变化趋势">
 <div class="readouts" id="readouts"></div>
+<div class="trendfoot"><span>固定 E₀ = <b id="fixedEnergy">100</b> keV，θ 从 0° 增至 180°</span><button type="button" data-task="2">任务 03 · 计算 Δλ 与相对误差<i data-ico="chev"></i></button></div>
+</section>
 <section class="panel controls"><div class="paneltitle"><div class="titleline"><i data-ico="sliders"></i><h2>实验参数</h2></div><button id="reset" class="iconbtn" title="恢复默认参数" aria-label="恢复默认参数"><i data-ico="reset"></i></button></div>
 <div class="paramgrid"><div>
 <div class="param"><label for="energy">入射光子能量 <em>E₀</em></label><div class="num"><input type="number" id="energyN" aria-label="入射光子能量数值" min="10" max="500" step="1" value="100"><span>keV</span></div></div>
@@ -184,8 +215,10 @@ function renderValues(){for(const [id,v,min,max] of [['energy',E,10,500],['angle
  $('#'+id).value=v;$('#'+id+'N').value=v;$('#'+id).style.setProperty('--fill',((v-min)/(max-min)*100)+'%')}
  $$('[data-angle]').forEach(b=>{b.classList.toggle('active',+b.dataset.angle===A);b.setAttribute('aria-pressed',String(+b.dataset.angle===A))});
  const f=physics(E,A);
- const vals=[['λ₀','入射波长',f.lin,'pm'],['Δλ','波长位移',f.dl,'pm'],['E′','散射光子能量',f.out,'keV'],['T','反冲电子动能',f.kin,'keV']];
- $('#readouts').innerHTML=vals.map(([s,l,v,u])=>'<div class="metric"><div class="top"><span class="symbol">'+s+'</span>'+l+'</div><strong>'+fmt(v)+'</strong><small>'+u+'</small></div>').join('');
+ const vals=[['λ₀','入射波长',f.lin,'pm','flat','不随 θ 变'],['Δλ','波长位移',f.dl,'pm','up','随 θ 增大而增大'],['E′','散射光子能量',f.out,'keV','down','随 θ 增大而减小'],['T','反冲电子动能',f.kin,'keV','up','随 θ 增大而增大']];
+ const arrows={flat:'M2 7h10',up:'M2 11l9-9m-6 0h6v6',down:'M2 2l9 9m-6 0h6V5'};
+ $('#fixedEnergy').textContent=E;
+ $('#readouts').innerHTML=vals.map(([s,l,v,u,dir,trend])=>'<div class="metric"><div class="top"><span class="symbol">'+s+'</span>'+l+'</div><strong>'+fmt(v)+'</strong><small>'+u+'</small><span class="trend '+dir+'"><svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="'+arrows[dir]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>'+trend+'</span></div>').join('');
  $('#scene').setAttribute('aria-label','光子从左向右入射，散射角 '+A+' 度，'+(A?'电子反冲角 '+fmt(f.phi,1)+' 度。':'电子无反冲。'));drawScene();renderCoach()}
 function setParams(e,a,source,record=true){if(e===E&&a===A){renderValues();return}const fromE=E,fromA=A;E=e;A=a;stopPlay();renderValues();if(record)add('params',{e:E,a:A,fromE,fromA,source})}
 function recordSample(){const f=physics(E,A), list=events('sample'),g=guideState(),predicted=g?.step===1&&E===50&&A===90?g.guess:'';const item=add('sample',{prediction:predicted,e:E,a:A,lin:f.lin,lout:f.lout,dl:f.dl,out:f.out,kin:f.kin,n:list.length+1});toast('已将第 '+(list.length+1)+' 组数据加入学习记录');renderTasks();return item}
@@ -234,40 +267,115 @@ function drawScene(progress=null){
  if(progress!==null){c.save();c.shadowBlur=14;if(p<.43){c.shadowColor=green;point(left+p/.43*(cx-left),cy,4,green)}else{const u=(p-.43)/.57;c.shadowColor=violet;point(cx+Math.cos(th)*outs*u,cy-Math.sin(th)*outs*u,4,violet);if(!zero){c.shadowColor=gold;point(cx+Math.cos(ph)*rl*u,cy+Math.sin(ph)*rl*u,3.8,gold)}}c.restore()}
 }
 
-const extraGuidance=['先把 θ 设为 0° 并读出 Δλ，再设为 180°。把各自位移加到同一入射波长上，比较两个和。','选 90°、50 keV 记录第一组，再选 90°、100 keV 记录第二组。核对除了能量，其他输入都没改变。','将 θ 写为度，使用角度模式求 cos θ。算出 1 − cos θ，再乘以 E₀/511 并加 1，最后用 E₀ 除以这个数。','逐项检查：散射前电子能近似看成静止吗？束缚能可忽略吗？从入射到观测是否只发生一次碰撞？'];
+const extraGuidance=['先把 θ 设为 0° 并读出 Δλ，再设为 180°。把各自位移加到同一入射波长上，比较两个和。','选 90°、50 keV 记录第一组，再选 90°、100 keV 记录第二组。核对除了能量，其他输入都没改变。','先把计算器设为 DEG，算 1 − cos θ，再乘 2.42631。理论值先保留六位小数。用读数与理论值之差的绝对值除以理论值，最后乘 100。','逐项检查：散射前电子能近似看成静止吗？束缚能可忽略吗？从入射到观测是否只发生一次碰撞？'];
 const tasks=[
  {name:'预测波长变化',short:'现象预测',q:'保持入射能量不变，把光子散射角从 0° 增大到 180°，散射光子的波长如何变化？',opts:['逐渐变短','逐渐变长','始终等于入射波长'],key:1,errors:['把能量与波长的变化方向混淆','','忽略了电子反冲带走的能量'],hint:'先分别观察 0° 和 180° 的波长位移。比较 λ′ = λ₀ + Δλ 的两项。',ok:'角度从 0° 增至 180° 时，1 − cos θ 从 0 增至 2，因此散射波长单调增大。'},
  {name:'用对照数据验证位移',short:'对照取证',q:'选择你记录的两组实验，检验“固定散射角时，入射能量是否影响波长位移”。写下你的观察。',opts:['能量越高，位移越大','能量越高，位移越小','改变入射能量，位移保持相同'],key:2,errors:['混淆了绝对位移和相对变化','把入射波长的缩短误当作位移减小',''],hint:'固定非零散射角，先记下一组，再只改变入射能量，记录第二组。对照 Δλ 这一列。',ok:'两组实验只改变入射能量，Δλ 一致。对照实验支持 Δλ 由散射角决定。'},
- {name:'计算散射后的能量',short:'定量迁移',hint:'由动量和能量守恒可得 E′ = E₀ / [1 + (E₀/511 keV)(1 − cos θ)]。先算分母，再检查 E′ 是否小于 E₀。',ok:'数值与能量守恒相符。还可以用 E₀ − E′ 求反冲电子的动能。'},
+ {name:'计算位移与相对误差',short:'定量验证',hint:'用角度模式计算 cos θ。先求 Δλ，再比较观测台显示的三位小数与理论值。计算相对误差时，分母用理论值。',ok:'理论位移和相对误差都正确。'},
  {name:'判断模型适用边界',short:'边界判断',q:'下面哪种情况最符合本实验使用的自由电子康普顿公式？',opts:['低能光子作用于强束缚内层电子，束缚能不可忽略','光子与一个可近似静止、自由的电子发生一次散射','一个光子在材料中连续散射多次，只测总偏转角'],key:1,errors:['忽略了电子的束缚能与初始动量','','将多次散射等效为一次碰撞'],hint:'回忆推导起点。电子初动量取多少？一次守恒方程描述几次碰撞？',ok:'单个初始静止的自由电子与光子发生一次碰撞，是本模型的起点。'}];
-const transferCases=[[80,120],[120,90],[60,60],[90,120],[150,60],[70,90],[110,120],[135,90],[50,120],[95,60]];
-const attempts=(p=person())=>events('answer',p);
+const shiftVersion='shift-v1';
+function legacyEnergy(e){return e.d.i===2&&e.d.version!==shiftVersion}
+function taskTitle(e){return legacyEnergy(e)?'计算散射后的能量（旧版）':tasks[e.d.i]?.name||''}
+const attempts=(p=person())=>events('answer',p).filter(e=>!legacyEnergy(e));
 const passed=(i,p=person())=>attempts(p).some(e=>e.d.i===i&&e.d.ok);
-function transferCase(p=person()){const n=attempts(p).filter(e=>e.d.i===2).length;return transferCases[n%transferCases.length]}
 function nextTask(p=person()){return [0,1,2,3].find(i=>!passed(i,p))??-1}
 function tier(p){const ans=attempts(p);if(!ans.length)return '待采集';
  if(passed(0,p)&&passed(3,p)){if(passed(1,p)&&ans.some(e=>e.d.i===2&&e.d.ok&&!e.d.hinted))return 'A 方法级';return 'B 了解级'}return 'C 需关注'}
 function hintPace(i){const recent=attempts().filter(x=>x.d.i===i).slice(-3);return recent.length&&recent.filter(x=>!x.d.ok).length/recent.length>=.5?'guided':'light'}
 function route(p=person()){
  const last=attempts(p).at(-1);if(last&&!last.d.ok&&!passed(last.d.i,p))return '先回到“'+tasks[last.d.i].name+'”。'+(last.d.repair||tasks[last.d.i].hint);
- const i=nextTask(p);if(i>=0)return ['先做一次预测，再选取 0° 和 180° 对照。','保持散射角相同，取两个不同的入射能量，各记录一组数据。','把公式用于不同的入射能量，先估算散射光子的能量范围。','检查电子初态和碰撞次数，再判断模型能否使用。'][i];
- if(!attempts(p).some(x=>x.d.i===2&&x.d.ok&&!x.d.hinted))return '换一组定量迁移题，独立计算一次，再用仿真复核。';
+ const i=nextTask(p);if(i>=0)return ['先做一次预测，再选取 0° 和 180° 对照。','保持散射角相同，取两个不同的入射能量，各记录一组数据。','用当前散射角计算 Δλ，读取观测台的位移，求两者的相对误差。','检查电子初态和碰撞次数，再判断模型能否使用。'][i];
+ if(!attempts(p).some(x=>x.d.i===2&&x.d.ok&&!x.d.hinted))return '改变散射角，独立计算位移并核对相对误差。';
  return '把你的推理写入实验笔记，并在自评中引用一组能支持结论的数据。'}
 function renderTasks(){const completed=tasks.filter((_,i)=>passed(i)).length;$('#taskCount').textContent=completed+' / 4 已完成';$('#taskList').innerHTML=tasks.map((t,i)=>'<button class="taskrow '+(passed(i)?'done':nextTask()===i?'next':'')+'" data-task="'+i+'"><span class="taskindex">'+(passed(i)?'✓':String(i+1).padStart(2,'0'))+'</span><b>'+t.name+'</b><small>'+(passed(i)?'已完成':nextTask()===i?'进入探究':'未完成')+'</small><i data-ico="chev"></i></button>').join('');icons($('#taskList'));renderCoach()}
 let session=null,edge=Date.now(),touch=Date.now();
 for(const type of ['pointerdown','pointermove','keydown','wheel'])window.addEventListener(type,()=>touch=Date.now(),{passive:true});
 function tickTime(){const now=Date.now(),delta=Math.min(now-edge,3000);edge=now;if(session&&!session.answered&&!document.hidden&&now-touch<60000)session.ms+=delta}
 setInterval(tickTime,1000);
-function flushTime(){tickTime();if(session){const sec=Math.round(session.ms/1000);if(sec>0)add('dwell',{i:session.i,seconds:sec,possible:sec>=45&&!session.answered});session.ms=0}}
+function flushTime(){tickTime();if(session){const sec=Math.round(session.ms/1000);if(sec>0)add('dwell',{i:session.i,seconds:sec,possible:sec>=45&&!session.answered,...(session.i===2?{version:shiftVersion,caseKey:session.caseKey,e:session.e,a:session.a}:{})});session.ms=0}}
 function stopTask(){flushTime();session=null;taskOpen=null}
 $('#dialog').addEventListener('close',stopTask);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime();edge=Date.now()});window.addEventListener('pagehide',flushTime);
-function openTask(i){if(session)stopTask();taskOpen=i;touch=Date.now();edge=touch;const t=tasks[i],pair=transferCase(),key=pair.join('-');session={i,ms:0,answered:false,caseKey:key};add('task',{i,caseKey:i===2?key:''});
- const q=i===2?'一束 '+pair[0]+' keV 光子以 '+pair[1]+'° 散射。计算散射光子的能量 E′（keV），并写出使用的关系式或计算思路。取 mₑc² ≈ 511 keV，结果允许误差 ±0.2 keV。':t.q;
+// Use the rounded reference specified in the task and the exact displayed precision of the bench.
+function shiftValues(e,a){
+ const theory=Math.round(2.42631*(1-Math.cos(a*Math.PI/180))*1e6)/1e6;
+ const reading=Number(fmt(physics(e,a).dl));
+ const percent=theory>0?100*Math.abs(reading-theory)/theory:null;
+ return {theory,reading,percent}
+}
+function shiftFields(e,a){
+ return '<div class="measureCase"><small>当前观测台</small><strong>E₀ = '+e+' keV</strong><strong>θ = '+a+'°</strong></div>'+
+ '<h3 class="measureStep"><span>1</span>先算理论位移</h3>'+
+ '<div class="calcFormula"><b>Δλ = λ<sub>C</sub> (1 − cos θ)</b><small>取 λ<sub>C</sub> = 2.42631 pm，θ = '+a+'°。结果保留 6 位小数。</small></div>'+
+ '<div class="measureLine"><label for="transfer">理论位移 Δλ（pm）<input class="entry" id="transfer" type="number" min="0.000001" max="1000000" inputmode="decimal" required step="any" placeholder="输入计算值" aria-describedby="shiftHelp"></label><button type="button" class="btn outline" id="readShift">读取观测台</button></div>'+
+ '<p id="shiftHelp" role="status"></p>'+
+ '<div id="checkShift" hidden><h3 class="measureStep"><span>2</span>对比读数，计算相对误差</h3>'+
+ '<div class="measureLine"><div class="reading">观测台 Δλ（pm）<output id="boardShift"></output></div><label for="relError">相对误差（%）<input class="entry" id="relError" type="number" inputmode="decimal" required disabled min="0" max="1000000000" step="any" placeholder="保留 4 位小数" aria-describedby="readHelp"></label></div>'+
+ '<div class="calcFormula">相对误差 = |读数 − 理论值| ÷ 理论值 × 100%</div>'+
+ '<p id="readHelp">用理论值的 6 位小数和面板的 3 位小数计算。填写百分数，保留 4 位小数，无需输入 %。</p></div>'
+}
+function bindShift(e,a){
+ const input=$('#transfer'),read=$('#readShift'),stage=$('#checkShift'),error=$('#relError'),help=$('#shiftHelp');
+ $('#why').disabled=true;
+ const reveal=()=>{
+  if(!input.reportValidity())return;
+  if(!stage.hidden)return;
+  const v=shiftValues(e,a);
+  $('#boardShift').textContent=fmt(v.reading)+' pm';
+  error.disabled=false;stage.hidden=false;$('#checkActions').hidden=false;$('#checkAnswer').hidden=false;$('#why').disabled=false;
+  read.hidden=true;
+  help.textContent=a===1?'这个角度很小，面板将位移显示为 0.000 pm。理论值仍大于零。':'';
+  error.focus({preventScroll:true});stage.scrollIntoView({block:'nearest'})
+ };
+ read.onclick=reveal;
+ input.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();reveal()}});
+ input.addEventListener('input',()=>{if(!stage.hidden){error.value='';help.textContent='理论值已修改，请按新数值重算相对误差。'}});
+ return reveal
+}
+function checkShift(e,a,theoryInput,percentInput){
+ const {theory,reading,percent}=shiftValues(e,a);
+ const theoryOK=Math.abs(theoryInput-theory)<=.00000050001;
+ const errorOK=percent!==null&&Math.abs(percentInput-percent)<=.0000500001;
+ let err='',repair='',note='';
+ if(!theoryOK){
+  const radians=2.42631*(1-Math.cos(a));
+  if(Math.abs(theoryInput-reading)<1e-9){err='理论位移过早舍入';repair='面板只显示 3 位小数。请用公式独立计算，保留 6 位小数后再求误差。'}
+  else if(Math.abs(theoryInput-radians)<.00001){err='可能把角度当成了弧度';repair='当前 θ = '+a+'°。请使用 DEG 模式，或把角度乘 π/180 后再求余弦。'}
+  else if(Math.abs(theoryInput*1000-theory)<.00001||Math.abs(theoryInput/1000-theory)<.00001){err='位移单位相差约 1000 倍';repair='输入框要求 pm。1 nm = 1000 pm，λC 已用 pm 给出。'}
+  else if(Math.abs(theoryInput-physics(e,a).lout)<.001){err='把散射波长当成了位移';repair='Δλ 是 λ′ 与 λ₀ 之差。请从散射波长中减去入射波长。'}
+  else {err='理论位移计算有误';repair='在 '+a+'° 下，先算 1 − cos θ，再乘 2.42631 pm。请保留足够的中间位数。'}
+ }else if(!errorOK){
+  const gap=Math.abs(reading-theory);
+  if(percentInput===0&&percent>.00005){err='过早舍入使误差变为零';repair='先保留 6 位小数的理论值与 3 位小数的读数相减，再计算百分数。'}
+  else if(Math.abs(percentInput-percent/100)<.00005){err='相对误差漏乘 100';repair='输入框的单位是 %，请将小数比值乘 100，再保留 4 位小数。'}
+  else if(reading&&Math.abs(percentInput-100*gap/reading)<.00005){err='相对误差的分母选择有误';repair='用理论值作分母。面板读数只参与分子中的差值计算。'}
+  else{err='相对误差计算有误';repair='理论位移正确。绝对差为 '+fmt(gap,6)+' pm，把它除以 '+fmt(theory,6)+' pm，再乘 100。'}
+ }else{
+  note='Δλ = 2.42631 × (1 − cos '+a+'°) ≈ '+fmt(theory,6)+' pm。观测台读数为 '+fmt(reading)+' pm，相对误差为 '+fmt(percent,4)+'%。两者的差异来自常数近似和显示精度。'
+ }
+ return {ok:theoryOK&&errorOK,err,repair,note,fields:{e,a,version:shiftVersion,theoryInput,boardValue:reading,percentInput,theoryRef:theory,percentRef:Number(fmt(percent,4)),theoryOK,errorOK:theoryOK&&errorOK}}
+}
+function openTask(i){
+ if(session)stopTask();
+ const quantitative=i===2,t=tasks[i],e=E,a=A,key=e+'-'+a;
+ if(quantitative&&a===0){
+  modal(t.name,'<p class="taskstep">探究任务 03 / 04 · 定量验证</p><p class="question">当前 θ = 0°，所以 Δλ = 0 pm。相对误差的分母为零，此时无法计算相对误差。</p><div class="actions"><button class="btn solid" id="tryRightAngle">改用 90° 继续</button><button class="btn outline" id="chooseTheta">自己调整角度</button></div>');
+  $('#tryRightAngle').onclick=()=>{setParams(e,90,'定量任务 · 切换到非零角');openTask(2)};
+  $('#chooseTheta').onclick=()=>{closeModal();jumpLab('bench');$('#angle').focus()};
+  return
+ }
+ taskOpen=i;touch=Date.now();edge=touch;
+ const meta=quantitative?{version:shiftVersion,e,a,caseKey:key}:{caseKey:''};
+ session={i,ms:0,answered:false,caseKey:key,...meta};add('task',{i,...meta});
+ const q=quantitative?'':t.q;
  const samples=events('sample'), opt=s=>'<option value="'+esc(s.id)+'">第 '+s.d.n+' 组 · '+s.d.e+' keV / '+s.d.a+'° / Δλ '+fmt(s.d.dl)+' pm</option>';
  const pairs=i===1?'<div class="feed">需两组非零角度相同、入射能量不同的数据。已记录 '+samples.length+' 组。</div><div class="twocol"><label>第一组<select id="pair1" required><option value="">选择数据</option>'+samples.map(opt).join('')+'</select></label><label>第二组<select id="pair2" required><option value="">选择数据</option>'+samples.map(opt).join('')+'</select></label></div><button type="button" class="quietbtn" id="backExperiment">返回实验取数</button>':'';
- const opts=i===2?'<label class="field" for="transfer">散射光子能量 / keV</label><input type="number" id="transfer" class="entry" min="0" max="99999" step="any" required>':t.opts.map((v,k)=>'<label class="choice"><input type="radio" required name="answer" value="'+k+'">'+esc(v)+'</label>').join('');
- modal(t.name,'<p class="taskstep">探究任务 '+(i+1)+' / 4 · '+t.short+'</p><p class="question">'+q+'</p><form id="taskForm">'+pairs+opts+'<label class="field" for="why">你的判断依据 <small>记录预测、计算过程或实验观察</small></label><textarea id="why" required maxlength="1200" placeholder="我观察到…，因此…"></textarea><div class="actions"><button class="btn solid">'+(identityOf()?'检验并提交给教师':'检验答案')+'</button><button type="button" class="btn outline" id="askHint">给我提示</button><button type="button" class="quietbtn" id="stuck">标记卡点</button></div></form><div id="taskFeedback" aria-live="polite"></div>');
+ const opts=quantitative?shiftFields(e,a):t.opts.map((v,k)=>'<label class="choice"><input type="radio" required name="answer" value="'+k+'">'+esc(v)+'</label>').join('');
+ const rationale=quantitative?'计算过程与误差来源':'你的判断依据 <small>记录预测、计算过程或实验观察</small>';
+ modal(t.name,'<p class="taskstep">探究任务 0'+(i+1)+' / 04 · '+t.short+'</p>'+(q?'<p class="question">'+q+'</p>':'')+'<form id="taskForm" class="'+(quantitative?'calcTask':'')+'">'+pairs+opts+
+ '<div id="checkActions" '+(quantitative?'hidden':'')+'><label class="field" for="why">'+rationale+'</label><textarea id="why" required maxlength="1200" placeholder="'+(quantitative?'写出代入过程，说明读数与计算值为何有差异。':'我观察到…，因此…')+'"></textarea></div>'+
+ '<div class="actions"><button class="btn solid" type="submit" id="checkAnswer" '+(quantitative?'hidden':'')+'>'+(identityOf()?'检验并提交给教师':'检验答案')+'</button><button type="button" class="btn outline" id="askHint">给我提示</button><button type="button" class="quietbtn" id="stuck">标记卡点</button></div></form><div id="taskFeedback" aria-live="polite"></div>');
+ if(quantitative)bindShift(e,a);
  if(i===1){
  const g=guideState(),auto=g?.step===3?guideSamples(g):validPair();
  if(auto.length===2){$('#pair1').value=auto[0].id;$('#pair2').value=auto[1].id}
@@ -275,25 +383,35 @@ function openTask(i){if(session)stopTask();taskOpen=i;touch=Date.now();edge=touc
  $('#backExperiment').insertAdjacentHTML('afterend','<button type="button" class="quietbtn" id="guideFromTask">让助教带我取数</button>');
  $('#guideFromTask').onclick=()=>{stopTask();closeModal();ask('带我做对照');jumpLab('assistant')}
  }
- $('#askHint').onclick=()=>{add('hint',{i,caseKey:key});$('#taskFeedback').innerHTML='<div class="feed">'+esc(hintPace(i)==='guided'?extraGuidance[i]:t.hint)+'</div>'};
- $('#stuck').onclick=()=>{const reason=$('#why').value.trim()||'学生主动标记卡点';add('stuck',{i,reason});$('#taskFeedback').innerHTML='<div class="feed warn">已记录这个卡点。'+esc(t.hint)+'</div>';add('hint',{i,caseKey:key})};
- $('#taskForm').onsubmit=ev=>{ev.preventDefault();const why=$('#why').value.trim();if(!why){$('#why').focus();return}
- const sel=i===2?Number($('#transfer').value):Number(document.querySelector('[name=answer]:checked').value);
- let ok=i===2?Math.abs(sel-physics(...pair).out)<=.2:sel===t.key,err='',repair=t.hint,ids=[],detail='';
+ $('#askHint').onclick=()=>{add('hint',{i,...meta});$('#taskFeedback').innerHTML='<div class="feed">'+esc(hintPace(i)==='guided'?extraGuidance[i]:t.hint)+'</div>'};
+ $('#stuck').onclick=()=>{const reason=$('#why').value.trim()||'学生主动标记卡点';add('stuck',{i,reason,...meta});$('#taskFeedback').innerHTML='<div class="feed warn">已记录这个卡点。'+esc(t.hint)+'</div>';add('hint',{i,...meta})};
+ $('#taskForm').onsubmit=ev=>{ev.preventDefault();if(quantitative&&$('#checkShift').hidden){$('#readShift').click();return}const why=$('#why').value.trim();if(!why){$('#why').focus();return}
+ if(session?.answered)return;
+ const sel=quantitative?$('#transfer').valueAsNumber:Number(document.querySelector('[name=answer]:checked').value);
+ const result=quantitative?checkShift(e,a,sel,$('#relError').valueAsNumber):null;
+ let ok=quantitative?result.ok:sel===t.key,err=result?.err||'',repair=result?.repair||t.hint,ids=[],detail='';
  if(i===1){const s=samples.find(v=>v.id===$('#pair1').value),z=samples.find(v=>v.id===$('#pair2').value);if(!s||!z)return;ids=[s.id,z.id];detail='第 '+s.d.n+'、'+z.d.n+' 组';if(s.id===z.id||s.d.a!==z.d.a||s.d.e===z.d.e||!s.d.a){ok=false;err='对照实验的控制变量不成立'}}
- if(!ok&&!err){if(i===2){const f=physics(...pair);
- err=Math.abs(sel-f.kin)<=.2?'把反冲动能当成了散射光子能量':sel>=pair[0]?'遗漏了光子传给电子的能量':'能量公式、角度或单位代入有误'}else err=t.errors[sel]||'尚需复核'}
- const fit=feedbackFor(i,why,ok,sel,err,repair,pair,ids);err=fit.err;repair=fit.repair;
- const hinted=i===2?person().events.some(x=>x.kind==='hint'&&x.d.i===2&&x.d.caseKey===key):events('hint').some(x=>x.d.i===i);
- add('answer',{i,ok,err,repair:ok?'':repair,coachNote:fit.note,why,answer:i===2?sel+' keV':t.opts[sel],ids,detail,caseKey:i===2?key:'',hinted});
+ if(!ok&&!err)err=t.errors[sel]||'尚需复核';
+ const fit=result||feedbackFor(i,why,ok,sel,err,repair,ids);err=fit.err;repair=fit.repair;
+ const hinted=events('hint').some(x=>x.d.i===i&&(!quantitative||x.d.version===shiftVersion&&x.d.caseKey===key));
+ const answer=quantitative?'理论位移 '+sel+' pm，读数 '+fmt(result.fields.boardValue)+' pm，相对误差 '+result.fields.percentInput+'%':t.opts[sel];
+ add('answer',{i,ok,err,repair:ok?'':repair,coachNote:fit.note,why,answer,ids,detail,...meta,...(result?.fields||{}),hinted});
  session.answered=true;flushTime();if(i===1&&ok)setGuide(null);renderTasks();$('#taskForm').querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);
- const nx=nextTask();$('#taskFeedback').innerHTML='<div class="feed '+(ok?'':'warn')+'"><b>'+(ok?'已验证':'光子助教 · 再检查一下')+'</b><p>'+esc(ok?t.ok+fit.note:err+'。'+repair)+'</p></div><div class="actions"><button class="btn solid" id="taskContinue">'+(ok&&nx>=0?'继续下一项':ok?'返回实验':i===2?'换一组数值再试':'重新作答')+'</button><button class="btn outline" id="taskToLab">回到观测台</button></div>';
+ const nx=nextTask();$('#taskFeedback').innerHTML='<div class="feed '+(ok?'':'warn')+'"><b>'+(ok?'已验证':'光子助教 · 再检查一下')+'</b><p>'+esc(ok?t.ok+fit.note:err+'。'+repair)+'</p></div><div class="actions"><button class="btn solid" id="taskContinue">'+(ok&&nx>=0?'继续下一项':ok?'返回实验':quantitative?'订正本题':'重新作答')+'</button><button class="btn outline" id="taskToLab">回到观测台</button></div>';
  if(!ok||nx===1){
   const guided=nx===1&&ok||i===1&&!validPair().length;
   $('#taskFeedback').insertAdjacentHTML('beforeend','<button class="btn outline" id="letCoach"><span style="width:17px">'+icon('spark')+'</span>'+(guided?'让助教带我取数':'让助教针对错因出题')+'</button>');
   $('#letCoach').onclick=()=>{stopTask();closeModal();ask(guided?'带我做对照':'针对我出题');jumpLab('assistant')};
  }
- $('#taskContinue').onclick=()=>ok?(nx>=0?openTask(nx):closeModal()):openTask(i);$('#taskToLab').onclick=closeModal;
+ $('#taskContinue').onclick=()=>{
+  if(ok){if(nx>=0)openTask(nx);else closeModal();return}
+  openTask(i);
+  if(quantitative){
+   $('#transfer').value=sel;$('#readShift').click();$('#why').value=why;
+   $('#taskFeedback').innerHTML='<p class="feed">'+esc(repair)+'</p>';
+   const focus=result.fields.theoryOK?$('#relError'):$('#transfer');focus.focus();focus.select()
+  }
+ };$('#taskToLab').onclick=closeModal;
  $('#taskFeedback').insertAdjacentHTML('beforeend','<p id="taskDelivery" class="small"></p>'+(validIdentity(identityOf())?'':'<button class="quietbtn" data-mail="send">提交本次练习给教师</button>'));if(validIdentity(identityOf()))void submitCurrent();
  $('#taskFeedback').scrollIntoView({block:'nearest'})}
 }
@@ -332,7 +450,6 @@ function tutor(question){
  if(ang||looseA){a=+(ang||looseA)[1];has=true}
  if(/再|比刚才/.test(q)&&!/(改为|调到|增大到|减小到)/.test(q)){if(ang&&/(增大|增加|加上|调高|升高)/.test(q))a=A+Number(ang[1]);if(ang&&/(减小|减少|减去|调低|降低)/.test(q))a=A-Number(ang[1])}
  if(has&&(!Number.isFinite(e)||e<=0||a<0||a>180))return {key:'range',msg:'请给出大于零的入射能量，散射角取 0° 至 180°。例如“100 keV、90° 时的位移是多少？”'};
- if(has&&Math.abs(e-transferCase()[0])<.01&&a===transferCase()[1]&&cmd)add('hint',{i:2,caseKey:transferCase().join('-')});
  if(cmd&&has){if(e<10||e>500||!Number.isInteger(a)||!Number.isInteger(e))return {key:'range',msg:'观测台能量旋钮支持 10–500 keV 的整数值，角度支持 0–180° 的整数值。也可以直接问小数参数的计算结果。'};
  setParams(e,a,'助教调参');return {key:'result',calcE:e,calcA:a,msg:'观测台已设为 '+e+' keV、'+a+'°。'+resultLine(physics(e,a))}}
  if(/(?:帮我|请|替我)?(?:记录|保存|记下|采集)(?:本组|这组|当前|一组|一下)(?:实验)?数据/.test(q)){recordSample();return {key:'data',msg:'当前数据已写入学习记录。改变一个变量，再记录一组，就可以做对照。'}}
@@ -356,7 +473,6 @@ function tutor(question){
  spectrum:()=>'实际散射谱中可同时出现移位峰和近似未移位峰。与弱束缚电子的非相干散射产生康普顿位移。原子整体参与的相干散射位移极小。这里展示选定角度的一次碰撞，峰强和峰宽需要额外的散射与仪器模型。',
  operation:()=>'在观测台调整两个参数，点击“记录本组数据”。完成探究任务后，点击“提交给教师”，填写学号、教学班级和班级码。教师端开通收件箱后即可接收。自评和互评在对应页填写。',
  other:()=>'我还不能确定你问的是哪个物理量。可以给出能量和角度让我计算，或说明你想讨论波长、动量、模型边界还是某次错题。'};
- if(has&&Math.abs(e-transferCase()[0])<.01&&a===transferCase()[1]&&k==='result'){add('hint',{i:2,caseKey:transferCase().join('-')})}
  const response={key:k,msg:(replies[k]||replies.other)()};
  if(['result','energy','shift','momentum'].includes(k)){
   response.calcE=e;response.calcA=a;
@@ -380,7 +496,7 @@ function safeName(s){return s.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,45)|
 function jsonOut(people,name){makeFile(name+'.json',JSON.stringify({format:FILETAG,version:1,exportedAt:new Date().toISOString(),people},null,2),'application/json;charset=utf-8')}
 const eventNames={params:'调节参数',sample:'记录实验',play:'播放散射',task:'进入任务',answer:'作答',hint:'请求提示',stuck:'标记卡点',dwell:'任务停留',chat:'助教对话',note:'实验笔记',self:'自评',peer:'互评',view:'访问学习页面',practice:'助教专项练习'};
 const viewNames={lab:'实验工作台',journal:'学习记录',review:'自评与互评',teacher:'教师端'};
-function describe(e){const d=e.d,t=tasks[d.i]?.name||'';
+function describe(e){const d=e.d,t=taskTitle(e);
  switch(e.kind){
  case 'params':return d.source+' · '+d.fromE+' keV / '+d.fromA+'° → '+d.e+' keV / '+d.a+'°';
  case 'sample':return '第 '+d.n+' 组 · '+d.e+' keV / '+d.a+'° · Δλ '+fmt(d.dl)+' pm，E′ '+fmt(d.out)+' keV，T '+fmt(d.kin)+' keV'+(d.prediction?'\n对照前预测：能量加倍时，Δλ '+d.prediction:'');
@@ -416,9 +532,9 @@ function renderReview(){const prev=latest('self')?.d||{};$('#review').innerHTML=
  '<section class="sheet"><h2>我的评价记录</h2>'+timeline(person().events.filter(e=>e.kind==='self'||e.kind==='peer'),30)+'</section>';
  $('#selfForm').onsubmit=e=>{e.preventDefault();const txt=$('#selfText').value.trim();if(!txt)return;add('self',{completion:$('#completion').value,knowledge:$('#knowledge').value,ability:$('#ability').value,text:txt});renderReview();toast('自评已保存')};
  $('#peerForm').onsubmit=e=>{e.preventDefault();const target=$('#target').value.trim(),txt=$('#peerText').value.trim(),advice=$('#advice').value.trim();if(!target||!txt||!advice)return;add('peer',{target,design:$('#design').value,implementation:$('#implementation').value,text:txt,advice});renderReview();toast('互评已保存')}}
-function tierWhy(p){const base=[0,3].filter(i=>passed(i,p)).length,control=passed(1,p),transfer=attempts(p).some(x=>x.d.i===2&&x.d.ok&&!x.d.hinted);return '基础判断 '+base+'/2 · 有效对照取证 '+(control?'已达成':'待观察')+' · 无本题提示的定量迁移 '+(transfer?'已达成':'待观察')}
-function csvOut(roster){const rows=[['学习者ID','学习者代号','学号','教学班级','诊断档位','达成证据','活动时间','事件','任务','实验能量_keV','散射角_度','作答','判断依据','错因','活跃停留_秒','卡点类型','事件详情','下一步建议','最近接收时间','专项题目','专项反馈']];
- for(const p of roster){const common=[p.id,p.name,p.studentNo||'',p.teachingClass||'',tier(p),tierWhy(p)];const es=p.events.length?p.events:[null];for(const e of es){const d=e?.d||{},details=e?describe(e):'尚无作答证据';rows.push([...common,e?new Date(e.t).toISOString():'',eventNames[e?.kind]||'尚无记录',Number.isInteger(d.i)?tasks[d.i].name:'',d.e??'',d.a??'',d.answer||'',d.why||'',d.err||'',d.seconds??'',e?.kind==='stuck'?'主动标记':d.possible?'停留待核实':'',details,route(p),p.lastReceived?new Date(p.lastReceived).toISOString():'',d.question||'',d.feedback||''])}}
+function tierWhy(p){const base=[0,3].filter(i=>passed(i,p)).length,control=passed(1,p),transfer=attempts(p).some(x=>x.d.i===2&&x.d.ok&&!x.d.hinted);return '基础判断 '+base+'/2 · 有效对照取证 '+(control?'已达成':'待观察')+' · 独立完成位移与相对误差计算 '+(transfer?'已达成':'待观察')}
+function csvOut(roster){const rows=[['学习者ID','学习者代号','学号','教学班级','诊断档位','达成证据','活动时间','事件','任务','实验能量_keV','散射角_度','作答','判断依据','错因','活跃停留_秒','卡点类型','事件详情','下一步建议','最近接收时间','专项题目','专项反馈','学生计算位移_pm','观测台读数_pm','学生相对误差_%','参考位移_pm','参考相对误差_%']];
+ for(const p of roster){const common=[p.id,p.name,p.studentNo||'',p.teachingClass||'',tier(p),tierWhy(p)];const es=p.events.length?p.events:[null];for(const e of es){const d=e?.d||{},details=e?describe(e):'尚无作答证据';rows.push([...common,e?new Date(e.t).toISOString():'',eventNames[e?.kind]||'尚无记录',Number.isInteger(d.i)?taskTitle(e):'',d.e??'',d.a??'',d.answer||'',d.why||'',d.err||'',d.seconds??'',e?.kind==='stuck'?'主动标记':d.possible?'停留待核实':'',details,route(p),p.lastReceived?new Date(p.lastReceived).toISOString():'',d.question||'',d.feedback||'',d.theoryInput??'',d.boardValue??'',d.percentInput??'',d.theoryRef??'',d.percentRef??''])}}
  const cell=v=>{let s=String(v??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
  makeFile('康普顿实验_教师诊断.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 function validPeople(j){
@@ -431,6 +547,11 @@ function validPeople(j){
  if(d.caseKey!==undefined&&typeof d.caseKey!=='string')throw Error('迁移题设格式无效。');
  if(['task','hint','answer'].includes(e.kind)&&d.i===2&&!/^\d+-\d+$/.test(d.caseKey||''))throw Error('缺少迁移题设。');
  if(e.kind==='answer'&&(typeof d.ok!=='boolean'||typeof d.hinted!=='boolean'||typeof d.why!=='string'))throw Error('作答记录无效。');
+ if(e.kind==='answer'&&d.i===2&&d.version===shiftVersion){
+  if(!num(d.e,10,500)||!num(d.a,1,180)||!Number.isInteger(d.a)||!Number.isInteger(d.e)||d.caseKey!==d.e+'-'+d.a||!num(d.theoryInput,.000001,1000000)||!num(d.percentInput,0,1e9))throw Error('位移或相对误差记录无效。');
+  const result=checkShift(d.e,d.a,d.theoryInput,d.percentInput);
+  if(d.boardValue!==result.fields.boardValue||d.theoryRef!==result.fields.theoryRef||d.percentRef!==result.fields.percentRef||d.ok!==result.ok)throw Error('位移与观测台数据不一致。')
+ }
  if(e.kind==='sample'&&(!num(d.n,1,1e8)||![d.lin,d.lout,d.dl,d.out,d.kin].every(Number.isFinite)))throw Error('数据组读数不完整。');
  if(e.kind==='practice'&&(!Number.isInteger(d.i)||!tasks[d.i]||typeof d.ok!=='boolean'||typeof d.question!=='string'||typeof d.feedback!=='string'||typeof d.answer!=='string'||!num(d.hints,0,100000)))throw Error('专项练习记录无效。');
  if(e.kind==='dwell'&&!num(d.seconds,0,1e8))throw Error('停留时间无效。');
@@ -447,7 +568,7 @@ function renderTeacher(){const roster=classRoster(),scope=roster.filter(p=>(teac
  '<section class="sheet"><div class="sheetrow"><div><h2>班级记录</h2><p class="small">按教学班级和学号查看已收到的练习，可导出当前筛选结果。</p></div><div class="actions"><label class="btn outline filelabel"><i data-ico="upload"></i>导入学生记录<input class="sr" type="file" accept=".json,application/json" multiple id="importStudents"></label><button id="teacherCSV" class="btn solid"><i data-ico="download"></i>导出诊断 CSV</button><button id="teacherBackup" class="btn outline">班级备份</button></div></div>'+
  (importMessage?'<p class="feed" role="status">'+esc(importMessage)+'</p>':'')+'<div class="tabs">'+['全部',...Object.keys(counts)].map(k=>'<button data-level="'+k+'" class="'+(teacherFilter===k?'active':'')+'">'+k+' · '+(k==='全部'?scope.length:counts[k])+'</button>').join('')+'</div>'+
  '<div class="mailfilters"><label>教学班级<select id="classFilter"><option>全部</option>'+[...new Set(roster.map(p=>p.teachingClass).filter(Boolean))].sort().map(c=>'<option '+(c===teacherClass?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label><label>查找学号<input id="lookupStudent" class="entry" value="'+esc(teacherSearch)+'" placeholder="输入全部或部分学号"></label></div><div class="scrolltable"><table><thead><tr><th>学号 / 代号</th><th>教学班级</th><th>诊断档位</th><th>任务达成</th><th>错因记录</th><th>实验组数</th><th>最近接收</th><th>诊断详情</th></tr></thead><tbody>'+show.map(p=>'<tr><td>'+esc(p.studentNo||p.name)+'</td><td>'+esc(p.teachingClass||'未提供')+'</td><td>'+tier(p)+'</td><td>'+tasks.filter((_,i)=>passed(i,p)).length+' / 4</td><td>'+attempts(p).filter(e=>!e.d.ok).length+'</td><td>'+events('sample',p).length+'</td><td>'+(p.lastReceived?ts(p.lastReceived):'文件导入')+'</td><td><button class="quietbtn" data-student="'+esc(p.id)+'">'+(selectedTeacher===p.id?'当前查看':'查看证据')+'</button></td></tr>').join('')+'</tbody></table></div>'+
- (!show.length?'<p class="empty">暂无匹配的学习者。请导入学生记录或切换筛选条件。</p>':'')+'<details class="hintbox"><summary>查看分层判据与卡点说明</summary><p>待采集代表暂无作答。A 方法级要求同时完成趋势、边界、有效对照取证，以及无本题提示记录的定量迁移。B 了解级要求完成趋势与边界判断。有作答但基础判断证据尚不完整的暂列 C 需关注。自由文本依据保留给教师复核。提示节奏、自评、停留时长和尝试次数不计入档位或成绩。</p><p>任务窗口中有活动且未切到后台时累计停留。单段达到 45 秒且尚未提交时标为待核实；学生也可以主动标记卡点。</p></details></section>'+
+ (!show.length?'<p class="empty">暂无匹配的学习者。请导入学生记录或切换筛选条件。</p>':'')+'<details class="hintbox"><summary>查看分层判据与卡点说明</summary><p>待采集代表暂无作答。A 方法级要求同时完成趋势、边界、有效对照取证，以及无本题提示记录的位移与相对误差计算。旧版能量题在历史记录中单列。B 了解级要求完成趋势与边界判断。有作答但基础判断证据尚不完整的暂列 C 需关注。自由文本依据保留给教师复核。提示节奏、自评、停留时长和尝试次数不计入档位或成绩。</p><p>任务窗口中有活动且未切到后台时累计停留。单段达到 45 秒且尚未提交时标为待核实；学生也可以主动标记卡点。</p></details></section>'+
  '<section class="sheet"><h2>助教 · 班级讲评建议</h2>'+teachingBrief(show)+'</section>'+(selected?teacherDetail(selected):'');
  icons($('#teacher'));$('#classFilter').onchange=e=>{teacherClass=e.target.value;refreshTeacher()};$('#lookupStudent').oninput=e=>{teacherSearch=e.target.value;refreshTeacher()};$('#restoreRoomFile').onchange=e=>restoreRoom(e.target.files[0]);$('#teacherCSV').onclick=()=>csvOut(show);$('#teacherBackup').onclick=()=>jsonOut(roster,'康普顿实验_班级备份');$('#importStudents').onchange=e=>importClass([...e.target.files]);$('#singleCSV')?.addEventListener('click',()=>csvOut([selected]))}
 function teacherDetail(p){const wrong=attempts(p).filter(x=>!x.d.ok),stuck=p.events.filter(x=>x.kind==='stuck'||(x.kind==='dwell'&&x.d.possible));
@@ -609,11 +730,19 @@ function evidenceReport(p=person()){const samples=events('sample',p),a=attempts(
  if(samples.length>=2)return report+compareSamples()+' 可以说“针对我出题”，用一题检查这个判断。';
  return report+route(p)}
 function newPractice(){const latest=latestEvidence(),wrong=[...latest.values()].filter(x=>!x.d.ok).sort((a,b)=>b.t-a.t)[0];const cases=new Set(events('practice').map(x=>x.d.round)).size,i=wrong?.d.i??(nextTask()>=0?nextTask():cases%4),factors=[45,65,85,115,145,175],e=factors[cases%factors.length],a=[60,90,120][cases%3];
+ const val=shiftValues(e,a),errDrill=wrong?.d.i===2?wrong.d.theoryOK:cases%2===1;
+ const shiftDrill=errDrill?{
+ q:'理论位移为 '+fmt(val.theory,6)+' pm，读数为 '+fmt(val.reading)+' pm。相对误差是多少？填写百分数，保留 4 位小数。',unit:'%',target:val.percent,tol:.0000500001,
+ hints:['先求两数之差的绝对值。','将绝对差除以理论值，再乘 100。'],why:'|'+fmt(val.reading)+' − '+fmt(val.theory,6)+'| ÷ '+fmt(val.theory,6)+' × 100% ≈ '+fmt(val.percent,4)+'%。'
+ }:{
+ q:'取 λC = 2.42631 pm，散射角为 '+a+'°。用公式求 Δλ，结果以 pm 为单位，保留 6 位小数。',unit:'pm',target:val.theory,tol:.00000050001,
+ hints:['使用角度模式，先求 1 − cos θ。','将 '+fmt(1-Math.cos(a*Math.PI/180),1)+' 乘以 2.42631 pm。'],why:'Δλ = 2.42631 × (1 − cos '+a+'°) ≈ '+fmt(val.theory,6)+' pm。'
+ };
  const basis=wrong?'根据你在“'+tasks[i].name+'”的最近错因：'+wrong.d.err+'。':'根据你的探究进度，练习“'+tasks[i].short+'”。';
  const casesBank=[
  {q:'固定入射能量，散射角从 60° 改为 120°。后一次的波长位移是前一次的几倍？',target:3,unit:'倍',tol:.02,hints:['比较两次的 1 − cos θ。','cos 60° = 0.5，cos 120° = −0.5。用两个位移因子相除。'],why:'(1 − cos 120°)/(1 − cos 60°) = 1.5/0.5 = 3。'},
  {q:'在相同的 90° 下将入射能量翻倍，绝对位移 Δλ 如何改变？回复 A 增大、B 不变或 C 减小。',target:'B',hints:['看看位移公式里有哪些自变量。','两组的电子质量和散射角均相同，比较 1 − cos 90°。'],why:'固定散射角时，Δλ = λC(1 − cos θ) 保持相同。变化的是入射波长和光子能量。'},
- {q:'入射能量 '+e+' keV，散射角 '+a+'°。求反冲电子动能 T（keV，误差 ±0.2）。',target:physics(e,a).kin,unit:'keV',tol:.2,hints:['先确定题目要求的是电子动能还是散射光子能量。','先算 E′ = E₀/[1 + (E₀/511)(1 − cos θ)]，然后算 E₀ − E′。'],why:'散射光子保留 '+fmt(physics(e,a).out)+' keV，因此电子获得 '+fmt(physics(e,a).kin)+' keV。'},
+ shiftDrill,
  {q:'光子在材料中经历两次散射，仅给出最终偏转角。能否直接用单次散射公式求总位移？回复 A 能或 B 不能。',target:'B',hints:['一次碰撞中的 θ 指哪两个方向之间的夹角？','总位移与两次独立碰撞各自的 1 − cos θ 有关。'],why:'两次位移分别由各自的散射角决定，只知道总偏转角通常不能恢复各次散射角。'}];
  if(i===1&&wrong?.d.err==='需区分电子动能与波长位移')casesBank[1]={q:'固定 90°，能量从 50 升到 100 keV 时，虽然 Δλ 不变，电子动能 T 怎么变化？回复 A 增大、B 不变或 C 减小。',target:'A',hints:['看两组数据中以 keV 计的 T，比较数值大小。','T = E₀ − E′。也可以直接比较 4.456 keV 和 16.367 keV。'],why:'在相同非零角度下，提高入射能量会增加电子动能。绝对波长位移仍由散射角决定。'};
  const roundNo=new Set(events('practice').filter(x=>x.d.i===i).map(x=>x.d.round)).size;
@@ -632,12 +761,12 @@ function coachTurn(text){const q=text.trim();if(/(针对.*出题|出.*练习|再
  const d=readJSON('coach.'+active,null);if(!d)return null;if(/(退出练习|结束练习|跳过这题)/.test(q)){storeJSON('coach.'+active,null);return {key:'drill',msg:'已结束本题。你可以继续实验，或让我分析已经记录的数据。'}}
  if(/^(给我提示|提示|再提示|下一条提示|不会|没思路)[？?！!。]*$/.test(q)){const hint=d.hints[Math.min(d.h,1)];d.h++;storeJSON('coach.'+active,d);return {key:'drill',msg:hint+'\n试着回答：'+d.q}}
  let actual=null;
- if(typeof d.target==='number'){const m=q.match(/^(?:我算出|我认为|答案是|约等于|等于|大约|约|是)?\s*(-?\d+(?:\.\d+)?)\s*(倍|keV|千电子伏|MeV|兆电子伏|eV|电子伏)?[。！!\s]*$/i);
- if(m){if(d.unit==='keV'&&m[2]==='倍')return {key:'drill',msg:'本题求动能，请以 keV 为单位回答。'};if(d.unit==='倍'&&m[2]&&m[2]!=='倍')return {key:'drill',msg:'本题问倍数，答案应当没有能量单位。'};const u=(m[2]||'').toLowerCase();actual=Number(m[1])*(u==='mev'||u==='兆电子伏'?1000:u==='ev'||u==='电子伏'?.001:1)}}
+ if(typeof d.target==='number'){const m=q.match(/^(?:我算出|我认为|答案是|约等于|等于|大约|约|是)?\s*(-?\d+(?:\.\d+)?)\s*(倍|keV|千电子伏|MeV|兆电子伏|eV|电子伏|pm|皮米|%|％)?[。！!\s]*$/i);
+ if(m){if(m[2]&&((d.unit==='pm'&&!/^(pm|皮米)$/i.test(m[2]))||(d.unit==='%'&&!/^[%％]$/.test(m[2]))))return {key:'drill',msg:'请用 '+d.unit+' 作答，或者直接输入数值。'};if(d.unit==='keV'&&m[2]==='倍')return {key:'drill',msg:'本题求动能，请以 keV 为单位回答。'};if(d.unit==='倍'&&m[2]&&m[2]!=='倍')return {key:'drill',msg:'本题问倍数，答案应当没有能量单位。'};const u=(m[2]||'').toLowerCase();actual=Number(m[1])*(u==='mev'||u==='兆电子伏'?1000:u==='ev'||u==='电子伏'?.001:1)}}
  else{const m=q.match(/^(?:我选|选择|应该是|选|答案是)?\s*([ABC])(?:[\.、，,\s]*[^？?]{0,12})?$/i);if(m)actual=m[1].toUpperCase();else{const labels=d.i===1?{'增大':'A','不变':'B','相同':'B','减小':'C'}:{'能':'A','可以':'A','不能':'B','不可以':'B'};actual=labels[q.replace(/[。！!]/g,'')]||null}}
  if(actual===null)return null;
  const ok=typeof d.target==='number'?Math.abs(actual-d.target)<=d.tol:actual===d.target;
- d.tries++;const feedback=ok?d.why:d.hints[Math.min(d.tries-1,1)];add('practice',{i:d.i,ok,question:d.q,answer:q,feedback,hints:d.h,round:d.id});
+ d.tries++;const feedback=ok?d.why:d.hints[Math.min(d.tries-1,1)];add('practice',{i:d.i,...(d.i===2&&['pm','%'].includes(d.unit)?{version:shiftVersion}:{}),ok,question:d.q,answer:q,feedback,hints:d.h,round:d.id});
  if(ok)storeJSON('coach.'+active,null);else {d.h++;storeJSON('coach.'+active,d)}
  return {key:'drill',msg:(ok?'判断正确。':'再试一次。')+feedback+(ok?'\n这条专项练习已记入学习记录，可以提交给教师。':'\n重新回复答案即可。')}}
 function teachingBrief(roster){
@@ -647,7 +776,7 @@ function teachingBrief(roster){
   const causes=new Map();
   for(const p of roster){
    const all=attempts(p).filter(x=>x.d.i===i),last=all.at(-1)?.d;
-   if(p.events.some(x=>x.d.i===i&&(x.kind==='stuck'||x.kind==='dwell'&&x.d.possible)))blocked++;
+   if(p.events.some(x=>!legacyEnergy(x)&&x.d.i===i&&(x.kind==='stuck'||x.kind==='dwell'&&x.d.possible)))blocked++;
    if(!last)continue;tried++;
    if(all[0].d.ok)first++;
    if(last.ok&&all.some(x=>!x.d.ok))fixed++;
@@ -657,7 +786,7 @@ function teachingBrief(roster){
  });
  const priority=stats.slice().sort((a,b)=>b.now-a.now||b.blocked-a.blocked||a.tried-b.tried)[0];
  const drills=roster.flatMap(p=>events('practice',p)),rounds=new Set(drills.map(x=>x.d.round));
- const tips=['固定能量，对照 0° 和 180° 的 λ′，再解释反冲电子的能量来源。','固定 90°，对照 50 和 100 keV。先比较 Δλ，再比较 Δλ / λ₀。','请学生标出 E′ 和 T 分别属于哪个粒子，再检查两者之和。','先列出电子初态、束缚能和碰撞次数，再判断公式能否直接使用。'];
+ const tips=['固定能量，对照 0° 和 180° 的 λ′，再解释反冲电子的能量来源。','固定 90°，对照 50 和 100 keV。先比较 Δλ，再比较 Δλ / λ₀。','先核对角度模式和理论位移，再检查相对误差的分母及百分数换算。','先列出电子初态、束缚能和碰撞次数，再判断公式能否直接使用。'];
  const focus=priority.problem?'最近仍有 '+priority.now+' 人需要订正，其中 '+priority.problem[1]+' 人出现“'+esc(priority.problem[0])+'”。':priority.blocked?'有 '+priority.blocked+' 人曾标记卡点或停留较久，可先核实思考过程。':priority.tried<roster.length?'还有 '+(roster.length-priority.tried)+' 人没有这项任务的作答记录。':'最近作答都已通过，可抽查判断依据。';
  return '<p class="small">筛选范围内共 '+roster.length+' 人，'+roster.filter(x=>attempts(x).length).length+' 人提交过任务。助教专项练习共 '+rounds.size+' 题、'+drills.length+' 次作答。</p><p class="feed"><b>优先讲评 · '+esc(priority.t.short)+'</b><br>'+focus+tips[priority.i]+'</p><div class="scrolltable"><table><thead><tr><th>任务</th><th>作答人数</th><th>首答正确</th><th>已订正</th><th>仍需订正</th><th>曾有卡点</th></tr></thead><tbody>'+stats.map(s=>'<tr><td>'+s.t.short+'</td><td>'+s.tried+'</td><td>'+(s.tried?Math.round(100*s.first/s.tried)+'%':'—')+'</td><td>'+s.fixed+'</td><td>'+s.now+'</td><td>'+s.blocked+'</td></tr>').join('')+'</tbody></table></div><p class="small">按人统计。订正状态取每项任务最近一次作答，停留较久仅供复核。文字依据请结合个人明细判断。</p>'
 }
@@ -761,6 +890,7 @@ function renderCoach(){
   if(pair.length===2)return card('同角度下，位移相同，动能不同','',prime('pair','引用数据，写下依据')+button('explain','为什么？')+close,'<table><thead><tr><th>E₀ / keV</th><th>Δλ / pm</th><th>T / keV</th></tr></thead><tbody>'+pair.map(({d})=>'<tr><td>'+d.e+'</td><td>'+fmt(d.dl)+'</td><td>'+fmt(d.kin)+'</td></tr>').join('')+'</tbody></table>','对照实验  4 / 4  ·  验证预测')
  }
  const last=latest('chat')?.d;
+ if(last?.key==='shiftError'||last?.key==='trend')return card('用你当前的参数检验','E₀ = '+E+' keV，θ = '+A+'°。'+(A?'先手算位移，再核对读数。':'请选择非零角度。'),prime('task2','打开任务 03')+button('look','看轨迹'))
  if(last?.applyE&&last?.applyA!=null&&(last.applyE!==E||last.applyA!==A)){
   return card('在观测台复现这组结果',last.applyE+' keV、'+last.applyA+'°。'+(last.approx?'按最接近的整数角度演示。':''),prime('apply','应用参数并播放')+button('start','带我做对照'))
  }
@@ -786,6 +916,11 @@ function guidedTurn(text){
  if(g?.step===3&&/为什么|能量差|动能差/.test(q))return {key:'energy',msg:'E = hc/λ，所以 T = hc·Δλ / [λ₀(λ₀ + Δλ)]。两组的 Δλ 相同，能量较高的一组 λ₀ 更短，分母更小，电子获得的动能更大。'};
  if(/^(解读参数|解释当前结果)$/.test(q))return {key:'result',msg:resultLine(physics(E,A))+'\n'+(A===0?'前向散射没有动量转移。试试调到 90°。':A===180?'光子反向，位移达到单次散射的上限。':'将 θ 改为 180°，保留入射能量，预测散射光子的能量将如何变化。'),calcE:E,calcA:A};
  if(/^(分析记录|分析我的实验)$/.test(q))return {key:'diagnosis',msg:evidenceReport()};
+ if(/相对误差|百分误差|误差怎么|误差来源/.test(q)){
+  if(!A)return {key:'shiftError',msg:'θ = 0° 时理论位移为零，不能用它作分母。请将角度调至 90°，再打开任务 03。'};
+  return {key:'shiftError',msg:'先算 2.42631 × (1 − cos '+A+'°)，保留 6 位小数。屏幕显示的位移是 '+fmt(physics(E,A).dl)+' pm。\n相对误差 = |读数 − 理论值| ÷ 理论值 × 100%。用理论值作分母，百分数保留 4 位小数。仿真中两者的微小差异来自常数近似和显示精度。'}
+ }
+ if(/(?:哪些量|什么量|哪个量).{0,8}(?:不变|变化|改变)|随.{0,5}(?:角度|散射角|θ).{0,5}(?:变化|改变)/i.test(q))return {key:'trend',msg:'固定 E₀ = '+E+' keV，θ 从 0° 增至 180° 时，λ₀ = hc/E₀ 保持不变。Δλ 逐渐增大，散射光子能量 E′ 减小，反冲电子动能 T 增大。'};
  const shift=q.match(/(?:Δλ|波长位移|波长变化量|波长差|位移|波长增加(?:了)?)\s*(?:是|=|为|约为|约|等于)?\s*(-?\d*\.?\d+)\s*(pm|皮米|nm|纳米)/i);
  if(shift){
   const dl=+shift[1]*(/nm|纳米/i.test(shift[2])?1000:1),limit=2*HC/ME;
@@ -826,9 +961,8 @@ function updateSection(){
 }
 window.addEventListener('scroll',updateSection,{passive:true});
 
-function feedbackFor(i,why,ok,sel,err,repair,pair,ids){
+function feedbackFor(i,why,ok,sel,err,repair,ids){
  let note='';
- const [energy,angle]=pair;
  if(i===1){
   const [one,two]=ids.map(id=>events('sample').find(x=>x.id===id)?.d);
   if(one&&two){
@@ -846,14 +980,6 @@ function feedbackFor(i,why,ok,sel,err,repair,pair,ids){
     }
    }
   }
- }
- if(i===2){
-  const f=physics(energy,angle),rad=energy/(1+energy/ME*(1-Math.cos(angle)));
-  if(ok)note='按你的结果，T ≈ '+fmt(energy-sel,2)+' keV。检查一下 E′ + T 是否等于 '+energy+' keV。';
-  else if(Math.abs(sel-f.kin)<=.2)repair='你得到的 '+sel+' keV 接近 T。请从入射能量 '+energy+' keV 中扣除这部分，再看散射光子还剩多少能量。';
-  else if(Math.abs(sel*1000-f.out)<=.2||Math.abs(sel/1000-f.out)<=.2){err='能量单位可能相差 1000 倍';repair='当前输入框用 keV。1 MeV = 1000 keV，1 keV = 1000 eV。先统一单位再比较。'}
-  else if(Math.abs(sel-rad)<=.2){err='可能将角度值直接当作弧度';repair='你的结果接近弧度模式的计算值。请使用角度模式，或把 '+angle+'° 换算为 '+fmt(angle*Math.PI/180,4)+' rad 再代入。'}
-  else if(sel>=energy)repair='这是非零角度散射。电子会获得动能，因此 E′ 应小于 '+energy+' keV。检查分母有没有漏掉 1 − cos θ。'
  }
  if(i===0&&!ok)repair='用你当前的 '+E+' keV 入射光子做检验。0° 时 λ′ = '+fmt(physics(E,0).lout)+' pm，180° 时 λ′ = '+fmt(physics(E,180).lout)+' pm。比较两个读数，再考虑 E = hc/λ。';
  if(i===3&&!ok)repair=sel===2?'每次碰撞都有各自的 θ。试着画出两次转向，两个散射角能从一个总偏转角唯一确定吗？':'若束缚能不可忽略，电子还需要克服束缚。只计反冲动能时，会漏掉哪部分能量？';
@@ -884,7 +1010,7 @@ function teacherGate(){let raw;try{raw=localStorage.getItem(CLASSKEY)}catch{}
 function setProfile(id){if(!db.people.some(p=>p.id===id))return;active=id;remember();restoreParams();stopPlay();closeModal();go('lab',false);toast('当前学习者：'+person().name)}
 function profileDialog(){const p=person();modal('学习者档案','<p class="small">学习者代号用于本机档案。提交给教师时需填写学号和教学班级。每份档案有独立编号，同名学习者也可分别汇总。</p><form id="renameForm"><label class="field" for="learnName">当前学习者代号</label><input id="learnName" class="entry" required maxlength="40" value="'+esc(p.name)+'"><div class="actions"><button class="btn solid">保存代号</button></div></form><label class="field" for="who">切换本机学习者</label><select id="who">'+db.people.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><form id="newForm"><label class="field" for="newName">新建学习者</label><input required maxlength="40" class="entry" id="newName" placeholder="输入新代号"><div class="actions"><button class="btn outline">创建并切换</button></div></form>');
  $('#who').onchange=()=>setProfile($('#who').value);$('#renameForm').onsubmit=e=>{e.preventDefault();const name=$('#learnName').value.trim();if(!name)return;person().name=name;person().modified=Date.now();save();setProfile(active)};$('#newForm').onsubmit=e=>{e.preventDefault();const name=$('#newName').value.trim();if(!name)return;const p=newPerson(name);save();setProfile(p.id)}}
-function manual(){modal('实验手册','<div class="prose"><h3>探究目标</h3><p>用两组控制变量的数据，区分绝对波长位移与能量转移。用能量、动量守恒解释一次散射，并判断自由电子近似的适用条件。</p><h3>操作顺序</h3><ol><li>点击右上角头像设置学习者代号，在探究任务中写下预测。</li><li>固定一个非零散射角，只改变入射能量，分别记录两组数据。</li><li>在对照任务中引用两组数据，完成能量迁移和边界判断。遇到困难可请求提示、标记卡点或向助教提问。</li><li>在学习记录中补充笔记，填写自评与互评，点击“提交给教师”，输入学号、教学班级及班级码。可在学习记录中查看回执。</li></ol><h3>散射关系</h3><div class="formula">Δλ = λ′ − λ₀ = (h/mₑc)(1 − cos θ)<br>E′ = E₀ / [1 + (E₀/mₑc²)(1 − cos θ)]<br>Tₑ = E₀ − E′</div><p>θ 为散射光子与入射光子方向的夹角。电子康普顿波长约为 2.42631 pm，电子静能约为 511 keV。</p><h3>模型边界</h3><p>假设单个自由电子初始静止，光子只发生一次散射。轨迹图给出传播方向，波形与动画时间为示意。真实材料的束缚、多重散射和探测器能量分辨率会影响谱线。本实验旋钮范围是教学设置。</p><h3>教学参考</h3><p><a href="https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect" target="_blank" rel="noreferrer">OpenStax · University Physics 3，§6.3</a><br><a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noreferrer">NIST · CODATA 基本物理常数</a></p></div>')}
+function manual(){modal('实验手册','<div class="prose"><h3>探究目标</h3><p>用两组控制变量的数据，区分绝对波长位移与能量转移。用能量、动量守恒解释一次散射，并判断自由电子近似的适用条件。</p><h3>操作顺序</h3><ol><li>点击右上角头像设置学习者代号，在探究任务中写下预测。</li><li>固定一个非零散射角，只改变入射能量，分别记录两组数据。</li><li>在任务 02 引用两组数据，随后选一个非零散射角，在任务 03 先手算位移，再读取观测台并填写相对误差。最后判断模型边界。遇到困难可请求提示、标记卡点或向助教提问。</li><li>在学习记录中补充笔记，填写自评与互评，点击“提交给教师”，输入学号、教学班级及班级码。可在学习记录中查看回执。</li></ol><h3>散射关系</h3><div class="formula">Δλ = λ′ − λ₀ = (h/mₑc)(1 − cos θ)<br>E′ = E₀ / [1 + (E₀/mₑc²)(1 − cos θ)]<br>Tₑ = E₀ − E′</div><p>θ 为散射光子与入射光子方向的夹角。电子康普顿波长约为 2.42631 pm，电子静能约为 511 keV。</p><h3>计算与核对</h3><p>固定 E₀，增大 θ 时，λ₀ 不变，Δλ 和 T 增大，E′ 减小。用计算器的角度模式和 λC = 2.42631 pm 求出理论位移，保留 6 位小数。观测台仅显示 3 位小数。</p><div class="formula">相对误差 = |读数 − 理论值| / 理论值 × 100%</div><p>结果按百分数保留 4 位小数。θ = 0° 时分母为零，相对误差无定义。仿真读数和理论值的差异来自常数近似及显示精度，不能代替真实仪器的误差分析。</p><h3>模型边界</h3><p>假设单个自由电子初始静止，光子只发生一次散射。轨迹图给出传播方向，波形与动画时间为示意。真实材料的束缚、多重散射和探测器能量分辨率会影响谱线。本实验旋钮范围是教学设置。</p><h3>教学参考</h3><p><a href="https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect" target="_blank" rel="noreferrer">OpenStax · University Physics 3，§6.3</a><br><a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noreferrer">NIST · CODATA 基本物理常数</a></p></div>')}
 function go(target,track=true){if(!Object.hasOwn(viewNames,target))target='lab';if(target==='teacher'&&!vaultKey){teacherGate();return}if(view==='teacher'&&target!=='teacher')lockVault();
  const changed=view!==target;view=target;if(changed&&moving)stopPlay();if(track&&changed&&target!=='teacher')add('view',{page:target});
  $$('.view').forEach(s=>s.hidden=s.id!==target);$$('[data-view]').forEach(b=>{b.classList.toggle('current',b.dataset.view===target);if(b.dataset.view===target)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
